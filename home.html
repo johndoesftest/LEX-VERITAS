@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lex Veritas - Law Firm</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter, Playfair Display, Roboto Slab, Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&family=Roboto+Slab:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+
+    <!-- jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+    <!-- Slick Carousel for Testimonial Slider -->
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css"/>
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css"/>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+
+    <style>
+        /* Custom styles to apply the client's color palette and font */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #252B3D; /* Body text color */
+            background-image: url('images/hero.jpg');
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+        .text-body {
+            line-height: 1.75;
+        }
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .bg-primary { background-color: #000349; }
+        .bg-secondary { background-color: #0C1B63; }
+        .text-accent { color: #E6A61E; }
+        .bg-accent { background-color: #E6A61E; }
+        .border-accent { border-color: #E6A61E; }
+        .bg-light-gray { background-color: #F8F9FA; }
+        .text-primary { color: #000349; }
+        .text-secondary { color: #0C1B63; }
+        .border-gray-light { border-color: #D9D9E2; }
+
+        /* Define explicit RGBA classes for overlays */
+        .bg-primary-overlay-header { background-color: rgba(0, 3, 73, 0.90); }
+        .bg-primary-overlay-hero { background-color: rgba(0, 3, 73, 0.80); }
+        .bg-primary-overlay-stats { background-color: rgba(0, 3, 73, 0.95); }
+        .bg-primary-overlay-footer { background-color: rgba(0, 3, 73, 0.95); }
+        .bg-secondary-overlay { background-color: rgba(12, 27, 99, 0.95); }
+
+
+        /* Animation class */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Image Load Animation */
+        .img-fade-in {
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+        }
+        .img-fade-in.loaded {
+            opacity: 1;
+        }
+
+        /* Slick Carousel Customization */
+        .slick-dots li button:before {
+            font-size: 12px;
+            color: white;
+            opacity: 0.5;
+        }
+        .slick-dots li.slick-active button:before {
+            opacity: 1;
+            color: #E6A61E;
+        }
+        .testimonial-slider .slick-slide {
+            padding: 0 15px;
+        }
+
+        /* Sticky Header Enhancement */
+        #main-header {
+            transition: background-color 0.5s ease, backdrop-filter 0.5s ease; /* Smoother transition */
+             border-bottom: 1px solid transparent;
+        }
+        #main-header.scrolled {
+            background-color: rgba(0, 3, 73, 0.95);
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        #main-header .container {
+            transition: padding 0.5s ease;
+        }
+        #main-header.scrolled .container {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+        
+        /* Animated Header Logo */
+        .header-logo {
+            transition: font-size 0.5s ease, padding 0.5s ease;
+        }
+        #main-header.scrolled .header-logo {
+            font-size: 1.25rem; /* text-xl */
+            padding: 0.25rem 0.75rem;
+        }
+
+        /* Back to Top Button */
+        #back-to-top {
+            position: fixed;
+            bottom: 25px;
+            right: 20px;
+            z-index: 100;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Live Chat Widget */
+        #chat-widget {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+        #chat-bubble {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #000349;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+        #chat-bubble:hover {
+            transform: scale(1.1);
+        }
+        #chat-window {
+            display: none;
+            position: fixed;
+            bottom: 90px;
+            left: 20px;
+            width: 350px;
+            height: 450px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            flex-direction: column;
+            overflow: hidden;
+        }
+        #chat-window.open {
+            display: flex;
+        }
+        #chat-header {
+            background-color: #000349;
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #close-chat {
+            cursor: pointer;
+            font-size: 20px;
+        }
+        #chat-body {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background-color: #f4f7f9;
+        }
+        #chat-footer {
+            padding: 15px;
+            border-top: 1px solid #ddd;
+            display: flex;
+        }
+        #chat-footer input {
+            flex-grow: 1;
+            border: 1px solid #ccc;
+            padding: 8px;
+            margin-right: 10px;
+        }
+        #chat-footer button {
+            background-color: #E6A61E;
+            color: #000349;
+            border: none;
+            padding: 8px 12px;
+        }
+
+        /* Attorney Card Flip */
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            height: 350px;
+            perspective: 1000px;
+        }
+        .flip-card-front .attorney-img {
+            transition: transform 0.4s ease-in-out;
+        }
+        .flip-card:hover .flip-card-front .attorney-img {
+            transform: scale(1.1);
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+        .flip-card-front {
+            background: linear-gradient(to top, #F8F9FA, white);
+        }
+        .flip-card-back {
+            background-color: #0C1B63;
+            color: white;
+            transform: rotateY(180deg);
+        }
+        /* Social Icon Hover Effect */
+        .flip-card-back .social-link {
+            transition: color 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+        .flip-card-back .social-link:hover {
+            color: #E6A61E;
+            transform: scale(1.1);
+        }
+        
+        /* Cookie Banner */
+        #cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(0, 3, 73, 0.95);
+            color: white;
+            padding: 1rem;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        /* Button Hover Effect */
+        .cta-button {
+            transition: all 0.3s ease-in-out;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(230, 166, 30, 0.3);
+        }
+        .cta-button .cta-icon {
+            transition: transform 0.3s ease;
+        }
+        .cta-button:hover .cta-icon {
+            transform: translateX(4px);
+        }
+        
+        /* Subtle Image Animation & Overlay */
+        .insight-card-image-wrapper {
+            overflow: hidden;
+            position: relative;
+        }
+        .insight-card-image-wrapper img {
+            transition: transform 0.5s ease-in-out;
+        }
+        .insight-card:hover .insight-card-image-wrapper img {
+            transform: scale(1.05);
+        }
+        /* Image Overlay Effect */
+        .insight-card-image-wrapper::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-color: rgba(0, 3, 73, 0.4);
+            transition: background-color 0.3s ease-in-out;
+        }
+        .insight-card:hover .insight-card-image-wrapper::after {
+            background-color: rgba(0, 3, 73, 0.2);
+        }
+
+
+        /* Modern Form Fields */
+        .form-group {
+            position: relative;
+        }
+        .form-input {
+            border: 1px solid #D9D9E2;
+            padding: 0.75rem 1rem;
+            width: 100%;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #E6A61E;
+            box-shadow: 0 0 0 2px rgba(230, 166, 30, 0.2), inset 0 1px 2px rgba(0,0,0,0.1);
+        }
+        .form-label {
+            position: absolute;
+            left: 1rem;
+            top: 0.85rem;
+            color: #6b7280;
+            pointer-events: none;
+            transition: all 0.2s ease-out;
+        }
+        .form-input:focus ~ .form-label,
+        .form-input:not(:placeholder-shown) ~ .form-label {
+            top: -0.65rem;
+            left: 0.75rem;
+            font-size: 0.75rem;
+            color: #E6A61E;
+            background-color: white;
+            padding: 0 0.25rem;
+        }
+
+
+        /* Practice Area Hover State */
+        .practice-card {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Interactive Card Borders */
+        .border-line {
+            position: absolute;
+            background-color: #E6A61E;
+            transition: transform 0.3s ease-in-out;
+        }
+        .border-line.top, .border-line.bottom {
+            width: 100%;
+            height: 2px;
+            transform: scaleX(0);
+        }
+        .border-line.left, .border-line.right {
+            width: 2px;
+            height: 100%;
+            transform: scaleY(0);
+        }
+        .border-line.top { top: 0; left: 0; transform-origin: left; }
+        .border-line.bottom { bottom: 0; right: 0; transform-origin: right; }
+        .border-line.right { top: 0; right: 0; transform-origin: top; }
+        .border-line.left { bottom: 0; left: 0; transform-origin: bottom; }
+
+        .practice-card:hover .border-line {
+            transform: scaleX(1) scaleY(1);
+        }
+        .practice-card:hover .border-line.right { transition-delay: 0.15s; }
+        .practice-card:hover .border-line.bottom { transition-delay: 0.3s; }
+        .practice-card:hover .border-line.left { transition-delay: 0.45s; }
+        
+        /* Stronger CTA */
+        .secondary-button {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            border: 2px solid #E6A61E;
+            font-weight: 600;
+            transition: all 0.3s ease-in-out;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .secondary-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background-color: #E6A61E;
+            transition: left 0.3s ease-in-out;
+            z-index: -1;
+        }
+        .secondary-button:hover {
+            color: #000349;
+        }
+        .secondary-button:hover::before {
+            left: 0;
+        }
+
+        /* Newsletter Icon */
+        .newsletter-form .input-wrapper {
+            position: relative;
+            flex-grow: 1;
+        }
+        .newsletter-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            pointer-events: none;
+        }
+        .newsletter-input {
+            padding-left: 2.5rem;
+        }
+        input.newsletter-input::placeholder { 
+            color: #9ca3af;
+            opacity: 1; 
+        }
+        
+        /* Animated Link Underlines */
+        .animated-underline {
+            position: relative;
+            text-decoration: none;
+            padding-bottom: 4px; /* Make space for the underline */
+        }
+        .animated-underline::after {
+            content: '';
+            position: absolute;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            background: #E6A61E; /* accent color */
+            transition: width 0.3s ease-in-out;
+        }
+        .animated-underline:hover::after, .animated-underline.active::after {
+            width: 100%;
+        }
+        /* Active Navigation Link */
+        nav a.active, nav a.hover-highlight {
+            color: #E6A61E !important; /* text-accent */
+        }
+
+        /* Mega Menu */
+        .dropdown:hover .mega-menu {
+            display: grid;
+        }
+        .mega-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            background-color: white;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            padding: 2rem;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            opacity: 0;
+            animation: fadeInDown 0.3s ease-out forwards;
+        }
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+        .mega-menu-link {
+            color: #252B3D;
+            display: flex;
+            align-items: center;
+            padding: 0.5rem;
+            transition: color 0.2s, background-color 0.2s;
+        }
+        .mega-menu-link:hover {
+            color: #000349;
+            background-color: #F8F9FA;
+        }
+        .mega-menu-link i {
+            width: 30px;
+        }
+        .mega-menu-link .link-text {
+            font-weight: 600;
+        }
+        .mega-menu-link .link-desc {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+
+        /* Award Track Animation */
+        .award-track-container {
+            position: relative;
+            padding: 4rem 0 2rem 0;
+        }
+        .award-track-wrapper {
+            /* MODIFICATION: Removed overflow: hidden */
+        }
+        .award-track-container::before,
+        .award-track-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 10rem;
+            height: 100%;
+            z-index: 2;
+        }
+        .award-track-container::before {
+            left: 0;
+            background: linear-gradient(to right, #F8F9FA, transparent);
+        }
+        .award-track-container::after {
+            right: 0;
+            background: linear-gradient(to left, #F8F9FA, transparent);
+        }
+
+        .award-track {
+            display: flex;
+            width: calc(250px * 10); /* 250px per item * 10 items (5 original + 5 duplicates) */
+            animation: scroll 40s linear infinite;
+        }
+
+        .award-track-container:hover .award-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(calc(-250px * 5)); /* Scroll by the width of the original 5 items */
+            }
+        }
+
+        .award-logo-item {
+            position: relative;
+            width: 250px;
+            height: 120px; 
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 2rem;
+            cursor: pointer;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .award-track-container:hover .award-logo-item {
+            opacity: 0.4;
+        }
+        .award-track-container:hover .award-logo-item:hover {
+            opacity: 1;
+        }
+
+        .logo-text {
+            text-align: center;
+            color: #252B3D;
+            opacity: 0.6;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .award-logo-item:hover .logo-text {
+            opacity: 1;
+        }
+        
+        /* Diverse Logo Styles */
+        .logo-style-1 {
+            font-family: 'Playfair Display', serif;
+        }
+        .logo-style-1 .main-text {
+            font-size: 1.5rem;
+            color: #0C1B63;
+        }
+        .logo-style-1 .sub-text {
+            font-size: 0.8rem;
+            color: #E6A61E;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo-style-2 {
+            font-family: 'Roboto Slab', serif;
+            font-weight: 700;
+        }
+        .logo-style-2 .main-text {
+            font-size: 1.8rem;
+            color: #252B3D;
+            letter-spacing: -1px;
+        }
+        .logo-style-2 .sub-text {
+            font-size: 0.7rem;
+            color: #000349;
+            text-transform: uppercase;
+        }
+
+        .logo-style-3 {
+            font-family: 'Montserrat', sans-serif;
+            border: 2px solid #D9D9E2;
+            padding: 0.5rem 1rem;
+        }
+        .logo-style-3 .main-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #000349;
+        }
+        .logo-style-3 .sub-text {
+            font-size: 0.8rem;
+            color: #E6A61E;
+            font-weight: 600;
+        }
+
+        .logo-style-4 {
+            font-family: 'Inter', sans-serif;
+        }
+        .logo-style-4 .main-text {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #E6A61E;
+            text-transform: uppercase;
+        }
+        .logo-style-4 .sub-text {
+            font-size: 0.7rem;
+            color: #252B3D;
+        }
+
+        .logo-style-5 {
+            font-family: 'Playfair Display', serif;
+        }
+        .logo-style-5 .main-text {
+            font-size: 1.4rem;
+            font-style: italic;
+            color: #0C1B63;
+        }
+        .logo-style-5 .sub-text {
+            font-size: 0.9rem;
+            color: #252B3D;
+            border-top: 1px solid #D9D9E2;
+            margin-top: 0.25rem;
+            padding-top: 0.25rem;
+        }
+
+
+        .award-tooltip {
+            position: absolute;
+            bottom: 110%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #0C1B63;
+            color: white;
+            padding: 0.75rem 1rem;
+            font-size: 0.875rem;
+            width: 200px;
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+            z-index: 10;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .award-logo-item:hover .award-tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Constellation Background */
+        #constellation-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        
+        /* Typewriter Effect */
+        .typewriter-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1em;
+            background-color: #E6A61E;
+            animation: blink 0.7s infinite;
+            vertical-align: middle;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Scroll Down Indicator */
+        #scroll-down-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-15px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+        
+        /* Decorative Image Frame */
+        .image-frame-wrapper {
+            position: relative;
+            padding: 1rem;
+        }
+        .image-frame-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 2px solid #E6A61E;
+            transition: all 0.3s ease-in-out;
+            transform: rotate(2deg); /* Angled by default */
+        }
+        .image-frame-wrapper:hover::before {
+            transform: rotate(0deg); /* Straight on hover */
+        }
+        
+        /* NEW: Image Zoom Effect Container */
+        .image-zoom-container {
+            overflow: hidden; /* This is crucial for the zoom effect */
+        }
+        .image-zoom-container img {
+            transition: transform 0.5s ease-in-out;
+        }
+        .image-frame-wrapper:hover .image-zoom-container img {
+            transform: scale(1.1); /* Zoom the image inside the container */
+        }
+        
+        /* Stylized Blockquote for Mission */
+        .mission-quote {
+            position: relative;
+            padding-left: 3rem;
+        }
+        .mission-quote::before {
+            content: '“';
+            position: absolute;
+            left: 0;
+            top: -1rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 6rem;
+            color: #E6A61E;
+            opacity: 0.5;
+            line-height: 1;
+        }
+        
+        /* Subtle text background pattern */
+        .subtle-pattern-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23D9D9E2' fill-opacity='0.3' fill-rule='evenodd'%3E%3Ccircle cx='3' cy='3' r='3'/%3E%3Ccircle cx='13' cy='13' r='3'/%3E%3C/g%3E%3C/svg%3E");
+            padding: 2rem;
+        }
+
+        /* NEW: Staggered Animation for Stat Labels */
+        .stat-label {
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .stat-label.visible {
+            opacity: 1;
+        }
+
+        /* NEW: Gradient Section Divider */
+        .gradient-divider::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            right: 10%;
+            width: 80%;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #E6A61E, transparent);
+        }
+
+        /* NEW: Elegant Pulse for Testimonial Avatars */
+        .testimonial-avatar-wrapper {
+            animation: pulse 2.5s infinite;
+        }
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(230, 166, 30, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(230, 166, 30, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(230, 166, 30, 0);
+            }
+        }
+
+        /* NEW: Success Story Reveal Animation */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+        .reveal-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* NEW: Footer Link Reveal */
+        .footer-link-reveal {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+        .footer-link-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress-bar" class="fixed top-0 left-0 z-[60] h-[1px] bg-accent w-0"></div>
+
+    <!-- Top Bar -->
+    <div id="top-bar" class="bg-primary-overlay-header text-white text-sm border-b border-white/20">
+        <div class="container mx-auto px-6 py-2 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <span><i class="fas fa-phone mr-2" aria-hidden="true"></i> (123) 456-7890</span>
+                <span class="hidden sm:inline-block"><i class="fas fa-envelope mr-2" aria-hidden="true"></i> contact@lexveritas.com</span>
+            </div>
+            <div class="hidden md:flex items-center">
+                <i class="fas fa-clock mr-2" aria-hidden="true"></i>
+                <span>Office Hours: Mon-Fri 9am-5pm</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="main-header" class="bg-primary-overlay-header text-white sticky top-0 z-50 shadow-lg" role="banner">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-accent font-serif header-logo border border-white/50 px-4 py-2">LEX VERITAS</a>
+            <nav class="hidden md:flex items-center space-x-8" role="navigation" aria-label="Main Navigation">
+                <a href="#" class="transition duration-300 animated-underline active">Home</a>
+                <div class="relative dropdown">
+                    <a href="#" class="hover:text-accent transition duration-300 animated-underline flex items-center">
+                        Practice Areas <i class="fas fa-chevron-down text-xs ml-2"></i>
+                    </a>
+                    <div class="mega-menu">
+                        <div class="space-y-4">
+                            <a href="#" class="mega-menu-link">
+                                <i class="fas fa-briefcase text-2xl text-accent"></i>
+                                <div class="ml-4">
+                                    <span class="link-text">Corporate Law</span>
+                                    <p class="link-desc">Legal services for your business.</p>
+                                </div>
+                            </a>
+                             <a href="#" class="mega-menu-link">
+                                <i class="fas fa-landmark text-2xl text-accent"></i>
+                                <div class="ml-4">
+                                    <span class="link-text">Litigation</span>
+                                    <p class="link-desc">Representation in court.</p>
+                                </div>
+                            </a>
+                        </div>
+                         <div class="space-y-4">
+                            <a href="#" class="mega-menu-link">
+                                <i class="fas fa-home text-2xl text-accent"></i>
+                                <div class="ml-4">
+                                    <span class="link-text">Real Estate Law</span>
+                                    <p class="link-desc">Property transactions and disputes.</p>
+                                </div>
+                            </a>
+                            <a href="#" class="mega-menu-link">
+                                <i class="fas fa-users text-2xl text-accent"></i>
+                                <div class="ml-4">
+                                    <span class="link-text">Family Law</span>
+                                    <p class="link-desc">Compassionate representation.</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <a href="#" id="nav-about" class="hover:text-accent transition duration-300 animated-underline">About Us</a>
+                <a href="#" id="nav-team" class="hover:text-accent transition duration-300 animated-underline">Team</a>
+                <a href="#" id="nav-blog" class="hover:text-accent transition duration-300 animated-underline">Blog</a>
+                <a href="#" id="nav-reviews" class="hover:text-accent transition duration-300 animated-underline">Reviews</a>
+                <a href="#" id="nav-stories" class="hover:text-accent transition duration-300 animated-underline">Stories</a>
+                <a href="faq.html" class="hover:text-accent transition duration-300 animated-underline">FAQ</a>
+                <a href="contact.html" class="bg-accent text-primary font-semibold py-2 px-4 transition duration-300 cta-button flex items-center">
+                    Contact Us
+                    <i class="fas fa-arrow-right ml-2 cta-icon"></i>
+                </a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-2xl" aria-label="Open menu">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-secondary" role="navigation" aria-label="Mobile Navigation">
+            <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Home</a>
+            <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Practice Areas</a>
+            <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">About Us</a>
+            <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Team</a>
+            <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Blog</a>
+            <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Reviews</a>
+            <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Stories</a>
+            <a href="faq.html" class="block py-2 px-4 text-sm hover:bg-primary">FAQ</a>
+            <a href="contact.html" class="block py-2 px-4 text-sm hover:bg-primary">Contact Us</a>
+        </div>
+    </header>
+
+    <main role="main">
+        <!-- Hero Section -->
+        <section id="hero-section" class="bg-primary-overlay-hero text-white relative flex items-center justify-center overflow-hidden">
+            <canvas id="constellation-canvas"></canvas>
+            <div class="container mx-auto px-6 text-center relative z-10 fade-in-up">
+                <h1 id="hero-headline" class="text-4xl md:text-6xl font-bold leading-tight mb-4 font-serif min-h-[80px] md:min-h-[150px]"></h1>
+                <p class="text-lg md:text-xl text-gray-300 mb-8 max-w-3xl mx-auto">Providing expert legal counsel for complex challenges. Your trusted partner in justice.</p>
+                <div class="flex justify-center items-center space-x-4">
+                    <a href="#" class="bg-accent text-primary font-bold py-3 px-8 text-lg cta-button">Request a Free Consultation</a>
+                    <a href="#" class="secondary-button text-white font-bold py-3 px-8 text-lg" data-target-nav="#nav-about">About Our Firm</a>
+                </div>
+            </div>
+            <a href="#practice-areas-section" id="scroll-down-indicator" aria-label="Scroll down">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </section>
+
+        <!-- Practice Areas Section -->
+        <section id="practice-areas-section" class="py-28 bg-light-gray relative gradient-divider">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12 fade-in-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-primary font-serif">Our Practice Areas</h2>
+                    <p class="text-lg text-body mt-4 max-w-3xl mx-auto">Specializing in a wide range of legal fields to provide comprehensive support for you and your business.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="practice-card bg-white p-8 shadow-md hover:shadow-xl transition-all duration-300 fade-in-up">
+                        <span class="border-line top"></span><span class="border-line right"></span><span class="border-line bottom"></span><span class="border-line left"></span>
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-briefcase text-4xl text-accent" aria-hidden="true"></i>
+                            <h3 class="ml-4 text-xl font-semibold text-secondary">Corporate Law</h3>
+                        </div>
+                        <p class="text-body mb-4">From formation to litigation, we provide comprehensive legal services for your business.</p>
+                        <a href="#" class="text-accent font-semibold hover:underline">Learn More &rarr;</a>
+                    </div>
+                    <div class="practice-card bg-white p-8 shadow-md hover:shadow-xl transition-all duration-300 fade-in-up" style="transition-delay: 100ms;">
+                        <span class="border-line top"></span><span class="border-line right"></span><span class="border-line bottom"></span><span class="border-line left"></span>
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-home text-4xl text-accent" aria-hidden="true"></i>
+                            <h3 class="ml-4 text-xl font-semibold text-secondary">Real Estate</h3>
+                        </div>
+                        <p class="text-body mb-4">Navigating residential and commercial real estate transactions with precision and care.</p>
+                        <a href="#" class="text-accent font-semibold hover:underline">Learn More &rarr;</a>
+                    </div>
+                    <div class="practice-card bg-white p-8 shadow-md hover:shadow-xl transition-all duration-300 fade-in-up" style="transition-delay: 200ms;">
+                        <span class="border-line top"></span><span class="border-line right"></span><span class="border-line bottom"></span><span class="border-line left"></span>
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-users text-4xl text-accent" aria-hidden="true"></i>
+                            <h3 class="ml-4 text-xl font-semibold text-secondary">Family Law</h3>
+                        </div>
+                        <p class="text-body mb-4">Compassionate and effective representation in all family law matters.</p>
+                        <a href="#" class="text-accent font-semibold hover:underline">Learn More &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section class="py-28 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="md:w-1/2 fade-in-up relative">
+                        <div id="spot-container" class="absolute inset-0 overflow-hidden z-0"></div>
+                        <div class="image-frame-wrapper relative z-10">
+                            <div class="image-zoom-container">
+                                <img src="images/us.jpg" 
+                                     id="why-choose-us-img"
+                                     alt="Law Firm Team Meeting" class="img-fade-in shadow-xl"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/600x394/0C1B63/FFFFFF?text=Our+Team';">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 fade-in-up subtle-pattern-bg" style="transition-delay: 150ms;">
+                        <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4 font-serif">Experience, Integrity, and Results</h2>
+                        <p class="text-body mb-6">At Lex Veritas, we are committed to upholding the highest standards of legal excellence. Our team of seasoned attorneys brings decades of combined experience to the table, ensuring that you receive the most knowledgeable and effective representation possible. We believe in building lasting relationships with our clients based on trust, transparency, and a relentless pursuit of justice.</p>
+                        <a href="#" class="secondary-button text-primary font-bold py-3 px-8 text-lg mt-6" data-target-nav="#nav-about">Learn More About Our Firm</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Mission Section -->
+        <section class="py-20 bg-secondary-overlay text-white">
+            <div class="container mx-auto px-6 text-center fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-bold font-serif mb-4">Our Mission</h2>
+                <blockquote class="mission-quote">
+                    <p class="text-xl italic text-gray-300 max-w-3xl mx-auto">To provide unparalleled legal representation with a commitment to integrity, a dedication to our clients' success, and a passion for justice that makes a tangible difference in their lives and businesses.</p>
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- Awards & Recognitions Section -->
+        <section class="bg-light-gray">
+            <div class="award-track-container">
+                <div class="award-track-wrapper">
+                    <div class="award-track">
+                        <!-- Logos Set 1 -->
+                        <div class="award-logo-item">
+                            <div class="logo-text logo-style-1">
+                                <div class="main-text">LEGAL EXCELLENCE</div>
+                                <div class="sub-text">2024</div>
+                            </div>
+                            <div class="award-tooltip">Recognized for outstanding performance in corporate law.</div>
+                        </div>
+                        <div class="award-logo-item">
+                            <div class="logo-text logo-style-2">
+                                <div class="main-text">TOP FIRM</div>
+                                <div class="sub-text">NATIONAL</div>
+                            </div>
+                            <div class="award-tooltip">Voted as a top national firm by our peers.</div>
+                        </div>
+                        <div class="award-logo-item">
+                            <div class="logo-text logo-style-3">
+                                <div class="main-text">Client's Choice</div>
+                                <div class="sub-text">AWARD</div>
+                            </div>
+                             <div class="award-tooltip">Awarded for the highest level of client satisfaction.</div>
+                        </div>
+                        <div class="award-logo-item">
+                            <div class="logo-text logo-style-4">
+                                <div class="main-text">Super Lawyers</div>
+                                <div class="sub-text">HONOREE</div>
+                            </div>
+                            <div class="award-tooltip">Selected as a Super Lawyers Honoree for 5 consecutive years.</div>
+                        </div>
+                        <div class="award-logo-item">
+                            <div class="logo-text logo-style-5">
+                                <div class="main-text">Ethics in Law</div>
+                                <div class="sub-text">Committee</div>
+                            </div>
+                            <div class="award-tooltip">Awarded for unwavering commitment to legal ethics.</div>
+                        </div>
+                        <!-- Logos Set 2 (Duplicates for seamless loop) -->
+                        <div class="award-logo-item">
+                            <div class="logo-text logo-style-1">
+                                <div class="main-text">LEGAL EXCELLENCE</div>
+                                <div class="sub-text">2024</div>
+                            </div>
+                            <div class="award-tooltip">Recognized for outstanding performance in corporate law.</div>
+                        </div>
+                        <div class="award-logo-item">
+                            <div class="logo-text logo-style-2">
+                                <div class="main-text">TOP FIRM</div>
+                                <div class="sub-text">NATIONAL</div>
+                            </div>
+                            <div class="award-tooltip">Voted as a top national firm by our peers.</div>
+                        </div>
+                        <div class="award-logo-item">
+                            <div class="logo-text logo-style-3">
+                                <div class="main-text">Client's Choice</div>
+                                <div class="sub-text">AWARD</div>
+                            </div>
+                             <div class="award-tooltip">Awarded for the highest level of client satisfaction.</div>
+                        </div>
+                        <div class="award-logo-item">
+                            <div class="logo-text logo-style-4">
+                                <div class="main-text">Super Lawyers</div>
+                                <div class="sub-text">HONOREE</div>
+                            </div>
+                            <div class="award-tooltip">Selected as a Super Lawyers Honoree for 5 consecutive years.</div>
+                        </div>
+                        <div class="award-logo-item">
+                            <div class="logo-text logo-style-5">
+                                <div class="main-text">Ethics in Law</div>
+                                <div class="sub-text">Committee</div>
+                            </div>
+                            <div class="award-tooltip">Awarded for unwavering commitment to legal ethics.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Animated Statistics Section -->
+        <section id="stats-section" class="py-20 bg-primary-overlay-stats text-white">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="fade-in-up">
+                        <div class="flex flex-col items-center justify-center">
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-4xl text-accent mr-4"></i>
+                                <h3 class="text-5xl font-bold text-accent stat-number" data-target="98">0</h3>
+                            </div>
+                            <p class="mt-2 text-lg stat-label">Successful Cases (%)</p>
+                        </div>
+                    </div>
+                    <div class="fade-in-up" style="transition-delay: 150ms;">
+                        <div class="flex flex-col items-center justify-center">
+                            <div class="flex items-center">
+                                <i class="fas fa-calendar-alt text-4xl text-accent mr-4"></i>
+                                <h3 class="text-5xl font-bold text-accent stat-number" data-target="50">0</h3>
+                            </div>
+                            <p class="mt-2 text-lg stat-label">Years of Combined Experience</p>
+                        </div>
+                    </div>
+                    <div class="fade-in-up" style="transition-delay: 300ms;">
+                        <div class="flex flex-col items-center justify-center">
+                            <div class="flex items-center">
+                                <i class="fas fa-users text-4xl text-accent mr-4"></i>
+                                <h3 class="text-5xl font-bold text-accent stat-number" data-target="250">0</h3>
+                            </div>
+                            <p class="mt-2 text-lg stat-label">Happy Clients</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Meet Our Team Section -->
+        <section class="py-20 bg-light-gray relative gradient-divider">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12 fade-in-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-primary font-serif">Meet Our Attorneys</h2>
+                    <p class="text-lg text-body mt-2">Our dedicated team is here to guide you through every step.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Attorney 1 -->
+                    <div class="flip-card fade-in-up">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <div class="w-32 h-32 mx-auto mb-4 overflow-hidden rounded-full">
+                                    <img src="images/team1.jpg" 
+                                         alt="Attorney Jane Smith" class="w-full h-full img-fade-in object-cover attorney-img"
+                                         onerror="this.onerror=null;this.src='https://placehold.co/200x200/D9D9E2/252B3D?text=J.S.';">
+                                </div>
+                                <h3 class="text-xl font-semibold text-secondary">Jane Smith</h3>
+                                <p class="text-accent mb-2">Managing Partner</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3 class="text-xl font-semibold text-white mb-2">Jane Smith</h3>
+                                <p class="text-sm mb-4">Jane has over 20 years of experience in corporate law, specializing in mergers and acquisitions. She is a graduate of Harvard Law School and is recognized as a leader in her field.</p>
+                                <a href="#" class="text-accent font-semibold hover:underline mt-4">Read Full Bio &rarr;</a>
+                                <div class="flex space-x-4 text-2xl mt-4">
+                                    <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                                    <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                                    <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Attorney 2 -->
+                    <div class="flip-card fade-in-up" style="transition-delay: 150ms;">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <div class="w-32 h-32 mx-auto mb-4 overflow-hidden rounded-full">
+                                    <img src="images/team2.jpg" 
+                                         alt="Attorney Michael Lee" class="w-full h-full img-fade-in object-cover attorney-img"
+                                         onerror="this.onerror=null;this.src='https://placehold.co/200x200/D9D9E2/252B3D?text=M.L.';">
+                                </div>
+                                <h3 class="text-xl font-semibold text-secondary">Michael Lee</h3>
+                                <p class="text-accent mb-2">Senior Partner</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3 class="text-xl font-semibold text-white mb-2">Michael Lee</h3>
+                                <p class="text-sm mb-4">Michael is an expert in real estate law with a track record of success in complex litigation. He is dedicated to achieving the best outcomes for his clients through meticulous preparation.</p>
+                                <a href="#" class="text-accent font-semibold hover:underline mt-4">Read Full Bio &rarr;</a>
+                                <div class="flex space-x-4 text-2xl mt-4">
+                                    <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                                    <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                                    <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Attorney 3 -->
+                    <div class="flip-card fade-in-up" style="transition-delay: 300ms;">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <div class="w-32 h-32 mx-auto mb-4 overflow-hidden rounded-full">
+                                    <img src="images/team3.jpg" 
+                                         alt="Attorney Sarah Chen" class="w-full h-full img-fade-in object-cover attorney-img"
+                                         onerror="this.onerror=null;this.src='https://placehold.co/200x200/D9D9E2/252B3D?text=S.C.';">
+                                </div>
+                                <h3 class="text-xl font-semibold text-secondary">Sarah Chen</h3>
+                                <p class="text-accent mb-2">Associate Attorney</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3 class="text-xl font-semibold text-white mb-2">Sarah Chen</h3>
+                                <p class="text-sm mb-4">Sarah is a passionate advocate for clients in family law matters. She combines compassionate counsel with assertive representation to protect her clients' interests during difficult times.</p>
+                                <a href="#" class="text-accent font-semibold hover:underline mt-4">Read Full Bio &rarr;</a>
+                                <div class="flex space-x-4 text-2xl mt-4">
+                                    <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                                    <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                                    <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                 <div class="mt-12 text-center">
+                    <a href="#" class="secondary-button text-primary font-bold py-3 px-8 text-lg" data-target-nav="#nav-team">Meet The Full Team</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Insights Section -->
+        <section class="py-28 bg-white relative gradient-divider">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12 fade-in-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-primary font-serif">Recent Insights</h2>
+                    <p class="text-lg text-body mt-2">Stay informed with our latest articles and legal analysis.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="insight-card bg-light-gray shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 fade-in-up flex flex-col">
+                        <div class="insight-card-image-wrapper">
+                            <img src="images/blog1.jpg" alt="Article thumbnail" class="w-full h-48 object-cover img-fade-in" onerror="this.onerror=null;this.src='https://placehold.co/400x250/cccccc/252B3D?text=Insight+1';">
+                        </div>
+                        <div class="p-6 flex flex-col">
+                            <h3 class="text-xl font-semibold text-secondary mb-2">Navigating New Corporate Regulations</h3>
+                            <p class="text-body text-sm mb-4">A look into the latest changes in corporate law and what they mean for your business.</p>
+                            <a href="#" class="text-accent font-semibold hover:underline mt-auto">Read More &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="insight-card bg-light-gray shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 fade-in-up flex flex-col" style="transition-delay: 150ms;">
+                        <div class="insight-card-image-wrapper">
+                            <img src="images/blog2.jpg" alt="Article thumbnail" class="w-full h-48 object-cover img-fade-in" onerror="this.onerror=null;this.src='https://placehold.co/400x250/cccccc/252B3D?text=Insight+2';">
+                        </div>
+                        <div class="p-6 flex flex-col">
+                            <h3 class="text-xl font-semibold text-secondary mb-2">Commercial Real Estate Trends in 2024</h3>
+                            <p class="text-body text-sm mb-4">Key trends and legal considerations for investors in the current real estate market.</p>
+                            <a href="#" class="text-accent font-semibold hover:underline mt-auto">Read More &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="insight-card bg-light-gray shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 fade-in-up flex flex-col" style="transition-delay: 300ms;">
+                        <div class="insight-card-image-wrapper">
+                            <img src="images/blog3.jpg" alt="Article thumbnail" class="w-full h-48 object-cover img-fade-in" onerror="this.onerror=null;this.src='https://placehold.co/400x250/cccccc/252B3D?text=Insight+3';">
+                        </div>
+                        <div class="p-6 flex flex-col">
+                            <h3 class="text-xl font-semibold text-secondary mb-2">Understanding Child Custody Laws</h3>
+                            <p class="text-body text-sm mb-4">A compassionate guide to the legal aspects of child custody arrangements.</p>
+                            <a href="#" class="text-accent font-semibold hover:underline mt-auto">Read More &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-12 text-center">
+                    <a href="#" class="secondary-button text-primary font-bold py-3 px-8 text-lg" data-target-nav="#nav-blog">View All Insights</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success Stories Section -->
+        <section class="py-28 bg-light-gray">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12 fade-in-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-primary font-serif">Success Stories</h2>
+                    <p class="text-lg text-body mt-2">Real results for our clients.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Story 1 -->
+                    <div class="bg-white p-8 shadow-md fade-in-up flex flex-col success-story">
+                        <div class="flex-grow">
+                            <h3 class="text-xl font-semibold text-secondary mb-2 reveal-item">Complex Corporate Merger</h3>
+                            <p class="text-body mb-4 reveal-item"><strong class="text-gray-500">Challenge:</strong> A mid-sized tech company faced a complex merger with a larger competitor, involving intricate regulatory hurdles.</p>
+                            <p class="text-body italic reveal-item"><strong class="text-primary not-italic">Action:</strong> Our team provided expert due diligence, negotiated favorable terms, and ensured full regulatory compliance.</p>
+                        </div>
+                        <div class="mt-4 bg-yellow-50 border-l-4 border-accent p-4 reveal-item">
+                             <p class="text-body"><strong class="text-accent flex items-center"><i class="fas fa-gavel mr-2"></i>Result:</strong> A seamless, successful merger that maximized shareholder value and positioned the new entity for market leadership.</p>
+                        </div>
+                    </div>
+                    <!-- Story 2 -->
+                    <div class="bg-white p-8 shadow-md fade-in-up flex flex-col success-story" style="transition-delay: 150ms;">
+                        <div class="flex-grow">
+                            <h3 class="text-xl font-semibold text-secondary mb-2 reveal-item">High-Stakes Property Dispute</h3>
+                            <p class="text-body mb-4 reveal-item"><strong class="text-gray-500">Challenge:</strong> Our client, a property developer, was involved in a high-stakes dispute over zoning and land use rights.</p>
+                            <p class="text-body italic reveal-item"><strong class="text-primary not-italic">Action:</strong> We launched an aggressive litigation strategy, presenting compelling evidence and expert testimony.</p>
+                        </div>
+                        <div class="mt-4 bg-yellow-50 border-l-4 border-accent p-4 reveal-item">
+                            <p class="text-body"><strong class="text-accent flex items-center"><i class="fas fa-gavel mr-2"></i>Result:</strong> A landmark court ruling in our client's favor, securing their development rights and preventing significant financial loss.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-12 text-center">
+                    <a href="#" class="secondary-button text-primary font-bold py-3 px-8 text-lg" data-target-nav="#nav-stories">Read More Success Stories</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="relative py-20 text-white overflow-hidden bg-secondary-overlay">
+            <div class="container mx-auto px-6 text-center relative z-10">
+                <h2 class="text-3xl md:text-4xl font-bold mb-12 fade-in-up font-serif">What Our Clients Say</h2>
+                <div class="testimonial-slider max-w-4xl mx-auto fade-in-up">
+                    <div>
+                        <div class="bg-primary/50 p-8 shadow-lg mx-4 flex flex-col">
+                            <p class="text-lg italic mb-4 flex-grow">"The team at Lex Veritas handled my case with exceptional professionalism and care. I couldn't have asked for a better outcome. They are truly the best in their field."</p>
+                            <a href="#" class="text-accent text-sm hover:underline mb-6">See review on Google &rarr;</a>
+                            <div class="flex items-center justify-center">
+                                <div class="h-16 w-16 border-2 border-accent p-1 mr-4 testimonial-avatar-wrapper rounded-full">
+                                    <img src="https://placehold.co/80x80/D9D9E2/252B3D?text=I" alt="Innovate Corp Logo" class="h-full w-full object-cover rounded-full">
+                                </div>
+                                <div>
+                                    <p class="font-bold text-accent text-xl">- John D., CEO of Innovate Corp</p>
+                                    <div class="flex items-center justify-start mt-1">
+                                        <svg class="w-4 h-4 mr-1 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8c-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4C12.955 4 4 12.955 4 24s8.955 20 20 20s20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4C16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.574l6.19 5.238C42.012 35.846 44 30.228 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>
+                                        <span class="text-xs text-gray-300">via Google</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="bg-primary/50 p-8 shadow-lg mx-4 flex flex-col">
+                            <p class="text-lg italic mb-4 flex-grow">"Their expertise in real estate law saved our project from a major setback. Their guidance was invaluable, and their team was always responsive and supportive."</p>
+                            <a href="#" class="text-accent text-sm hover:underline mb-6">See review on Google &rarr;</a>
+                            <div class="flex items-center justify-center">
+                                <div class="h-16 w-16 border-2 border-accent p-1 mr-4 testimonial-avatar-wrapper rounded-full">
+                                    <img src="https://placehold.co/80x80/D9D9E2/252B3D?text=R" alt="Real Estate Developer Logo" class="h-full w-full object-cover rounded-full">
+                                </div>
+                                <div>
+                                    <p class="font-bold text-accent text-xl">- Emily R., Real Estate Developer</p>
+                                    <div class="flex items-center justify-start mt-1">
+                                        <svg class="w-4 h-4 mr-1 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8c-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4C12.955 4 4 12.955 4 24s8.955 20 20 20s20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4C16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.574l6.19 5.238C42.012 35.846 44 30.228 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>
+                                        <span class="text-xs text-gray-300">via Google</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="bg-primary/50 p-8 shadow-lg mx-4 flex flex-col">
+                            <p class="text-lg italic mb-4 flex-grow">"Navigating family law is incredibly stressful, but I felt supported and understood every step of the way. I am so grateful for their compassionate counsel."</p>
+                            <a href="#" class="text-accent text-sm hover:underline mb-6">See review on Google &rarr;</a>
+                            <div class="flex items-center justify-center">
+                                <div class="h-16 w-16 border-2 border-accent p-1 mr-4 testimonial-avatar-wrapper rounded-full">
+                                    <img src="https://placehold.co/80x80/D9D9E2/252B3D?text=D" alt="Client Logo" class="h-full w-full object-cover rounded-full">
+                                </div>
+                                <div>
+                                    <p class="font-bold text-accent text-xl">- David P., Private Client</p>
+                                    <div class="flex items-center justify-start mt-1">
+                                        <svg class="w-4 h-4 mr-1 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8c-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4C12.955 4 4 12.955 4 24s8.955 20 20 20s20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4C16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.574l6.19 5.238C42.012 35.846 44 30.228 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>
+                                        <span class="text-xs text-gray-300">via Google</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-12 text-center">
+                    <a href="#" class="secondary-button text-white font-bold py-3 px-8 text-lg" data-target-nav="#nav-reviews">See All Reviews</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Location & Map Section -->
+        <section class="bg-light-gray">
+            <div class="container mx-auto px-6 py-20 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in-up">
+                    <h2 class="text-3xl font-bold text-primary mb-4 font-serif">Visit Our Office</h2>
+                    <p class="text-body mb-4">We are conveniently located in the heart of the city. We welcome you to schedule a meeting to discuss your legal needs.</p>
+                    <div class="space-y-3">
+                        <p class="flex items-center"><i class="fas fa-map-marker-alt text-accent w-6" aria-hidden="true"></i> 123 Legal Avenue, Suite 500, Metropolis, USA 12345</p>
+                        <p class="flex items-center"><i class="fas fa-phone text-accent w-6" aria-hidden="true"></i> (123) 456-7890</p>
+                        <p class="flex items-center"><i class="fas fa-envelope text-accent w-6" aria-hidden="true"></i> contact@lexveritas.com</p>
+                    </div>
+                </div>
+                <div class="fade-in-up" style="transition-delay: 150ms;">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.2195956038824!2d-73.98825078459395!3d40.75712237932699!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6452555%3A0x196e3b250278f89d!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1662588358361!5m2!1sen!2sus"
+                        width="100%" 
+                        height="350" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        class="shadow-xl"
+                        title="Office Location Map">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-20 bg-secondary-overlay text-white">
+            <div class="container mx-auto px-6 text-center fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-bold font-serif mb-4">Ready to Discuss Your Case?</h2>
+                <p class="text-lg text-gray-300 max-w-3xl mx-auto mb-8">Let's take the next step. Contact us today for a confidential, no-obligation consultation to discuss your legal needs.</p>
+                <a href="contact.html" class="bg-accent text-primary font-bold py-3 px-8 text-lg cta-button inline-flex items-center">
+                    Contact Us Now
+                    <i class="fas fa-arrow-right ml-2 cta-icon"></i>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="main-footer-section" class="bg-primary-overlay-footer text-white" role="contentinfo">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <div class="md:col-span-4">
+                    <h3 class="text-2xl font-bold text-accent mb-4 font-serif inline-block border border-white/50 px-4 py-2">LEX VERITAS</h3>
+                    <p class="text-gray-300 pr-8 mt-4">Your trusted legal partners, dedicated to excellence and justice. We provide expert counsel across a wide range of practice areas.</p>
+                    <div class="mt-8">
+                        <h4 class="font-semibold text-lg mb-4">Subscribe to Our Newsletter</h4>
+                        <form class="newsletter-form flex">
+                            <div class="input-wrapper">
+                                <i class="fas fa-envelope newsletter-icon"></i>
+                                <input type="email" placeholder="Your email address" class="newsletter-input w-full px-4 py-2 border-0 bg-white text-gray-800 focus:outline-none" required>
+                            </div>
+                            <button type="submit" class="bg-accent text-primary font-bold px-6 py-2 hover:bg-yellow-400 transition">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="md:col-span-2 md:border-l md:border-white/20 md:pl-8">
+                    <h4 class="font-semibold text-lg mb-4">Our Firm</h4>
+                    <ul class="space-y-2">
+                        <li class="footer-link-reveal"><a href="#" class="hover:text-accent animated-underline">About Us</a></li>
+                        <li class="footer-link-reveal"><a href="#" class="hover:text-accent animated-underline">Our Team</a></li>
+                        <li class="footer-link-reveal"><a href="#" class="hover:text-accent animated-underline">Blog</a></li>
+                        <li class="footer-link-reveal"><a href="#" class="hover:text-accent animated-underline">Reviews</a></li>
+                        <li class="footer-link-reveal"><a href="#" class="hover:text-accent animated-underline">Stories</a></li>
+                    </ul>
+                </div>
+                 <div class="md:col-span-2 md:border-l md:border-white/20 md:pl-8">
+                    <h4 class="font-semibold text-lg mb-4">Help & Support</h4>
+                    <ul class="space-y-2">
+                        <li class="footer-link-reveal"><a href="#" class="hover:text-accent animated-underline">Practice Areas</a></li>
+                        <li class="footer-link-reveal"><a href="#" class="hover:text-accent animated-underline">Contact Us</a></li>
+                        <li class="footer-link-reveal"><a href="#" class="hover:text-accent animated-underline">Privacy Policy</a></li>
+                        <li class="footer-link-reveal"><a href="#" class="hover:text-accent animated-underline">Legal Disclaimer</a></li>
+                    </ul>
+                </div>
+                <div class="md:col-span-4 md:border-l md:border-white/20 md:pl-8">
+                    <h4 class="font-semibold text-lg mb-4">Connect With Us</h4>
+                    <div class="flex space-x-4 text-2xl">
+                        <a href="#" class="hover:text-accent" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                        <a href="#" class="hover:text-accent" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                        <a href="#" class="hover:text-accent" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-white/20 pt-6 text-center text-gray-400">
+                <p class="flex items-center justify-center">
+                    <span class="font-serif text-accent border border-accent/50 px-1 py-0 text-xs mr-2">LV</span>
+                    &copy; 2024 Lex Veritas Law Firm. All Rights Reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="bg-accent text-primary shadow-lg hover:bg-yellow-400 transition duration-300 flex" aria-label="Back to top">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- Live Chat Widget -->
+    <div id="chat-widget">
+        <div id="chat-bubble">
+            <i class="fas fa-comments" aria-hidden="true"></i>
+        </div>
+        <div id="chat-window">
+            <div id="chat-header">
+                <span>Chat with Us</span>
+                <span id="close-chat">&times;</span>
+            </div>
+            <div id="chat-body">
+                <p class="text-sm text-gray-600">Welcome! How can we help you today?</p>
+            </div>
+            <div id="chat-footer">
+                <input type="text" placeholder="Type your message...">
+                <button><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Cookie Banner -->
+    <div id="cookie-banner">
+        <p class="text-sm">This website uses cookies to ensure you get the best experience. By continuing to use this site, you agree to our use of cookies.</p>
+        <button id="accept-cookies" class="bg-accent text-primary font-bold px-4 py-2 hover:bg-yellow-400 transition">Accept</button>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // Function to adjust hero section height
+            function adjustHeroHeight() {
+                const topBarHeight = $('#top-bar').outerHeight() || 0;
+                const mainHeaderHeight = $('#main-header').outerHeight() || 0;
+                const totalHeaderHeight = topBarHeight + mainHeaderHeight;
+                $('#hero-section').css('height', `calc(100vh - ${totalHeaderHeight}px)`);
+            }
+
+            // Adjust hero height on load and on window resize
+            adjustHeroHeight();
+            $(window).on('resize', adjustHeroHeight);
+            
+            // Mobile menu toggle
+            $('#mobile-menu-button').click(function() {
+                $('#mobile-menu').slideToggle();
+            });
+
+            // Initialize Testimonial Slider
+            $('.testimonial-slider').slick({
+                dots: true,
+                arrows: false,
+                infinite: true,
+                speed: 500,
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                autoplay: true,
+                autoplaySpeed: 5000,
+            });
+
+            // Scroll-based animations and interactions
+            var statsAnimated = false;
+            var header = $('#main-header');
+            var backToTopBtn = $('#back-to-top');
+
+            function isElementInViewport(el) {
+                if (typeof jQuery === "function" && el instanceof jQuery) {
+                    el = el[0];
+                }
+                var rect = el.getBoundingClientRect();
+                return (
+                    rect.top < window.innerHeight && rect.bottom >= 0
+                );
+            }
+
+            function animateStats() {
+                $('.stat-number').each(function () {
+                    var $this = $(this);
+                    var targetLabel = $this.closest('.flex-col').find('.stat-label');
+                    $this.prop('Counter', 0).animate({
+                        Counter: $this.data('target')
+                    }, {
+                        duration: 1500,
+                        easing: 'swing',
+                        step: function (now) {
+                            $this.text(Math.ceil(now));
+                        },
+                        complete: function() {
+                            targetLabel.addClass('visible');
+                        }
+                    });
+                });
+            }
+            
+            function updateProgressBar() {
+                var scrollTop = $(window).scrollTop();
+                var docHeight = $(document).height();
+                var winHeight = $(window).height();
+                var scrollPercent = (scrollTop) / (docHeight - winHeight);
+                var scrollPercentRounded = scrollPercent * 100;
+                $('#scroll-progress-bar').css('width', scrollPercentRounded + '%');
+            }
+
+            function checkAnimation() {
+                // Fade-in-up animation
+                $('.fade-in-up').each(function() {
+                    if (isElementInViewport($(this))) {
+                        $(this).addClass('visible');
+                    }
+                });
+
+                // Image fade-in animation
+                $('.img-fade-in').each(function() {
+                    if (isElementInViewport($(this))) {
+                        $(this).addClass('loaded');
+                    }
+                });
+
+                // Stats counter animation (run only once)
+                if (!statsAnimated && isElementInViewport($('#stats-section'))) {
+                    animateStats();
+                    statsAnimated = true;
+                }
+
+                // Success Story reveal animation
+                $('.success-story').each(function() {
+                    if (isElementInViewport($(this)) && !$(this).hasClass('revealed')) {
+                        $(this).addClass('revealed'); // Add class to prevent re-triggering
+                        $(this).find('.reveal-item').each(function(index) {
+                            var $item = $(this);
+                            setTimeout(function() {
+                                $item.addClass('visible');
+                            }, index * 200); // Stagger the animation
+                        });
+                    }
+                });
+                
+                // Footer link reveal animation
+                if (isElementInViewport($('#main-footer-section')) && !$('#main-footer-section').hasClass('links-revealed')) {
+                    $('#main-footer-section').addClass('links-revealed');
+                    $('.footer-link-reveal').each(function(index) {
+                        var $item = $(this);
+                        setTimeout(function() {
+                            $item.addClass('visible');
+                        }, index * 150); // Stagger the animation
+                    });
+                }
+            }
+            
+            // Handle all scroll events
+            $(window).on('scroll', function() {
+                var scrollPos = $(this).scrollTop();
+
+                // Header enhancement
+                if (scrollPos > 50) {
+                    header.addClass('scrolled');
+                } else {
+                    header.removeClass('scrolled');
+                }
+
+                // Back to top button
+                if (scrollPos > 300) {
+                    backToTopBtn.css('display', 'flex');
+                } else {
+                    backToTopBtn.fadeOut();
+                }
+
+                // General animations
+                checkAnimation();
+                updateProgressBar();
+            });
+
+            // Back to top click event
+            backToTopBtn.on('click', function() {
+                $('html, body').animate({scrollTop: 0}, 800);
+            });
+
+            // Live Chat functionality
+            $('#chat-bubble').on('click', function() {
+                $('#chat-window').toggleClass('open');
+            });
+            $('#close-chat').on('click', function() {
+                $('#chat-window').removeClass('open');
+            });
+
+            // Cookie Banner
+            if (!localStorage.getItem('cookiesAccepted')) {
+                $('#cookie-banner').css('display', 'flex');
+            }
+
+            $('#accept-cookies').on('click', function() {
+                localStorage.setItem('cookiesAccepted', 'true');
+                $('#cookie-banner').fadeOut();
+            });
+
+            // Form Submission
+            $('#contact-form').on('submit', function(e) {
+                e.preventDefault(); 
+                $('#success-message').slideDown();
+                setTimeout(function() {
+                    $('#success-message').slideUp();
+                    $('#contact-form')[0].reset();
+                    $('.form-input').blur(); 
+                }, 5000);
+            });
+
+            // Constellation Canvas Animation
+            const canvas = document.getElementById('constellation-canvas');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                let particles = [];
+                const connectRadius = 150;
+
+                const scalesPoints = [
+                    { x: 0.20, y: 0.25 }, { x: 0.25, y: 0.25 }, { x: 0.30, y: 0.25 }, { x: 0.35, y: 0.25 }, { x: 0.40, y: 0.25 }, { x: 0.45, y: 0.25 }, { x: 0.50, y: 0.25 }, { x: 0.55, y: 0.25 }, { x: 0.60, y: 0.25 }, { x: 0.65, y: 0.25 }, { x: 0.70, y: 0.25 }, { x: 0.75, y: 0.25 }, { x: 0.80, y: 0.25 },
+                    { x: 0.50, y: 0.25 }, { x: 0.50, y: 0.20 }, { x: 0.50, y: 0.15 },
+                    { x: 0.50, y: 0.25 }, { x: 0.50, y: 0.30 }, { x: 0.50, y: 0.35 }, { x: 0.50, y: 0.40 }, { x: 0.50, y: 0.45 }, { x: 0.50, y: 0.50 }, { x: 0.50, y: 0.55 }, { x: 0.50, y: 0.60 }, { x: 0.50, y: 0.65 }, { x: 0.50, y: 0.70 }, { x: 0.50, y: 0.75 },
+                    { x: 0.20, y: 0.25 }, { x: 0.20, y: 0.30 }, { x: 0.20, y: 0.35 }, { x: 0.20, y: 0.40 }, { x: 0.20, y: 0.45 },
+                    { x: 0.80, y: 0.25 }, { x: 0.80, y: 0.30 }, { x: 0.80, y: 0.35 }, { x: 0.80, y: 0.40 }, { x: 0.80, y: 0.45 },
+                    { x: 0.20, y: 0.45 }, { x: 0.15, y: 0.50 }, { x: 0.10, y: 0.55 },
+                    { x: 0.20, y: 0.45 }, { x: 0.25, y: 0.50 }, { x: 0.30, y: 0.55 },
+                    { x: 0.80, y: 0.45 }, { x: 0.75, y: 0.50 }, { x: 0.70, y: 0.55 },
+                    { x: 0.80, y: 0.45 }, { x: 0.85, y: 0.50 }, { x: 0.90, y: 0.55 },
+                    { x: 0.10, y: 0.55 }, { x: 0.12, y: 0.58 }, { x: 0.15, y: 0.60 }, { x: 0.18, y: 0.615 }, { x: 0.20, y: 0.62 }, { x: 0.22, y: 0.615 }, { x: 0.25, y: 0.60 }, { x: 0.28, y: 0.58 }, { x: 0.30, y: 0.55 },
+                    { x: 0.70, y: 0.55 }, { x: 0.72, y: 0.58 }, { x: 0.75, y: 0.60 }, { x: 0.78, y: 0.615 }, { x: 0.80, y: 0.62 }, { x: 0.82, y: 0.615 }, { x: 0.85, y: 0.60 }, { x: 0.88, y: 0.58 }, { x: 0.90, y: 0.55 },
+                    { x: 0.50, y: 0.35 }, { x: 0.40, y: 0.40 }, { x: 0.30, y: 0.45 },
+                    { x: 0.50, y: 0.35 }, { x: 0.60, y: 0.40 }, { x: 0.70, y: 0.45 },
+                    { x: 0.45, y: 0.75 }, { x: 0.48, y: 0.75 }, { x: 0.52, y: 0.75 }, { x: 0.55, y: 0.75 }
+                ];
+
+                function resizeCanvas() {
+                    canvas.width = window.innerWidth;
+                    canvas.height = canvas.parentElement.offsetHeight;
+                }
+
+                class Particle {
+                    constructor(x, y, radius, color, velocity) {
+                        this.x = x;
+                        this.y = y;
+                        this.originX = x;
+                        this.originY = y;
+                        this.radius = radius;
+                        this.color = color;
+                        this.velocity = velocity;
+                    }
+
+                    draw() {
+                        ctx.beginPath();
+                        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2, false);
+                        ctx.fillStyle = this.color;
+                        ctx.fill();
+                    }
+
+                    update() {
+                        this.x += this.velocity.x;
+                        this.y += this.velocity.y;
+
+                        if (Math.abs(this.x - this.originX) > 10 || Math.abs(this.y - this.originY) > 10) {
+                            this.velocity.x *= -1;
+                            this.velocity.y *= -1;
+                        }
+                        
+                        this.draw();
+                    }
+                }
+
+                function init() {
+                    particles = [];
+                    scalesPoints.forEach(point => {
+                        const radius = Math.random() * 1.5 + 1;
+                        const x = point.x * canvas.width;
+                        const y = point.y * canvas.height;
+                        const velocity = {
+                            x: (Math.random() - 0.5) * 0.2,
+                            y: (Math.random() - 0.5) * 0.2
+                        };
+                        particles.push(new Particle(x, y, radius, 'rgba(255, 255, 255, 0.7)', velocity));
+                    });
+                }
+
+                function connect() {
+                    for (let a = 0; a < particles.length; a++) {
+                        for (let b = a; b < particles.length; b++) {
+                            const distance = Math.sqrt(
+                                (particles[a].x - particles[b].x) ** 2 + (particles[a].y - particles[b].y) ** 2
+                            );
+
+                            if (distance < connectRadius) {
+                                ctx.strokeStyle = `rgba(255, 255, 255, ${1 - distance / connectRadius})`;
+                                ctx.lineWidth = 0.5;
+                                ctx.beginPath();
+                                ctx.moveTo(particles[a].x, particles[a].y);
+                                ctx.lineTo(particles[b].x, particles[b].y);
+                                ctx.stroke();
+                            }
+                        }
+                    }
+                }
+
+                function animate() {
+                    requestAnimationFrame(animate);
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    particles.forEach(particle => {
+                        particle.update();
+                    });
+                    connect();
+                }
+
+                window.addEventListener('resize', () => {
+                    resizeCanvas();
+                    init();
+                });
+
+                resizeCanvas();
+                init();
+                animate();
+            }
+
+            // Typewriter Effect
+            const headline = $('#hero-headline');
+            if(headline.length) {
+                const text = "Dedicated Legal Representation";
+                let i = 0;
+                headline.html(""); // Clear existing text
+                const typing = setInterval(() => {
+                    if (i < text.length) {
+                        headline.append(text.charAt(i));
+                        i++;
+                    } else {
+                        clearInterval(typing);
+                        headline.append('<span class="typewriter-cursor"></span>');
+                    }
+                }, 50);
+            }
+
+            // CTA Hover effect for nav links
+            $('[data-target-nav]').hover(
+                function() {
+                    const target = $(this).data('target-nav');
+                    $(target).addClass('hover-highlight');
+                },
+                function() {
+                    const target = $(this).data('target-nav');
+                    $(target).removeClass('hover-highlight');
+                }
+            );
+            
+            // Initial check on load
+            checkAnimation();
+            updateProgressBar();
+        });
+    </script>
+
+</body>
+</html>

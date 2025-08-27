@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lex Veritas - FAQ</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter, Playfair Display, Roboto Slab, Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&family=Roboto+Slab:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+
+    <!-- jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+    <!-- FAQPage Schema for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "What types of cases does your firm handle?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Our firm specializes in a wide range of legal areas, including Corporate Law, Real Estate Law, and Family Law. We also have experience in litigation and dispute resolution. Please visit our Practice Areas page for a comprehensive list of our services."
+        }
+      },{
+        "@type": "Question",
+        "name": "How much does an initial consultation cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We offer a free initial consultation to discuss the details of your case. This allows us to understand your situation and determine how we can best assist you. There is no obligation to hire our firm after the consultation."
+        }
+      },{
+        "@type": "Question",
+        "name": "What should I bring to my first meeting with an attorney?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For your first meeting, it is helpful to bring all documents related to your case. This may include contracts, correspondence, court notices, and any other relevant paperwork. A written summary of events and a list of questions you have can also be very beneficial."
+        }
+      },{
+        "@type": "Question",
+        "name": "How will I be kept informed about the progress of my case?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We believe in transparent and consistent communication. You will be assigned a primary attorney who will provide you with regular updates via phone or email. You will also have access to our client portal where you can view documents and track the status of your case at any time."
+        }
+      },{
+        "@type": "Question",
+        "name": "What are your firm's fees and billing structure?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Our fee structure varies depending on the type and complexity of the case. We offer several billing options, including hourly rates, flat fees, and contingency fees for certain cases. We will discuss all fees and provide a clear, written agreement before beginning any work on your case."
+        }
+      },{
+        "@type": "Question",
+        "name": "How long will my case take?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The duration of a legal case can vary significantly depending on its complexity, the cooperation of the opposing party, and court schedules. During your initial consultation, we can provide an estimated timeline based on the specifics of your situation."
+        }
+      }]
+    }
+    </script>
+
+    <style>
+        /* Reusing styles from home.html for consistency */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #252B3D;
+            background-image: url('images/hero.jpg');
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+            overflow-x: hidden;
+        }
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .bg-primary { background-color: #000349; }
+        .bg-secondary { background-color: #0C1B63; }
+        .text-accent { color: #E6A61E; }
+        .bg-accent { background-color: #E6A61E; }
+        .border-accent { border-color: #E6A61E; }
+        .bg-light-gray { background-color: #F8F9FA; }
+        .text-primary { color: #000349; }
+        .text-secondary { color: #0C1B63; }
+        .text-body { color: #252B3D; line-height: 1.75; }
+
+        .bg-primary-overlay-header { background-color: rgba(0, 3, 73, 0.95); }
+        .bg-primary-overlay-footer { background-color: rgba(0, 3, 73, 0.95); }
+        .bg-primary-overlay-hero { background-color: rgba(0, 3, 73, 0.80); }
+
+
+        /* Page-specific styles for FAQ */
+        .faq-item {
+            border-bottom: 1px solid #D9D9E2;
+        }
+        .faq-question {
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .faq-question:hover {
+            background-color: #f0f2f5;
+        }
+        .faq-answer {
+            display: none;
+            padding: 1.5rem;
+            background-color: #ffffff;
+            opacity: 0; 
+        }
+        .faq-icon {
+            transition: transform 0.3s ease-in-out;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        .faq-item.active .faq-question h3 {
+            color: #E6A61E;
+            font-weight: 700;
+        }
+        
+        /* Button Hover Effect */
+        .cta-button {
+            transition: all 0.3s ease-in-out;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(230, 166, 30, 0.3);
+        }
+        .cta-button .cta-icon {
+            transition: transform 0.3s ease;
+        }
+        .cta-button:hover .cta-icon {
+            transform: translateX(4px);
+        }
+        
+        /* Animated Link Underlines */
+        .animated-underline {
+            position: relative;
+            text-decoration: none;
+            padding-bottom: 4px;
+        }
+        .animated-underline::after {
+            content: '';
+            position: absolute;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            background: #E6A61E;
+            transition: width 0.3s ease-in-out;
+        }
+        .animated-underline:hover::after, .animated-underline.active::after {
+            width: 100%;
+        }
+        nav a.active {
+            color: #E6A61E !important;
+        }
+
+        /* Mega Menu from home.html */
+        .dropdown:hover .mega-menu {
+            display: grid;
+        }
+        .mega-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            background-color: white;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            padding: 2rem;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            opacity: 0;
+            animation: fadeInDown 0.3s ease-out forwards;
+        }
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+        .mega-menu-link {
+            color: #252B3D;
+            display: flex;
+            align-items: center;
+            padding: 0.5rem;
+            transition: color 0.2s, background-color 0.2s;
+        }
+        .mega-menu-link:hover {
+            color: #000349;
+            background-color: #F8F9FA;
+        }
+        .mega-menu-link i {
+            width: 30px;
+        }
+        .mega-menu-link .link-text {
+            font-weight: 600;
+        }
+        .mega-menu-link .link-desc {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+        
+        /* Newsletter from home.html */
+        .newsletter-form .input-wrapper {
+            position: relative;
+            flex-grow: 1;
+        }
+        .newsletter-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            pointer-events: none;
+        }
+        .newsletter-input {
+            padding-left: 2.5rem;
+        }
+        input.newsletter-input::placeholder { 
+            color: #9ca3af;
+            opacity: 1; 
+        }
+
+        /* Header Shrink styles */
+        #main-header {
+            transition: background-color 0.5s ease, backdrop-filter 0.5s ease;
+             border-bottom: 1px solid transparent;
+        }
+        #main-header.scrolled {
+            background-color: rgba(0, 3, 73, 0.95);
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        #main-header .container {
+            transition: padding 0.5s ease;
+        }
+        #main-header.scrolled .container {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+        .header-logo {
+            transition: font-size 0.5s ease, padding 0.5s ease;
+        }
+        #main-header.scrolled .header-logo {
+            font-size: 1.25rem;
+            padding: 0.25rem 0.75rem;
+        }
+
+        /* Search Bar Styles */
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            pointer-events: none;
+        }
+        #faq-search {
+            padding-left: 3rem;
+            border: 1px solid #D9D9E2;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        #faq-search:focus {
+            outline: none;
+            border-color: #E6A61E;
+            box-shadow: 0 0 0 3px rgba(230, 166, 30, 0.2);
+        }
+
+        /* Sticky Wrapper for Sidebar and Search */
+        .sticky-wrapper {
+            position: sticky;
+            top: 100px; 
+            z-index: 10;
+        }
+        .sticky-wrapper .search-container {
+            background-color: #F8F9FA;
+        }
+        .sticky-wrapper::after {
+            content: '';
+            position: absolute;
+            bottom: -2rem;
+            left: 0;
+            right: 0;
+            height: 2rem;
+            background: linear-gradient(to bottom, #F8F9FA, transparent);
+            pointer-events: none;
+            display: none;
+        }
+
+
+        /* Improved Sidebar Tree Styles */
+        .sidebar-category-link {
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        .sidebar-category-link.active-category {
+            background-color: #f0f2f5;
+            border-left-color: #E6A61E;
+            color: #000349;
+            font-weight: 700;
+        }
+        .sidebar-question-list {
+            position: relative;
+            padding-left: 1.25rem;
+        }
+        .sidebar-question-list::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #e5e7eb;
+        }
+        .sidebar-question-list li {
+            position: relative;
+        }
+        .sidebar-question-list li::before {
+            content: '';
+            position: absolute;
+            left: -1.25rem;
+            top: 0.75rem;
+            width: 1.25rem;
+            height: 2px;
+            background-color: #e5e7eb;
+        }
+        .sidebar-question-link {
+            transition: color 0.2s, border-left-color 0.2s;
+            padding-left: 0.75rem;
+        }
+        .sidebar-question-link.active {
+            color: #E6A61E;
+            font-weight: 600;
+        }
+
+        /* Copy Link & Share Icon Styles */
+        .copy-link-icon {
+            opacity: 0.3;
+            transition: opacity 0.3s ease, color 0.2s ease;
+        }
+        .faq-question:hover .copy-link-icon {
+            opacity: 1;
+        }
+        .copy-link-icon:hover {
+             color: #E6A61E;
+        }
+        .social-share-icons {
+            opacity: 0;
+            transform: translateX(-15px); /* Start from the left */
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            pointer-events: none;
+        }
+        .faq-question:hover .social-share-icons {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+        }
+        .social-share-icons a {
+             transition: color 0.2s ease;
+        }
+        .social-share-icons a:hover {
+            color: #E6A61E;
+        }
+
+        #copy-tooltip {
+            position: fixed;
+            background-color: #252B3D;
+            color: white;
+            padding: 0.5rem 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Search Highlight Style */
+        .highlight {
+            background-color: #fef3c7; /* yellow-100 */
+        }
+
+        /* Jargon Tooltip Styles */
+        .jargon {
+            border-bottom: 2px dotted #E6A61E;
+            cursor: help;
+            position: relative;
+        }
+        .jargon-tooltip {
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #252B3D;
+            color: white;
+            padding: 0.5rem 1rem;
+            width: 250px;
+            font-size: 0.875rem;
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+            z-index: 20;
+        }
+        .jargon:hover .jargon-tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Attorney Avatar Styles */
+        .attorney-byline {
+            background-color: #f0f2f5;
+            cursor: pointer;
+            transition: box-shadow 0.2s ease;
+        }
+        .attorney-byline:hover {
+            box-shadow: 0 0 0 2px #E6A61E;
+        }
+        
+        /* Search Snippet Style */
+        .search-snippet {
+            background-color: #f8fafc; /* gray-50 */
+            border-top: 1px dashed #e5e7eb;
+        }
+
+        /* Form Field Styles */
+        .form-group {
+            position: relative;
+        }
+        .form-input {
+            border: 1px solid #D9D9E2;
+            padding: 0.75rem 1rem;
+            width: 100%;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #E6A61E;
+            box-shadow: 0 0 0 2px rgba(230, 166, 30, 0.2), inset 0 1px 2px rgba(0,0,0,0.1);
+        }
+        .form-label {
+            position: absolute;
+            left: 1rem;
+            top: 0.85rem;
+            color: #6b7280;
+            pointer-events: none;
+            transition: all 0.2s ease-out;
+        }
+        .form-input:focus ~ .form-label,
+        .form-input:not(:placeholder-shown) ~ .form-label {
+            top: -0.65rem;
+            left: 0.75rem;
+            font-size: 0.75rem;
+            color: #E6A61E;
+            background-color: white;
+            padding: 0 0.25rem;
+        }
+
+        /* Feedback Widget Styles */
+        .feedback-widget {
+            border-top: 1px solid #e5e7eb;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+        }
+        .feedback-button {
+            border: 1px solid #D9D9E2;
+            padding: 0.25rem 0.75rem;
+            transition: all 0.2s ease;
+        }
+        .feedback-button:hover {
+            background-color: #f0f2f5;
+            border-color: #a0aec0;
+        }
+        .feedback-button.active {
+            background-color: #E6A61E;
+            color: #000349;
+            border-color: #E6A61E;
+        }
+
+        /* Attorney Modal Styles */
+        #attorney-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 3, 73, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        #attorney-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.95);
+            background-color: white;
+            width: 90%;
+            max-width: 400px;
+            z-index: 1001;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        #attorney-modal-overlay.visible, #attorney-modal.visible {
+            display: block;
+            opacity: 1;
+        }
+        #attorney-modal.visible {
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        /* Scroll Animation */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Back to Top Button */
+        #back-to-top {
+            position: fixed;
+            bottom: 25px;
+            right: 20px;
+            display: none;
+            z-index: 100;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Live Chat Widget */
+        #chat-widget {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+        #chat-bubble {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #000349;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+        #chat-bubble:hover {
+            transform: scale(1.1);
+        }
+        #chat-window {
+            display: none;
+            position: fixed;
+            bottom: 90px;
+            left: 20px;
+            width: 350px;
+            height: 450px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            flex-direction: column;
+            overflow: hidden;
+        }
+        #chat-window.open {
+            display: flex;
+        }
+        #chat-header {
+            background-color: #000349;
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #close-chat {
+            cursor: pointer;
+            font-size: 20px;
+        }
+        #chat-body {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background-color: #f4f7f9;
+        }
+        #chat-footer {
+            padding: 15px;
+            border-top: 1px solid #ddd;
+            display: flex;
+        }
+        #chat-footer input {
+            flex-grow: 1;
+            border: 1px solid #ccc;
+            padding: 8px;
+            margin-right: 10px;
+        }
+        #chat-footer button {
+            background-color: #E6A61E;
+            color: #000349;
+            border: none;
+            padding: 8px 12px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div id="top-bar" class="bg-primary-overlay-header text-white text-sm border-b border-white/20">
+        <div class="container mx-auto px-6 py-2 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <span><i class="fas fa-phone mr-2" aria-hidden="true"></i> (123) 456-7890</span>
+                <span class="hidden sm:inline-block"><i class="fas fa-envelope mr-2" aria-hidden="true"></i> contact@lexveritas.com</span>
+            </div>
+            <div class="hidden md:flex items-center">
+                <i class="fas fa-clock mr-2" aria-hidden="true"></i>
+                <span>Office Hours: Mon-Fri 9am-5pm</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="main-header" class="bg-primary-overlay-hero text-white sticky top-0 z-50 shadow-lg" role="banner">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="home.html" class="text-2xl font-bold text-accent font-serif header-logo border border-white/50 px-4 py-2">LEX VERITAS</a>
+            <nav class="hidden md:flex items-center space-x-8" role="navigation" aria-label="Main Navigation">
+                <a href="home.html" class="hover:text-accent transition duration-300 animated-underline">Home</a>
+                <div class="relative dropdown">
+                    <a href="#" class="hover:text-accent transition duration-300 animated-underline flex items-center">
+                        Practice Areas <i class="fas fa-chevron-down text-xs ml-2"></i>
+                    </a>
+                    <div class="mega-menu">
+                        <div class="space-y-4">
+                            <a href="#" class="mega-menu-link">
+                                <i class="fas fa-briefcase text-2xl text-accent"></i>
+                                <div class="ml-4">
+                                    <span class="link-text">Corporate Law</span>
+                                    <p class="link-desc">Legal services for your business.</p>
+                                </div>
+                            </a>
+                             <a href="#" class="mega-menu-link">
+                                <i class="fas fa-landmark text-2xl text-accent"></i>
+                                <div class="ml-4">
+                                    <span class="link-text">Litigation</span>
+                                    <p class="link-desc">Representation in court.</p>
+                                </div>
+                            </a>
+                        </div>
+                         <div class="space-y-4">
+                            <a href="#" class="mega-menu-link">
+                                <i class="fas fa-home text-2xl text-accent"></i>
+                                <div class="ml-4">
+                                    <span class="link-text">Real Estate Law</span>
+                                    <p class="link-desc">Property transactions and disputes.</p>
+                                </div>
+                            </a>
+                            <a href="#" class="mega-menu-link">
+                                <i class="fas fa-users text-2xl text-accent"></i>
+                                <div class="ml-4">
+                                    <span class="link-text">Family Law</span>
+                                    <p class="link-desc">Compassionate representation.</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <a href="#" class="hover:text-accent transition duration-300 animated-underline">About Us</a>
+                <a href="#" class="hover:text-accent transition duration-300 animated-underline">Team</a>
+                <a href="#" class="hover:text-accent transition duration-300 animated-underline">Blog</a>
+                <a href="#" class="hover:text-accent transition duration-300 animated-underline">Reviews</a>
+                <a href="#" class="hover:text-accent transition duration-300 animated-underline">Stories</a>
+                <a href="faq.html" class="hover:text-accent transition duration-300 animated-underline active">FAQ</a>
+                <a href="#" class="bg-accent text-primary font-semibold py-2 px-4 transition duration-300 cta-button flex items-center">
+                    Contact Us
+                    <i class="fas fa-arrow-right ml-2 cta-icon"></i>
+                </a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-2xl" aria-label="Open menu">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-secondary" role="navigation" aria-label="Mobile Navigation">
+            <a href="home.html" class="block py-2 px-4 text-sm hover:bg-primary">Home</a>
+            <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Practice Areas</a>
+            <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">About Us</a>
+            <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Team</a>
+            <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Blog</a>
+            <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Reviews</a>
+            <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Stories</a>
+            <a href="faq.html" class="block py-2 px-4 text-sm hover:bg-primary bg-primary">FAQ</a>
+            <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Contact Us</a>
+        </div>
+    </header>
+
+    <main role="main">
+        <!-- FAQ Hero Section -->
+        <section class="bg-primary-overlay-hero text-white py-20">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold font-serif">Frequently Asked Questions</h1>
+                <p class="text-lg mt-4 text-gray-300">Find answers to common questions about our services and legal processes.</p>
+            </div>
+        </section>
+
+        <!-- FAQ Content Section -->
+        <section class="py-20 bg-light-gray">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12">
+                    <!-- Sticky Sidebar & Search -->
+                    <aside class="md:col-span-4 lg:col-span-3">
+                        <div class="sticky-wrapper">
+                            <div class="pb-4">
+                                <div class="search-container relative flex items-center">
+                                    <i class="fas fa-search search-icon"></i>
+                                    <input type="text" id="faq-search" placeholder="Search..." class="w-full p-4 text-lg shadow-sm">
+                                </div>
+                                <div id="search-results-counter" class="text-sm text-gray-600 mt-2 pl-1 h-4"></div>
+                            </div>
+                            <div id="faq-sidebar" class="bg-white p-6 shadow-lg">
+                                <h2 class="text-lg font-semibold text-primary mb-4">On this page</h2>
+                                <nav id="sidebar-nav" class="space-y-4"></nav>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <div class="md:col-span-8 lg:col-span-9">
+                        <!-- Main scrolling content area -->
+                        <div id="main-content-area">
+                            <!-- FAQ Categories -->
+                            <div id="faq-list" class="bg-white shadow-xl">
+                                <div id="category-general" class="faq-category">
+                                    <h2 class="text-2xl font-bold font-serif text-primary p-6 border-b-2 border-accent flex items-center fade-in-up"><i class="fas fa-question-circle w-8 mr-3 text-accent"></i>General Questions</h2>
+                                    <div class="faq-item">
+                                        <div class="faq-question flex justify-between items-center p-6" aria-expanded="false">
+                                            <h3 class="text-lg font-semibold text-secondary">What types of cases does your firm handle?</h3>
+                                            <div class="flex items-center space-x-4">
+                                                <div class="action-icons flex items-center text-gray-400">
+                                                    <div class="social-share-icons flex items-center space-x-3">
+                                                        <a href="#" class="share-facebook" title="Share on Facebook"><i class="fab fa-facebook-f"></i></a>
+                                                        <a href="#" class="share-instagram" title="Share on Instagram"><i class="fab fa-instagram"></i></a>
+                                                        <a href="#" class="share-linkedin" title="Share on LinkedIn"><i class="fab fa-linkedin"></i></a>
+                                                    </div>
+                                                    <i class="fas fa-link copy-link-icon cursor-pointer ml-3" title="Copy link to this question"></i>
+                                                </div>
+                                                <i class="fas fa-chevron-down text-accent faq-icon"></i>
+                                            </div>
+                                        </div>
+                                        <div class="search-snippet hidden p-4 text-sm text-gray-600"></div>
+                                        <div class="faq-answer">
+                                            <p class="text-body">Our firm specializes in a wide range of legal areas, including Corporate Law, Real Estate Law, and Family Law. We also have experience in <span class="jargon">litigation<span class="jargon-tooltip">The process of taking legal action in court.</span></span> and dispute resolution. Please visit our <a href="#" class="text-accent hover:underline font-semibold">Practice Areas</a> page for a comprehensive list of our services.</p>
+                                            <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Jane Smith" data-attorney-title="Managing Partner" data-attorney-img="https://placehold.co/60x60/D9D9E2/252B3D?text=JS">
+                                                <img src="https://placehold.co/60x60/D9D9E2/252B3D?text=JS" alt="Attorney Jane Smith" class="w-12 h-12 rounded-full mr-4">
+                                                <div>
+                                                    <p class="font-semibold text-sm text-secondary">Answered by Jane Smith</p>
+                                                    <p class="text-xs text-gray-600">Managing Partner</p>
+                                                </div>
+                                            </div>
+                                            <div class="related-questions mt-6 border-t pt-4"></div>
+                                            <div class="feedback-widget text-sm text-gray-600"></div>
+                                        </div>
+                                    </div>
+                                     <div class="faq-item">
+                                        <div class="faq-question flex justify-between items-center p-6" aria-expanded="false">
+                                            <h3 class="text-lg font-semibold text-secondary">How much does an initial consultation cost?</h3>
+                                            <div class="flex items-center space-x-4">
+                                                <div class="action-icons flex items-center text-gray-400">
+                                                    <div class="social-share-icons flex items-center space-x-3">
+                                                        <a href="#" class="share-facebook" title="Share on Facebook"><i class="fab fa-facebook-f"></i></a>
+                                                        <a href="#" class="share-instagram" title="Share on Instagram"><i class="fab fa-instagram"></i></a>
+                                                        <a href="#" class="share-linkedin" title="Share on LinkedIn"><i class="fab fa-linkedin"></i></a>
+                                                    </div>
+                                                    <i class="fas fa-link copy-link-icon cursor-pointer ml-3" title="Copy link to this question"></i>
+                                                </div>
+                                                <i class="fas fa-chevron-down text-accent faq-icon"></i>
+                                            </div>
+                                        </div>
+                                        <div class="search-snippet hidden p-4 text-sm text-gray-600"></div>
+                                        <div class="faq-answer">
+                                            <p class="text-body">We offer a free initial consultation to discuss the details of your case. This allows us to understand your situation and determine how we can best assist you. There is no obligation to hire our firm after the consultation.</p>
+                                            <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Michael Lee" data-attorney-title="Senior Partner" data-attorney-img="https://placehold.co/60x60/D9D9E2/252B3D?text=ML">
+                                                <img src="https://placehold.co/60x60/D9D9E2/252B3D?text=ML" alt="Attorney Michael Lee" class="w-12 h-12 rounded-full mr-4">
+                                                <div>
+                                                    <p class="font-semibold text-sm text-secondary">Answered by Michael Lee</p>
+                                                    <p class="text-xs text-gray-600">Senior Partner</p>
+                                                </div>
+                                            </div>
+                                            <div class="related-questions mt-6 border-t pt-4"></div>
+                                            <div class="feedback-widget text-sm text-gray-600"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="category-working" class="faq-category mt-12">
+                                    <h2 class="text-2xl font-bold font-serif text-primary p-6 border-b-2 border-accent flex items-center fade-in-up"><i class="fas fa-handshake w-8 mr-3 text-accent"></i>Working With Us</h2>
+                                    <div class="faq-item">
+                                        <div class="faq-question flex justify-between items-center p-6" aria-expanded="false">
+                                            <h3 class="text-lg font-semibold text-secondary">What should I bring to my first meeting with an attorney?</h3>
+                                            <div class="flex items-center space-x-4">
+                                                <div class="action-icons flex items-center text-gray-400">
+                                                    <div class="social-share-icons flex items-center space-x-3">
+                                                        <a href="#" class="share-facebook" title="Share on Facebook"><i class="fab fa-facebook-f"></i></a>
+                                                        <a href="#" class="share-instagram" title="Share on Instagram"><i class="fab fa-instagram"></i></a>
+                                                        <a href="#" class="share-linkedin" title="Share on LinkedIn"><i class="fab fa-linkedin"></i></a>
+                                                    </div>
+                                                    <i class="fas fa-link copy-link-icon cursor-pointer ml-3" title="Copy link to this question"></i>
+                                                </div>
+                                                <i class="fas fa-chevron-down text-accent faq-icon"></i>
+                                            </div>
+                                        </div>
+                                        <div class="search-snippet hidden p-4 text-sm text-gray-600"></div>
+                                        <div class="faq-answer">
+                                            <p class="text-body">For your first meeting, it is helpful to bring all documents related to your case. This may include contracts, correspondence, court notices, and any other relevant paperwork. A written summary of events and a list of questions you have can also be very beneficial. For more details, read our blog post on <a href="#" class="text-accent hover:underline font-semibold">Preparing for Your First Consultation</a>.</p>
+                                            <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Sarah Chen" data-attorney-title="Associate Attorney" data-attorney-img="https://placehold.co/60x60/D9D9E2/252B3D?text=SC">
+                                                <img src="https://placehold.co/60x60/D9D9E2/252B3D?text=SC" alt="Attorney Sarah Chen" class="w-12 h-12 rounded-full mr-4">
+                                                <div>
+                                                    <p class="font-semibold text-sm text-secondary">Answered by Sarah Chen</p>
+                                                    <p class="text-xs text-gray-600">Associate Attorney</p>
+                                                </div>
+                                            </div>
+                                            <div class="related-questions mt-6 border-t pt-4"></div>
+                                            <div class="feedback-widget text-sm text-gray-600"></div>
+                                        </div>
+                                    </div>
+                                    <div class="faq-item">
+                                        <div class="faq-question flex justify-between items-center p-6" aria-expanded="false">
+                                            <h3 class="text-lg font-semibold text-secondary">How will I be kept informed about the progress of my case?</h3>
+                                            <div class="flex items-center space-x-4">
+                                                <div class="action-icons flex items-center text-gray-400">
+                                                    <div class="social-share-icons flex items-center space-x-3">
+                                                        <a href="#" class="share-facebook" title="Share on Facebook"><i class="fab fa-facebook-f"></i></a>
+                                                        <a href="#" class="share-instagram" title="Share on Instagram"><i class="fab fa-instagram"></i></a>
+                                                        <a href="#" class="share-linkedin" title="Share on LinkedIn"><i class="fab fa-linkedin"></i></a>
+                                                    </div>
+                                                    <i class="fas fa-link copy-link-icon cursor-pointer ml-3" title="Copy link to this question"></i>
+                                                </div>
+                                                <i class="fas fa-chevron-down text-accent faq-icon"></i>
+                                            </div>
+                                        </div>
+                                        <div class="search-snippet hidden p-4 text-sm text-gray-600"></div>
+                                        <div class="faq-answer">
+                                            <p class="text-body">We believe in transparent and consistent communication. You will be assigned a primary attorney who will provide you with regular updates via phone or email. You will also have access to our client portal where you can view documents and track the status of your case at any time.</p>
+                                            <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Jane Smith" data-attorney-title="Managing Partner" data-attorney-img="https://placehold.co/60x60/D9D9E2/252B3D?text=JS">
+                                                <img src="https://placehold.co/60x60/D9D9E2/252B3D?text=JS" alt="Attorney Jane Smith" class="w-12 h-12 rounded-full mr-4">
+                                                <div>
+                                                    <p class="font-semibold text-sm text-secondary">Answered by Jane Smith</p>
+                                                    <p class="text-xs text-gray-600">Managing Partner</p>
+                                                </div>
+                                            </div>
+                                            <div class="related-questions mt-6 border-t pt-4"></div>
+                                            <div class="feedback-widget text-sm text-gray-600"></div>
+                                        </div>
+                                    </div>
+                                     <div class="faq-item">
+                                        <div class="faq-question flex justify-between items-center p-6" aria-expanded="false">
+                                            <h3 class="text-lg font-semibold text-secondary">What are your firm's fees and billing structure?</h3>
+                                            <div class="flex items-center space-x-4">
+                                                <div class="action-icons flex items-center text-gray-400">
+                                                    <div class="social-share-icons flex items-center space-x-3">
+                                                        <a href="#" class="share-facebook" title="Share on Facebook"><i class="fab fa-facebook-f"></i></a>
+                                                        <a href="#" class="share-instagram" title="Share on Instagram"><i class="fab fa-instagram"></i></a>
+                                                        <a href="#" class="share-linkedin" title="Share on LinkedIn"><i class="fab fa-linkedin"></i></a>
+                                                    </div>
+                                                    <i class="fas fa-link copy-link-icon cursor-pointer ml-3" title="Copy link to this question"></i>
+                                                </div>
+                                                <i class="fas fa-chevron-down text-accent faq-icon"></i>
+                                            </div>
+                                        </div>
+                                        <div class="search-snippet hidden p-4 text-sm text-gray-600"></div>
+                                        <div class="faq-answer">
+                                            <p class="text-body">Our fee structure varies depending on the type and complexity of the case. We offer several billing options, including hourly rates, flat fees, and <span class="jargon">contingency fees<span class="jargon-tooltip">A fee arrangement where the lawyer is only paid if the case is won.</span></span> for certain cases. We will discuss all fees and provide a clear, written agreement before beginning any work on your case.</p>
+                                             <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Jane Smith" data-attorney-title="Managing Partner" data-attorney-img="https://placehold.co/60x60/D9D9E2/252B3D?text=JS">
+                                                <img src="https://placehold.co/60x60/D9D9E2/252B3D?text=JS" alt="Attorney Jane Smith" class="w-12 h-12 rounded-full mr-4">
+                                                <div>
+                                                    <p class="font-semibold text-sm text-secondary">Answered by Jane Smith</p>
+                                                    <p class="text-xs text-gray-600">Managing Partner</p>
+                                                </div>
+                                            </div>
+                                            <div class="related-questions mt-6 border-t pt-4"></div>
+                                            <div class="feedback-widget text-sm text-gray-600"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="category-process" class="faq-category mt-12">
+                                    <h2 class="text-2xl font-bold font-serif text-primary p-6 border-b-2 border-accent flex items-center fade-in-up"><i class="fas fa-gavel w-8 mr-3 text-accent"></i>The Legal Process</h2>
+                                    <div class="faq-item">
+                                        <div class="faq-question flex justify-between items-center p-6" aria-expanded="false">
+                                            <h3 class="text-lg font-semibold text-secondary">How long will my case take?</h3>
+                                            <div class="flex items-center space-x-4">
+                                                <div class="action-icons flex items-center text-gray-400">
+                                                    <div class="social-share-icons flex items-center space-x-3">
+                                                        <a href="#" class="share-facebook" title="Share on Facebook"><i class="fab fa-facebook-f"></i></a>
+                                                        <a href="#" class="share-instagram" title="Share on Instagram"><i class="fab fa-instagram"></i></a>
+                                                        <a href="#" class="share-linkedin" title="Share on LinkedIn"><i class="fab fa-linkedin"></i></a>
+                                                    </div>
+                                                    <i class="fas fa-link copy-link-icon cursor-pointer ml-3" title="Copy link to this question"></i>
+                                                </div>
+                                                <i class="fas fa-chevron-down text-accent faq-icon"></i>
+                                            </div>
+                                        </div>
+                                        <div class="search-snippet hidden p-4 text-sm text-gray-600"></div>
+                                        <div class="faq-answer">
+                                            <p class="text-body">The duration of a legal case can vary significantly depending on its complexity, the cooperation of the opposing party, and court schedules. During your initial consultation, we can provide an estimated timeline based on the specifics of your situation.</p>
+                                            <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Michael Lee" data-attorney-title="Senior Partner" data-attorney-img="https://placehold.co/60x60/D9D9E2/252B3D?text=ML">
+                                                <img src="https://placehold.co/60x60/D9D9E2/252B3D?text=ML" alt="Attorney Michael Lee" class="w-12 h-12 rounded-full mr-4">
+                                                <div>
+                                                    <p class="font-semibold text-sm text-secondary">Answered by Michael Lee</p>
+                                                    <p class="text-xs text-gray-600">Senior Partner</p>
+                                                </div>
+                                            </div>
+                                            <div class="related-questions mt-6 border-t pt-4"></div>
+                                            <div class="feedback-widget text-sm text-gray-600"></div>
+                                        </div>
+                                    </div>
+                                    <div class="faq-item">
+                                        <div class="faq-question flex justify-between items-center p-6" aria-expanded="false">
+                                            <h3 class="text-lg font-semibold text-secondary">Will my case go to trial?</h3>
+                                            <div class="flex items-center space-x-4">
+                                                <div class="action-icons flex items-center text-gray-400">
+                                                    <div class="social-share-icons flex items-center space-x-3">
+                                                        <a href="#" class="share-facebook" title="Share on Facebook"><i class="fab fa-facebook-f"></i></a>
+                                                        <a href="#" class="share-instagram" title="Share on Instagram"><i class="fab fa-instagram"></i></a>
+                                                        <a href="#" class="share-linkedin" title="Share on LinkedIn"><i class="fab fa-linkedin"></i></a>
+                                                    </div>
+                                                    <i class="fas fa-link copy-link-icon cursor-pointer ml-3" title="Copy link to this question"></i>
+                                                </div>
+                                                <i class="fas fa-chevron-down text-accent faq-icon"></i>
+                                            </div>
+                                        </div>
+                                        <div class="search-snippet hidden p-4 text-sm text-gray-600"></div>
+                                        <div class="faq-answer">
+                                            <p class="text-body">Many cases are resolved through negotiation or <span class="jargon">mediation<span class="jargon-tooltip">A process where a neutral third party helps disputing parties reach a mutual agreement.</span></span> before ever reaching a trial. Our attorneys are skilled negotiators who always seek the most efficient and favorable resolution for our clients. However, we are always prepared to take a case to trial if it is in your best interest.</p>
+                                            <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Michael Lee" data-attorney-title="Senior Partner" data-attorney-img="https://placehold.co/60x60/D9D9E2/252B3D?text=ML">
+                                                <img src="https://placehold.co/60x60/D9D9E2/252B3D?text=ML" alt="Attorney Michael Lee" class="w-12 h-12 rounded-full mr-4">
+                                                <div>
+                                                    <p class="font-semibold text-sm text-secondary">Answered by Michael Lee</p>
+                                                    <p class="text-xs text-gray-600">Senior Partner</p>
+                                                </div>
+                                            </div>
+                                            <div class="related-questions mt-6 border-t pt-4"></div>
+                                            <div class="feedback-widget text-sm text-gray-600"></div>
+                                        </div>
+                                    </div>
+                                    <div class="faq-item">
+                                        <div class="faq-question flex justify-between items-center p-6" aria-expanded="false">
+                                            <h3 class="text-lg font-semibold text-secondary">What is the difference between a lawsuit and a claim?</h3>
+                                            <div class="flex items-center space-x-4">
+                                                <div class="action-icons flex items-center text-gray-400">
+                                                    <div class="social-share-icons flex items-center space-x-3">
+                                                        <a href="#" class="share-facebook" title="Share on Facebook"><i class="fab fa-facebook-f"></i></a>
+                                                        <a href="#" class="share-instagram" title="Share on Instagram"><i class="fab fa-instagram"></i></a>
+                                                        <a href="#" class="share-linkedin" title="Share on LinkedIn"><i class="fab fa-linkedin"></i></a>
+                                                    </div>
+                                                    <i class="fas fa-link copy-link-icon cursor-pointer ml-3" title="Copy link to this question"></i>
+                                                </div>
+                                                <i class="fas fa-chevron-down text-accent faq-icon"></i>
+                                            </div>
+                                        </div>
+                                        <div class="search-snippet hidden p-4 text-sm text-gray-600"></div>
+                                        <div class="faq-answer">
+                                            <p class="text-body">A 'claim' is a demand for compensation or enforcement of a right, often made to an insurance company or the responsible party. If the claim is not resolved, it can escalate into a 'lawsuit', which is a formal legal action filed in court. The lawsuit begins with a <span class="jargon">complaint<span class="jargon-tooltip">The first document filed with the court by a person or entity claiming legal rights against another.</span></span> and involves a structured process of discovery and hearings. Learn more on our <a href="#" class="text-accent hover:underline font-semibold">Litigation Practice Area</a> page.</p>
+                                            <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Jane Smith" data-attorney-title="Managing Partner" data-attorney-img="https://placehold.co/60x60/D9D9E2/252B3D?text=JS">
+                                                <img src="https://placehold.co/60x60/D9D9E2/252B3D?text=JS" alt="Attorney Jane Smith" class="w-12 h-12 rounded-full mr-4">
+                                                <div>
+                                                    <p class="font-semibold text-sm text-secondary">Answered by Jane Smith</p>
+                                                    <p class="text-xs text-gray-600">Managing Partner</p>
+                                                </div>
+                                            </div>
+                                            <div class="related-questions mt-6 border-t pt-4"></div>
+                                            <div class="feedback-widget text-sm text-gray-600"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="category-corporate" class="faq-category mt-12">
+                                    <h2 class="text-2xl font-bold font-serif text-primary p-6 border-b-2 border-accent flex items-center fade-in-up"><i class="fas fa-briefcase w-8 mr-3 text-accent"></i>Corporate Law</h2>
+                                    <div class="faq-item">
+                                        <div class="faq-question flex justify-between items-center p-6" aria-expanded="false">
+                                            <h3 class="text-lg font-semibold text-secondary">Why is a registered agent important for my business?</h3>
+                                            <div class="flex items-center space-x-4">
+                                                <div class="action-icons flex items-center text-gray-400">
+                                                    <div class="social-share-icons flex items-center space-x-3">
+                                                        <a href="#" class="share-facebook" title="Share on Facebook"><i class="fab fa-facebook-f"></i></a>
+                                                        <a href="#" class="share-instagram" title="Share on Instagram"><i class="fab fa-instagram"></i></a>
+                                                        <a href="#" class="share-linkedin" title="Share on LinkedIn"><i class="fab fa-linkedin"></i></a>
+                                                    </div>
+                                                    <i class="fas fa-link copy-link-icon cursor-pointer ml-3" title="Copy link to this question"></i>
+                                                </div>
+                                                <i class="fas fa-chevron-down text-accent faq-icon"></i>
+                                            </div>
+                                        </div>
+                                        <div class="search-snippet hidden p-4 text-sm text-gray-600"></div>
+                                        <div class="faq-answer">
+                                            <p class="text-body">A <span class="jargon">registered agent<span class="jargon-tooltip">A business or individual designated to receive official legal documents on behalf of a business.</span></span> is legally required in most states. They serve as a reliable point of contact for receiving official notices, such as lawsuits or state correspondence. This ensures you never miss a critical legal document, which could lead to default judgments against your company. We discuss this topic in detail in our blog post: <a href="#" class="text-accent hover:underline font-semibold">The Role of a Registered Agent</a>.</p>
+                                            <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Michael Lee" data-attorney-title="Senior Partner" data-attorney-img="https://placehold.co/60x60/D9D9E2/252B3D?text=ML">
+                                                <img src="https://placehold.co/60x60/D9D9E2/252B3D?text=ML" alt="Attorney Michael Lee" class="w-12 h-12 rounded-full mr-4">
+                                                <div>
+                                                    <p class="font-semibold text-sm text-secondary">Answered by Michael Lee</p>
+                                                    <p class="text-xs text-gray-600">Senior Partner</p>
+                                                </div>
+                                            </div>
+                                            <div class="related-questions mt-6 border-t pt-4"></div>
+                                            <div class="feedback-widget text-sm text-gray-600"></div>
+                                        </div>
+                                    </div>
+                                    <div class="faq-item">
+                                        <div class="faq-question flex justify-between items-center p-6" aria-expanded="false">
+                                            <h3 class="text-lg font-semibold text-secondary">What are bylaws and do I need them for my LLC?</h3>
+                                            <div class="flex items-center space-x-4">
+                                                <div class="action-icons flex items-center text-gray-400">
+                                                    <div class="social-share-icons flex items-center space-x-3">
+                                                        <a href="#" class="share-facebook" title="Share on Facebook"><i class="fab fa-facebook-f"></i></a>
+                                                        <a href="#" class="share-instagram" title="Share on Instagram"><i class="fab fa-instagram"></i></a>
+                                                        <a href="#" class="share-linkedin" title="Share on LinkedIn"><i class="fab fa-linkedin"></i></a>
+                                                    </div>
+                                                    <i class="fas fa-link copy-link-icon cursor-pointer ml-3" title="Copy link to this question"></i>
+                                                </div>
+                                                <i class="fas fa-chevron-down text-accent faq-icon"></i>
+                                            </div>
+                                        </div>
+                                        <div class="search-snippet hidden p-4 text-sm text-gray-600"></div>
+                                        <div class="faq-answer">
+                                            <p class="text-body">While corporations have 'bylaws', Limited Liability Companies (LLCs) have a similar document called an <span class="jargon">Operating Agreement<span class="jargon-tooltip">A key document that outlines the functional and financial decisions of an LLC.</span></span>. It's a critical internal document that governs how the LLC will be run, including member responsibilities, profit distribution, and management structure. Although not always required by the state, having a comprehensive Operating Agreement is highly recommended to prevent future disputes. Our <a href="#" class="text-accent hover:underline font-semibold">Corporate Law</a> services include drafting these essential documents.</p>
+                                            <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Sarah Chen" data-attorney-title="Associate Attorney" data-attorney-img="https://placehold.co/60x60/D9D9E2/252B3D?text=SC">
+                                                <img src="https://placehold.co/60x60/D9D9E2/252B3D?text=SC" alt="Attorney Sarah Chen" class="w-12 h-12 rounded-full mr-4">
+                                                <div>
+                                                    <p class="font-semibold text-sm text-secondary">Answered by Sarah Chen</p>
+                                                    <p class="text-xs text-gray-600">Associate Attorney</p>
+                                                </div>
+                                            </div>
+                                            <div class="related-questions mt-6 border-t pt-4"></div>
+                                            <div class="feedback-widget text-sm text-gray-600"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Ask a Question Form -->
+                            <div id="ask-question-section" class="mt-16 bg-white p-10 shadow-xl">
+                                <h2 class="text-2xl font-bold font-serif text-primary mb-4">Have Another Question?</h2>
+                                <p class="text-body mb-6">If you couldn't find your answer above, please submit your question using the form below and a member of our team will get back to you.</p>
+                                <form id="ask-question-form" class="space-y-8">
+                                    <div class="flex flex-col md:flex-row md:space-x-8 space-y-8 md:space-y-0">
+                                        <div class="form-group w-full md:w-1/2">
+                                            <input type="text" id="name" name="name" class="form-input" placeholder=" " required>
+                                            <label for="name" class="form-label">Your Name</label>
+                                        </div>
+                                        <div class="form-group w-full md:w-1/2">
+                                            <input type="email" id="email" name="email" class="form-input" placeholder=" " required>
+                                            <label for="email" class="form-label">Your Email</label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <textarea id="question" name="question" rows="4" class="form-input" placeholder=" " required></textarea>
+                                        <label for="question" class="form-label">Your Question</label>
+                                    </div>
+                                    <button type="submit" class="bg-accent text-primary font-semibold py-3 px-8 transition duration-300 cta-button inline-flex items-center text-lg">
+                                        Submit Question
+                                    </button>
+                                </form>
+                                <div id="form-success-message" class="hidden mt-4 text-green-600">Thank you! Your question has been submitted.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary-overlay-footer text-white" role="contentinfo">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <div class="md:col-span-4">
+                    <h3 class="text-2xl font-bold text-accent mb-4 font-serif inline-block border border-white/50 px-4 py-2">LEX VERITAS</h3>
+                    <p class="text-gray-300 pr-8 mt-4">Your trusted legal partners, dedicated to excellence and justice. We provide expert counsel across a wide range of practice areas.</p>
+                    <div class="mt-8">
+                        <h4 class="font-semibold text-lg mb-4">Subscribe to Our Newsletter</h4>
+                        <form class="newsletter-form flex">
+                            <div class="input-wrapper">
+                                <i class="fas fa-envelope newsletter-icon"></i>
+                                <input type="email" placeholder="Your email address" class="newsletter-input w-full px-4 py-2 border-0 bg-white text-gray-800 focus:outline-none" required>
+                            </div>
+                            <button type="submit" class="bg-accent text-primary font-bold px-6 py-2 hover:bg-yellow-400 transition">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="md:col-span-2 md:border-l md:border-white/20 md:pl-8">
+                    <h4 class="font-semibold text-lg mb-4">Our Firm</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-accent animated-underline">About Us</a></li>
+                        <li><a href="#" class="hover:text-accent animated-underline">Our Team</a></li>
+                        <li><a href="#" class="hover:text-accent animated-underline">Blog</a></li>
+                        <li><a href="#" class="hover:text-accent animated-underline">Reviews</a></li>
+                        <li><a href="#" class="hover:text-accent animated-underline">Stories</a></li>
+                    </ul>
+                </div>
+                 <div class="md:col-span-2 md:border-l md:border-white/20 md:pl-8">
+                    <h4 class="font-semibold text-lg mb-4">Help & Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-accent animated-underline">Practice Areas</a></li>
+                        <li><a href="#" class="hover:text-accent animated-underline">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-accent animated-underline">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-accent animated-underline">Legal Disclaimer</a></li>
+                    </ul>
+                </div>
+                <div class="md:col-span-4 md:border-l md:border-white/20 md:pl-8">
+                    <h4 class="font-semibold text-lg mb-4">Connect With Us</h4>
+                    <div class="flex space-x-4 text-2xl">
+                        <a href="#" class="hover:text-accent" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                        <a href="#" class="hover:text-accent" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                        <a href="#" class="hover:text-accent" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-white/20 pt-6 text-center text-gray-400">
+                <p class="flex items-center justify-center">
+                    <span class="font-serif text-accent border border-accent/50 px-1 py-0 text-xs mr-2">LV</span>
+                    &copy; 2024 Lex Veritas Law Firm. All Rights Reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="bg-accent text-primary shadow-lg hover:bg-yellow-400 transition duration-300" aria-label="Back to top">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- Live Chat Widget -->
+    <div id="chat-widget">
+        <div id="chat-bubble">
+            <i class="fas fa-comments" aria-hidden="true"></i>
+        </div>
+        <div id="chat-window">
+            <div id="chat-header">
+                <span>Chat with Us</span>
+                <span id="close-chat">&times;</span>
+            </div>
+            <div id="chat-body">
+                <p class="text-sm text-gray-600">Welcome! How can we help you today?</p>
+            </div>
+            <div id="chat-footer">
+                <input type="text" placeholder="Type your message...">
+                <button><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Copy to clipboard tooltip -->
+    <div id="copy-tooltip">Link copied!</div>
+
+    <!-- Attorney Modal -->
+    <div id="attorney-modal-overlay"></div>
+    <div id="attorney-modal" class="shadow-xl">
+        <div class="p-6 text-center relative">
+            <button id="close-modal" class="absolute top-2 right-4 text-2xl text-gray-500 hover:text-gray-800">&times;</button>
+            <img id="modal-attorney-img" src="" alt="" class="w-24 h-24 rounded-full mx-auto mb-4">
+            <h3 id="modal-attorney-name" class="text-xl font-bold text-secondary"></h3>
+            <p id="modal-attorney-title" class="text-accent mb-4"></p>
+            <a href="#" class="bg-accent text-primary font-semibold py-2 px-6 cta-button">View Full Bio</a>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // Store original HTML for search highlighting restoration
+            $('.faq-answer p.text-body').each(function() {
+                $(this).data('original-html', $(this).html());
+            });
+            $('.faq-question h3').each(function() {
+                $(this).data('original-html', $(this).html());
+            });
+
+            // Mobile menu toggle
+            $('#mobile-menu-button').click(function() {
+                $('#mobile-menu').slideToggle();
+            });
+
+            // FAQ Accordion with fade-in animation & ARIA
+            $('.faq-question').on('click', function() {
+                const item = $(this).parent('.faq-item');
+                const answer = item.find('.faq-answer');
+                const isExpanded = $(this).attr('aria-expanded') === 'true';
+
+                if (!isExpanded) {
+                    item.find('.search-snippet').hide();
+                    populateRelatedQuestions(item);
+                    populateFeedbackWidget(item);
+                }
+
+                $(this).attr('aria-expanded', !isExpanded);
+                item.toggleClass('active', !isExpanded);
+                
+                answer.slideToggle(300, function() {
+                    if (!isExpanded) {
+                        answer.animate({ opacity: 1 }, 200);
+                    } else {
+                        answer.css('opacity', 0);
+                    }
+                });
+
+                $('.faq-item').not(item).removeClass('active');
+                $('.faq-item').not(item).find('.faq-question').attr('aria-expanded', 'false');
+                $('.faq-answer').not(answer).slideUp(300).css('opacity', 0);
+            });
+
+            // Header Shrink Effect
+            var header = $('#main-header');
+            $(window).on('scroll', function() {
+                var scrollPos = $(this).scrollTop();
+                if (scrollPos > 50) {
+                    header.addClass('scrolled');
+                } else {
+                    header.removeClass('scrolled');
+                }
+                checkAnimation();
+            });
+
+            // FAQ Search Filter with Snippets
+            $('#faq-search').on('keyup', function() {
+                var value = $(this).val().toLowerCase();
+                var resultsCounter = $('#search-results-counter');
+                var visibleItems = 0;
+                
+                $('#faq-list .faq-question h3').each(function() { $(this).html($(this).data('original-html')); });
+                $('#faq-list .faq-answer p.text-body').each(function() { $(this).html($(this).data('original-html')); });
+                $('.search-snippet').hide().empty();
+
+                if (value === '') {
+                    $('.faq-item, .faq-category').show();
+                    resultsCounter.text('');
+                    return;
+                }
+
+                var regex = new RegExp(value.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&'), 'gi');
+
+                $('.faq-category').each(function() {
+                    var categoryVisible = false;
+                    $(this).find('.faq-item').each(function() {
+                        var item = $(this);
+                        var questionText = item.find('.faq-question h3').text();
+                        var answerText = item.find('.faq-answer p.text-body').text();
+                        var questionMatch = questionText.toLowerCase().indexOf(value) > -1;
+                        var answerMatch = answerText.toLowerCase().indexOf(value) > -1;
+
+                        if (questionMatch || answerMatch) {
+                            item.show();
+                            categoryVisible = true;
+                            visibleItems++;
+                            
+                            if (questionMatch) {
+                                var newQuestionHtml = item.find('.faq-question h3').data('original-html').replace(regex, '<span class="highlight">$&</span>');
+                                item.find('.faq-question h3').html(newQuestionHtml);
+                            }
+                            
+                            var answerParagraph = item.find('.faq-answer p.text-body');
+                            var originalAnswerHtml = answerParagraph.data('original-html');
+
+                            if (answerMatch && item.hasClass('active')) {
+                                var newAnswerHtml = originalAnswerHtml.replace(regex, (match) => `<span class="highlight">${match}</span>`);
+                                answerParagraph.html(newAnswerHtml);
+                            }
+                            else if (answerMatch && !questionMatch) {
+                                const snippetIndex = answerText.toLowerCase().indexOf(value);
+                                const start = Math.max(0, snippetIndex - 50);
+                                const end = Math.min(answerText.length, snippetIndex + 50);
+                                let snippet = answerText.substring(start, end);
+                                if (start > 0) snippet = '... ' + snippet;
+                                if (end < answerText.length) snippet = snippet + ' ...';
+                                
+                                snippet = snippet.replace(regex, '<span class="highlight">$&</span>');
+                                item.find('.search-snippet').html(snippet).show();
+                            }
+                        } else {
+                            item.hide();
+                        }
+                    });
+
+                    if (categoryVisible) {
+                        $(this).show();
+                    } else {
+                        $(this).hide();
+                    }
+                });
+
+                if (visibleItems > 0) {
+                    resultsCounter.text(visibleItems + (visibleItems === 1 ? ' question found' : ' questions found'));
+                } else {
+                    resultsCounter.text('No questions found');
+                }
+            });
+
+
+            // Dynamic Sidebar Generation & Scrollspy
+            const sidebarNav = $('#sidebar-nav');
+            sidebarNav.empty(); 
+            let questionIndex = 0;
+
+            $('.faq-category').each(function() {
+                const category = $(this);
+                const categoryId = category.attr('id');
+                const categoryTitle = category.find('h2').clone().children().remove().end().text().trim();
+                const categoryIconClass = category.find('h2 i').attr('class');
+
+                const categoryLink = $(`<a href="#${categoryId}" class="sidebar-category-link block p-2 text-secondary hover:text-accent font-bold"><i class="${categoryIconClass} w-6 mr-2"></i>${categoryTitle}</a>`);
+                sidebarNav.append(categoryLink);
+
+                const questionList = $('<ul class="sidebar-question-list mt-2 space-y-2 mb-4"></ul>');
+                category.find('.faq-item').each(function() {
+                    questionIndex++;
+                    const questionItem = $(this);
+                    const questionId = `question-${questionIndex}`;
+                    questionItem.attr('id', questionId);
+                    
+                    const answerId = `answer-${questionIndex}`;
+                    questionItem.find('.faq-question').attr('aria-controls', answerId);
+                    questionItem.find('.faq-answer').attr('id', answerId);
+
+                    const questionTitle = questionItem.find('h3').text();
+
+                    questionList.append(`<li><a href="#${questionId}" class="sidebar-question-link block p-1 text-sm text-gray-600 hover:text-accent">${questionTitle}</a></li>`);
+                });
+                sidebarNav.append(questionList);
+            });
+
+            const sections = $('.faq-item');
+            const categorySections = $('.faq-category');
+            const questionLinks = $('.sidebar-question-link');
+            const categoryLinks = $('.sidebar-category-link');
+            const headerHeight = $('#main-header').outerHeight();
+            const searchHeight = $('.sticky-wrapper .search-container').outerHeight() || 0;
+            const offset = headerHeight + searchHeight + 20;
+
+            $(window).on('scroll', function() {
+                const scrollPos = $(this).scrollTop();
+                let activeCategory = null;
+                
+                categorySections.each(function() {
+                    const top = $(this).offset().top - offset;
+                    const bottom = top + $(this).outerHeight();
+                    if (scrollPos >= top && scrollPos <= bottom) {
+                       activeCategory = $(this).attr('id');
+                    }
+                });
+
+                categoryLinks.removeClass('active-category');
+                if(activeCategory) {
+                    $(`a[href="#${activeCategory}"]`).addClass('active-category');
+                }
+
+                questionLinks.removeClass('active');
+                sections.each(function() {
+                    const top = $(this).offset().top - offset;
+                    const bottom = top + $(this).outerHeight();
+
+                    if (scrollPos >= top && scrollPos <= bottom) {
+                        const activeLink = $(`a[href="#${$(this).attr('id')}"]`);
+                        activeLink.addClass('active');
+                    }
+                });
+            });
+
+            // Copy Link Logic
+            $('.copy-link-icon').on('click', function(e) {
+                e.stopPropagation(); 
+                const questionId = $(this).closest('.faq-item').attr('id');
+                const url = window.location.href.split('#')[0] + '#' + questionId;
+                
+                const tempInput = document.createElement('textarea');
+                tempInput.value = url;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+
+                const tooltip = $('#copy-tooltip');
+                tooltip.css({
+                    left: e.pageX + 15,
+                    top: e.pageY + 15,
+                    opacity: 1
+                });
+                setTimeout(() => tooltip.css('opacity', 0), 1500);
+            });
+
+            // Ask a Question Form Submission
+            $('#ask-question-form').on('submit', function(e) {
+                e.preventDefault();
+                $('#form-success-message').fadeIn().delay(3000).fadeOut();
+                $(this)[0].reset();
+                $(this).find('.form-input').blur();
+            });
+
+            // Social Sharing Logic
+            $('.social-share-icons a').on('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const item = $(this).closest('.faq-item');
+                const question = item.find('h3').text();
+                const url = window.location.href.split('#')[0] + '#' + item.attr('id');
+                
+                if ($(this).hasClass('share-facebook')) {
+                    window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank');
+                } else if ($(this).hasClass('share-instagram')) {
+                    window.open('https://www.instagram.com/', '_blank');
+                } else if ($(this).hasClass('share-linkedin')) {
+                    window.open(`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(url)}&title=${encodeURIComponent(question)}`, '_blank');
+                }
+            });
+
+            // Related Questions Logic
+            function populateRelatedQuestions(currentItem) {
+                const relatedContainer = currentItem.find('.related-questions');
+                if (relatedContainer.children().length > 0) return;
+
+                const currentId = currentItem.attr('id');
+                const category = currentItem.closest('.faq-category');
+                const allQuestions = category.find('.faq-item');
+                let relatedLinks = [];
+
+                allQuestions.each(function() {
+                    if ($(this).attr('id') !== currentId) {
+                        const id = $(this).attr('id');
+                        const title = $(this).find('h3').text();
+                        relatedLinks.push(`<a href="#${id}" class="related-link text-accent hover:underline block">${title}</a>`);
+                    }
+                });
+                
+                if (relatedLinks.length > 0) {
+                    relatedContainer.append('<h4 class="font-semibold text-secondary mb-2">Related Questions</h4>');
+                    relatedLinks.sort(() => 0.5 - Math.random());
+                    relatedContainer.append(relatedLinks.slice(0, 2).join(''));
+                }
+            }
+            
+            $(document).on('click', '.related-link', function(e) {
+                e.preventDefault();
+                const targetId = $(this).attr('href');
+                $('html, body').animate({
+                    scrollTop: $(targetId).offset().top - offset
+                }, 500, function() {
+                    $(targetId).find('.faq-question').trigger('click');
+                });
+            });
+
+            // Feedback Widget Logic
+            function populateFeedbackWidget(item) {
+                const widgetContainer = item.find('.feedback-widget');
+                if (widgetContainer.children().length > 0) return;
+
+                widgetContainer.html(`
+                    <div class="flex items-center">
+                        <span class="mr-4">Was this answer helpful?</span>
+                        <button class="feedback-button yes p-2"><i class="fas fa-thumbs-up"></i> Yes</button>
+                        <button class="feedback-button no p-2 ml-2"><i class="fas fa-thumbs-down"></i> No</button>
+                        <span class="feedback-thanks hidden ml-4 text-green-600">Thank you for your feedback!</span>
+                    </div>
+                `);
+            }
+
+            $(document).on('click', '.feedback-button', function() {
+                const widget = $(this).closest('.feedback-widget');
+                if (widget.hasClass('answered')) return;
+
+                widget.addClass('answered');
+                widget.find('.feedback-button').prop('disabled', true).css('cursor', 'not-allowed');
+                $(this).addClass('active');
+                
+                if ($(this).hasClass('no')) {
+                    $('html, body').animate({
+                        scrollTop: $('#ask-question-section').offset().top - offset
+                    }, 800);
+                } else {
+                    widget.find('.feedback-thanks').fadeIn().delay(2000).fadeOut();
+                }
+            });
+
+            // Attorney Modal Logic
+            $('.faq-answer').on('click', '.attorney-byline', function() {
+                const name = $(this).data('attorney-name');
+                const title = $(this).data('attorney-title');
+                const img = $(this).data('attorney-img');
+
+                $('#modal-attorney-name').text(name);
+                $('#modal-attorney-title').text(title);
+                $('#modal-attorney-img').attr('src', img);
+
+                $('#attorney-modal-overlay, #attorney-modal').addClass('visible');
+            });
+
+            $('#close-modal, #attorney-modal-overlay').on('click', function() {
+                $('#attorney-modal-overlay, #attorney-modal').removeClass('visible');
+            });
+
+            // Scroll-based animations
+            function isElementInViewport(el) {
+                if (typeof jQuery === "function" && el instanceof jQuery) {
+                    el = el[0];
+                }
+                var rect = el.getBoundingClientRect();
+                return (
+                    rect.top < window.innerHeight && rect.bottom >= 0
+                );
+            }
+
+            function checkAnimation() {
+                $('.fade-in-up').each(function() {
+                    if (isElementInViewport($(this))) {
+                        $(this).addClass('visible');
+                    }
+                });
+            }
+            checkAnimation();
+            
+            // Back to Top and Chat Widget from home page
+            var backToTopBtn = $('#back-to-top');
+            $(window).on('scroll', function() {
+                if ($(this).scrollTop() > 300) {
+                    backToTopBtn.fadeIn();
+                } else {
+                    backToTopBtn.fadeOut();
+                }
+            });
+            backToTopBtn.on('click', function() {
+                $('html, body').animate({scrollTop: 0}, 800);
+            });
+            $('#chat-bubble').on('click', function() {
+                $('#chat-window').toggleClass('open');
+            });
+            $('#close-chat').on('click', function() {
+                $('#chat-window').removeClass('open');
+            });
+
+        });
+    </script>
+
+</body>
+</html>
