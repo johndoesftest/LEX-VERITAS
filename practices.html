@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lex Veritas - Practice Areas</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter, Playfair Display, Roboto Slab, Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&family=Roboto+Slab:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+
+    <!-- jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+    <style>
+        /* Reusing styles from home.html for consistency */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #252B3D;
+            background-image: url('images/hero.jpg');
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+            overflow-x: hidden;
+            transition: background-image 0.5s ease-in-out;
+        }
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .bg-primary { background-color: #000349; }
+        .bg-secondary { background-color: #0C1B63; }
+        .text-accent { color: #E6A61E; }
+        .bg-accent { background-color: #E6A61E; }
+        .border-accent { border-color: #E6A61E; }
+        .bg-light-gray { background-color: #F8F9FA; }
+        .text-primary { color: #000349; }
+        .text-secondary { color: #0C1B63; }
+        .text-body { color: #252B3D; line-height: 1.75; }
+
+        .bg-primary-overlay-header { background-color: rgba(0, 3, 73, 0.95); }
+        .bg-primary-overlay-footer { background-color: rgba(0, 3, 73, 0.95); }
+        .bg-primary-overlay-hero { background-color: rgba(0, 3, 73, 0.80); }
+        
+        /* Hero section with dynamic background */
+        #hero-section {
+            background-size: cover;
+            background-position: center;
+            transition: background-image 0.5s ease-in-out;
+        }
+        
+        /* Button Hover Effect */
+        .cta-button {
+            transition: all 0.3s ease-in-out;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(230, 166, 30, 0.3);
+        }
+        .cta-button .cta-icon {
+            transition: transform 0.3s ease;
+        }
+        .cta-button:hover .cta-icon {
+            transform: translateX(4px);
+        }
+        
+        /* Animated Link Underlines */
+        .animated-underline {
+            position: relative;
+            text-decoration: none;
+            padding-bottom: 4px;
+        }
+        .animated-underline::after {
+            content: '';
+            position: absolute;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            background: #E6A61E;
+            transition: width 0.3s ease-in-out;
+        }
+        .animated-underline:hover::after, .animated-underline.active::after {
+            width: 100%;
+        }
+        nav a.active {
+            color: #E6A61E !important;
+        }
+
+        /* Mega Menu from home.html */
+        .dropdown:hover .mega-menu {
+            display: grid;
+        }
+        .mega-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            background-color: white;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            padding: 2rem;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            opacity: 0;
+            animation: fadeInDown 0.3s ease-out forwards;
+        }
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+        .mega-menu-link {
+            color: #252B3D;
+            display: flex;
+            align-items: center;
+            padding: 0.5rem;
+            transition: color 0.2s, background-color 0.2s;
+        }
+        .mega-menu-link:hover {
+            color: #000349;
+            background-color: #F8F9FA;
+        }
+        .mega-menu-link i {
+            width: 30px;
+        }
+        .mega-menu-link .link-text {
+            font-weight: 600;
+        }
+        .mega-menu-link .link-desc {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+        
+        /* Newsletter from home.html */
+        .newsletter-form .input-wrapper {
+            position: relative;
+            flex-grow: 1;
+        }
+        .newsletter-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            pointer-events: none;
+        }
+        .newsletter-input {
+            padding-left: 3rem;
+        }
+        input.newsletter-input::placeholder { 
+            color: #9ca3af;
+            opacity: 1; 
+        }
+
+        /* Header Shrink styles */
+        #main-header {
+            transition: background-color 0.5s ease, backdrop-filter 0.5s ease;
+             border-bottom: 1px solid transparent;
+        }
+        #main-header.scrolled {
+            background-color: rgba(0, 3, 73, 0.95);
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        #main-header .container {
+            transition: padding 0.5s ease;
+        }
+        #main-header.scrolled .container {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+        .header-logo {
+            transition: font-size 0.5s ease, padding 0.5s ease;
+        }
+        #main-header.scrolled .header-logo {
+            font-size: 1.25rem;
+            padding: 0.25rem 0.75rem;
+        }
+        
+        /* Back to Top Button */
+        #back-to-top {
+            position: fixed;
+            bottom: 25px;
+            right: 20px;
+            z-index: 100;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Live Chat Widget */
+        #chat-widget {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+        #chat-bubble {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #000349;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+        #chat-bubble:hover {
+            transform: scale(1.1);
+        }
+        #chat-window {
+            display: none;
+            position: fixed;
+            bottom: 90px;
+            left: 20px;
+            width: 350px;
+            height: 450px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            flex-direction: column;
+            overflow: hidden;
+        }
+        #chat-window.open {
+            display: flex;
+        }
+        #chat-header {
+            background-color: #000349;
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #close-chat {
+            cursor: pointer;
+            font-size: 20px;
+        }
+        #chat-body {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background-color: #f4f7f9;
+        }
+        #chat-footer {
+            padding: 15px;
+            border-top: 1px solid #ddd;
+            display: flex;
+        }
+        #chat-footer input {
+            flex-grow: 1;
+            border: 1px solid #ccc;
+            padding: 8px;
+            margin-right: 10px;
+        }
+        #chat-footer button {
+            background-color: #E6A61E;
+            color: #000349;
+            border: none;
+            padding: 8px 12px;
+        }
+
+        /* Service Accordion Styles */
+        .service-accordion-item {
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .service-title {
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        .service-title h4 {
+            transition: color 0.3s ease;
+        }
+        .service-title:hover h4 {
+            color: #E6A61E;
+        }
+        .service-description {
+            display: none;
+            padding-bottom: 1rem;
+            padding-left: 1.5rem;
+            border-left: 2px solid #E6A61E;
+        }
+        .service-icon {
+            transition: transform 0.3s ease;
+        }
+        .service-accordion-item.active .service-icon {
+            transform: rotate(45deg);
+        }
+
+        .attorney-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .attorney-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Testimonial Blockquote */
+        .testimonial-quote {
+            border-left: 0;
+            padding-left: 0;
+        }
+
+        /* Scroll Animation */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Our Approach Section */
+        .approach-step {
+            position: relative;
+        }
+        .approach-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 24px; /* Vertically center with the icon */
+            right: -40px; /* Position between cards */
+            width: 80px;
+            border-top: 2px dashed #D9D9E2;
+        }
+        @media (max-width: 767px) {
+            .approach-step:not(:last-child)::after {
+                display: none;
+            }
+        }
+
+        /* Related Insights */
+        .related-link-card {
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        .related-link-card:hover {
+            border-left-color: #E6A61E;
+            background-color: white;
+            transform: translateX(5px);
+        }
+        
+        /* Other Areas Card */
+        .other-area-card {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .other-area-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .other-area-card .card-image {
+            transition: transform 0.5s ease;
+        }
+        .other-area-card:hover .card-image {
+            transform: scale(1.05);
+        }
+        
+        /* Jargon Tooltip Styles */
+        .jargon {
+            border-bottom: 2px dotted #E6A61E;
+            cursor: help;
+            position: relative;
+        }
+        .jargon-tooltip {
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #252B3D;
+            color: white;
+            padding: 0.5rem 1rem;
+            width: 250px;
+            font-size: 0.875rem;
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+            z-index: 20;
+        }
+        .jargon:hover .jargon-tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Interactive Card Borders */
+        .border-line {
+            position: absolute;
+            background-color: #E6A61E;
+            transition: transform 0.3s ease-in-out;
+        }
+        .border-line.top, .border-line.bottom {
+            width: 100%;
+            height: 2px;
+            transform: scaleX(0);
+        }
+        .border-line.left, .border-line.right {
+            width: 2px;
+            height: 100%;
+            transform: scaleY(0);
+        }
+        .border-line.top { top: 0; left: 0; transform-origin: left; }
+        .border-line.bottom { bottom: 0; right: 0; transform-origin: right; }
+        .border-line.right { top: 0; right: 0; transform-origin: top; }
+        .border-line.left { bottom: 0; left: 0; transform-origin: bottom; }
+
+        .other-area-card:hover .border-line {
+            transform: scaleX(1) scaleY(1);
+        }
+        .other-area-card:hover .border-line.right { transition-delay: 0.15s; }
+        .other-area-card:hover .border-line.bottom { transition-delay: 0.3s; }
+        .other-area-card:hover .border-line.left { transition-delay: 0.45s; }
+
+
+    </style>
+</head>
+<body>
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress-bar" class="fixed top-0 left-0 z-[60] h-[1px] bg-accent w-0"></div>
+
+    <!-- Top Bar -->
+    <div id="top-bar" class="bg-primary-overlay-header text-white text-sm border-b border-white/20">
+        <div class="container mx-auto px-6 py-2 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <span><i class="fas fa-phone mr-2" aria-hidden="true"></i> (123) 456-7890</span>
+                <span class="hidden sm:inline-block"><i class="fas fa-envelope mr-2" aria-hidden="true"></i> contact@lexveritas.com</span>
+            </div>
+            <div class="hidden md:flex items-center">
+                <i class="fas fa-clock mr-2" aria-hidden="true"></i>
+                <span>Office Hours: Mon-Fri 9am-5pm</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="main-header" class="bg-primary-overlay-hero text-white sticky top-0 z-50 shadow-lg" role="banner">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="home.html" class="text-2xl font-bold text-accent font-serif header-logo border border-white/50 px-4 py-2">LEX VERITAS</a>
+            <nav class="hidden md:flex items-center space-x-8" role="navigation" aria-label="Main Navigation">
+                <a href="home.html" class="hover:text-accent transition duration-300 animated-underline">Home</a>
+                <div class="relative dropdown">
+                    <a href="practices.html" class="hover:text-accent transition duration-300 animated-underline flex items-center active">
+                        Practice Areas <i class="fas fa-chevron-down text-xs ml-2"></i>
+                    </a>
+                    <div class="mega-menu">
+                        <div class="space-y-4">
+                            <a href="practices.html?area=corporate-law" class="mega-menu-link">
+                                <i class="fas fa-briefcase text-2xl text-accent"></i>
+                                <div class="ml-4">
+                                    <span class="link-text">Corporate Law</span>
+                                    <p class="link-desc">Legal services for your business.</p>
+                                </div>
+                            </a>
+                             <a href="practices.html?area=litigation" class="mega-menu-link">
+                                <i class="fas fa-landmark text-2xl text-accent"></i>
+                                <div class="ml-4">
+                                    <span class="link-text">Litigation</span>
+                                    <p class="link-desc">Representation in court.</p>
+                                </div>
+                            </a>
+                        </div>
+                         <div class="space-y-4">
+                            <a href="practices.html?area=real-estate-law" class="mega-menu-link">
+                                <i class="fas fa-home text-2xl text-accent"></i>
+                                <div class="ml-4">
+                                    <span class="link-text">Real Estate Law</span>
+                                    <p class="link-desc">Property transactions and disputes.</p>
+                                </div>
+                            </a>
+                            <a href="practices.html?area=family-law" class="mega-menu-link">
+                                <i class="fas fa-users text-2xl text-accent"></i>
+                                <div class="ml-4">
+                                    <span class="link-text">Family Law</span>
+                                    <p class="link-desc">Compassionate representation.</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <a href="about.html" class="hover:text-accent transition duration-300 animated-underline">About Us</a>
+                <a href="#" class="hover:text-accent transition duration-300 animated-underline">Team</a>
+                <a href="#" class="hover:text-accent transition duration-300 animated-underline">Blog</a>
+                <a href="#" class="hover:text-accent transition duration-300 animated-underline">Reviews</a>
+                <a href="#" class="hover:text-accent transition duration-300 animated-underline">Stories</a>
+                <a href="faq.html" class="hover:text-accent transition duration-300 animated-underline">FAQ</a>
+                <a href="contact.html" class="bg-accent text-primary font-semibold py-2 px-4 transition duration-300 cta-button flex items-center">
+                    Contact Us
+                    <i class="fas fa-arrow-right ml-2 cta-icon"></i>
+                </a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-2xl" aria-label="Open menu">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-secondary" role="navigation" aria-label="Mobile Navigation">
+            <a href="home.html" class="block py-2 px-4 text-sm hover:bg-primary">Home</a>
+            <a href="practices.html" class="block py-2 px-4 text-sm hover:bg-primary bg-primary">Practice Areas</a>
+            <a href="about.html" class="block py-2 px-4 text-sm hover:bg-primary">About Us</a>
+            <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Team</a>
+            <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Blog</a>
+            <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Reviews</a>
+            <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Stories</a>
+            <a href="faq.html" class="block py-2 px-4 text-sm hover:bg-primary">FAQ</a>
+            <a href="contact.html" class="block py-2 px-4 text-sm hover:bg-primary">Contact Us</a>
+        </div>
+    </header>
+
+    <main role="main">
+        <!-- Dynamic Hero Section -->
+        <section id="hero-section" class="relative bg-primary-overlay-hero text-white py-20">
+            <div class="container mx-auto px-6 text-center relative z-10">
+                <h1 id="hero-title" class="text-4xl md:text-5xl font-bold font-serif"></h1>
+                <p id="hero-subtitle" class="text-lg mt-4 text-gray-300 max-w-3xl mx-auto"></p>
+            </div>
+        </section>
+
+        <!-- Main Content Section -->
+        <section class="py-20 bg-light-gray">
+            <div class="container mx-auto px-6">
+                <div id="practice-area-container" class="bg-white shadow-xl p-8 md:p-12">
+                    <!-- Dynamic content will be injected here -->
+                </div>
+                
+                <!-- Other Practice Areas Section -->
+                <div id="other-areas-container" class="mt-16">
+                    <!-- Dynamic links will be injected here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary-overlay-footer text-white" role="contentinfo">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <div class="md:col-span-4">
+                    <h3 class="text-2xl font-bold text-accent mb-4 font-serif inline-block border border-white/50 px-4 py-2">LEX VERITAS</h3>
+                    <p class="text-gray-300 pr-8 mt-4">Your trusted legal partners, dedicated to excellence and justice. We provide expert counsel across a wide range of practice areas.</p>
+                    <div class="mt-8">
+                        <h4 class="font-semibold text-lg mb-4">Subscribe to Our Newsletter</h4>
+                        <form class="newsletter-form flex">
+                            <div class="input-wrapper">
+                                <i class="fas fa-envelope newsletter-icon"></i>
+                                <input type="email" placeholder="Your email address" class="newsletter-input w-full py-2 pr-4 border-0 bg-white text-gray-800 focus:outline-none" required>
+                            </div>
+                            <button type="submit" class="bg-accent text-primary font-bold px-6 py-2 hover:bg-yellow-400 transition">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="md:col-span-2 md:border-l md:border-white/20 md:pl-8">
+                    <h4 class="font-semibold text-lg mb-4">Our Firm</h4>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="hover:text-accent animated-underline">About Us</a></li>
+                        <li><a href="#" class="hover:text-accent animated-underline">Our Team</a></li>
+                        <li><a href="#" class="hover:text-accent animated-underline">Blog</a></li>
+                        <li><a href="#" class="hover:text-accent animated-underline">Reviews</a></li>
+                        <li><a href="#" class="hover:text-accent animated-underline">Stories</a></li>
+                    </ul>
+                </div>
+                 <div class="md:col-span-2 md:border-l md:border-white/20 md:pl-8">
+                    <h4 class="font-semibold text-lg mb-4">Help & Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="practices.html" class="hover:text-accent animated-underline">Practice Areas</a></li>
+                        <li><a href="contact.html" class="hover:text-accent animated-underline">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-accent animated-underline">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-accent animated-underline">Legal Disclaimer</a></li>
+                    </ul>
+                </div>
+                <div class="md:col-span-4 md:border-l md:border-white/20 md:pl-8">
+                    <h4 class="font-semibold text-lg mb-4">Connect With Us</h4>
+                    <div class="flex space-x-4 text-2xl mb-6">
+                        <a href="#" class="hover:text-accent" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                        <a href="#" class="hover:text-accent" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                        <a href="#" class="hover:text-accent" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                    </div>
+                    <div class="space-y-3 text-gray-300">
+                        <p class="flex items-start"><i class="fas fa-map-marker-alt text-accent w-4 mt-1 mr-3"></i> 123 Legal Avenue, Suite 500, Metropolis, USA 12345</p>
+                        <p class="flex items-start"><i class="fas fa-phone text-accent w-4 mt-1 mr-3"></i> (123) 456-7890</p>
+                        <p class="flex items-start"><i class="fas fa-envelope text-accent w-4 mt-1 mr-3"></i> contact@lexveritas.com</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-white/20 pt-6 text-center text-gray-400">
+                <p class="flex items-center justify-center">
+                    <span class="font-serif text-accent border border-accent/50 px-1 py-0 text-xs mr-2">LV</span>
+                    &copy; 2024 Lex Veritas Law Firm. All Rights Reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="bg-accent text-primary shadow-lg hover:bg-yellow-400 transition duration-300 flex" aria-label="Back to top">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- Live Chat Widget -->
+    <div id="chat-widget">
+        <div id="chat-bubble">
+            <i class="fas fa-comments" aria-hidden="true"></i>
+        </div>
+        <div id="chat-window">
+            <div id="chat-header">
+                <span>Chat with Us</span>
+                <span id="close-chat">&times;</span>
+            </div>
+            <div id="chat-body">
+                <p class="text-sm text-gray-600">Welcome! How can we help you today?</p>
+            </div>
+            <div id="chat-footer">
+                <input type="text" placeholder="Type your message...">
+                <button><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            const googleIconSvg = `<svg class="w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8c-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4C12.955 4 4 12.955 4 24s8.955 20 20 20s20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4C16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.574l6.19 5.238C42.012 35.846 44 30.228 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>`;
+            const practiceAreaData = {
+                'corporate-law': {
+                    title: 'Corporate Law',
+                    mainHeading: 'Strategic Counsel in Corporate Law',
+                    subtitle: 'Strategic legal counsel for businesses of all sizes.',
+                    icon: 'fas fa-briefcase',
+                    bodyImage: 'images/practice1.jpg',
+                    description: "In today's complex business environment, sound legal counsel is essential for success. Our corporate law team provides comprehensive legal services to businesses of all sizes, from startups to established corporations. We act as strategic partners, helping our clients navigate regulatory challenges, mitigate risks, and capitalize on opportunities.",
+                    services: [
+                        { name: 'Mergers and Acquisitions', description: 'We guide clients through the complexities of buying, selling, and combining businesses, ensuring seamless transitions and maximized value.' },
+                        { name: 'Contract Drafting and Negotiation', description: 'Our team drafts and negotiates robust contracts that protect your interests and minimize future disputes.' },
+                        { name: 'Corporate Governance', description: 'We advise on best practices for <span class="jargon">corporate governance<span class="jargon-tooltip">The system of rules, practices, and processes by which a firm is directed and controlled.</span></span> to ensure compliance and effective management.' }
+                    ],
+                    specialists: [
+                        { name: 'Jane Smith', title: 'Managing Partner', img: 'images/team1.jpg' },
+                        { name: 'Michael Lee', title: 'Senior Partner', img: 'images/team2.jpg' }
+                    ],
+                    testimonial: {
+                        quote: '"The team at Lex Veritas handled our international merger with exceptional professionalism. Their strategic insight was invaluable."',
+                        cite: 'John D., CEO of Innovate Corp',
+                        googleLink: '#'
+                    },
+                    caseStudy: {
+                        title: 'Success Story: Navigating a Complex International Merger',
+                        image: 'images/practice1.jpg',
+                        challenge: 'A mid-sized tech client needed to merge with a European firm, facing different regulatory environments and complex intellectual property negotiations.',
+                        action: 'Our team coordinated international legal counsel, ensured full compliance with both US and EU regulations, and negotiated key terms to protect our client\'s valuable IP assets.',
+                        result: 'A successful merger completed ahead of schedule, creating a new transatlantic entity with a significantly expanded market share and a fortified patent portfolio.'
+                    },
+                    approach: [
+                        { icon: 'fas fa-comments', title: 'In-depth Consultation', description: 'We start by understanding your business objectives and legal needs.' },
+                        { icon: 'fas fa-drafting-compass', title: 'Strategic Planning', description: 'We develop a tailored legal strategy aligned with your long-term goals.' },
+                        { icon: 'fas fa-gavel', title: 'Effective Execution', description: 'We execute the plan with precision, whether in the boardroom or the courtroom.' }
+                    ],
+                    stats: [
+                        { icon: 'fas fa-handshake', value: 300, label: 'Mergers & Acquisitions' },
+                        { icon: 'fas fa-chart-line', value: 99, label: 'Client Satisfaction (%)' }
+                    ],
+                    relatedContent: [
+                        { title: 'Understanding Non-Disclosure Agreements', url: 'blog.html?post=1' },
+                        { title: 'What is corporate governance?', url: 'faq.html#question-10' }
+                    ]
+                },
+                'real-estate-law': {
+                    title: 'Real Estate Law',
+                    mainHeading: 'Navigating the Complexities of Real Estate',
+                    subtitle: 'Expert guidance through every stage of your property transactions and disputes.',
+                    icon: 'fas fa-home',
+                    bodyImage: 'images/practice2.jpg',
+                    description: "Our real estate practice group offers expert legal counsel on all aspects of real estate law. We represent a diverse clientele, including developers, investors, lenders, and individuals. Whether you are navigating a complex commercial development, leasing a property, or buying your first home, our team provides the meticulous attention to detail required to protect your interests and ensure a smooth process from start to finish.",
+                    services: [
+                        { name: 'Commercial and Residential Transactions', description: 'We handle all aspects of buying and selling properties, from <span class="jargon">due diligence<span class="jargon-tooltip">An investigation or audit of a potential investment or product to confirm all facts.</span></span> to closing, ensuring your investments are secure.' },
+                        { name: 'Zoning and Land Use', description: 'Our attorneys navigate complex zoning regulations and land use laws to help you achieve your development goals.' },
+                        { name: 'Leasing Agreements', description: 'We draft and review commercial and residential leases to protect the rights of both landlords and tenants.' }
+                    ],
+                    specialists: [
+                        { name: 'Michael Lee', title: 'Senior Partner', img: 'images/team2.jpg' },
+                        { name: 'Sarah Chen', title: 'Associate Attorney', img: 'images/team3.jpg' }
+                    ],
+                    testimonial: {
+                        quote: '"Their expertise in real estate law saved our project from a major setback. Their guidance was invaluable, and their team was always responsive."',
+                        cite: 'Emily R., Real Estate Developer',
+                        googleLink: '#'
+                    },
+                    caseStudy: {
+                        title: 'Success Story: Complex Zoning Dispute',
+                        image: 'images/practice2.jpg',
+                        challenge: 'Our client, a property developer, was involved in a high-stakes dispute over zoning and land use rights for a multi-million dollar commercial project.',
+                        action: 'We launched an aggressive litigation strategy, presenting compelling evidence and expert testimony. Our team meticulously researched historical zoning laws and presented a novel legal argument that reshaped the interpretation of local ordinances.',
+                        result: "A landmark court ruling in our client's favor, securing their development rights and preventing significant financial loss. The project is now a thriving commercial center."
+                    },
+                     approach: [
+                        { icon: 'fas fa-map-marked-alt', title: 'Thorough Due Diligence', description: 'We meticulously review every detail of the property and transaction.' },
+                        { icon: 'fas fa-file-signature', title: 'Ironclad Contracts', description: 'We draft and negotiate agreements that protect your investment.' },
+                        { icon: 'fas fa-key', title: 'Seamless Closing', description: 'We manage the closing process to ensure a smooth and successful transfer.' }
+                    ],
+                    stats: [
+                        { icon: 'fas fa-building', value: 500, label: 'Transactions Closed' },
+                        { icon: 'fas fa-dollar-sign', value: 1, label: 'Billion in Value' }
+                    ],
+                    relatedContent: [
+                        { title: 'What to Look for in a Commercial Lease', url: 'blog.html?post=2' },
+                        { title: 'What is title insurance?', url: 'faq.html#question-11' }
+                    ]
+                },
+                'family-law': {
+                    title: 'Family Law',
+                    mainHeading: 'Compassionate Guidance in Family Law',
+                    subtitle: 'Compassionate representation for your most sensitive legal matters.',
+                    icon: 'fas fa-users',
+                    bodyImage: 'images/practice3.jpg',
+                    description: "Family law matters require not only legal expertise but also compassion and discretion. Our family law attorneys are dedicated to guiding clients through some of life's most challenging transitions with sensitivity and strength. We prioritize amicable resolutions whenever possible but are always prepared to advocate fiercely for our clients' interests in court.",
+                    services: [
+                        { name: 'Divorce and Separation', description: 'We provide compassionate and effective representation to navigate the complexities of divorce and legal separation.' },
+                        { name: 'Child Custody and Support', description: 'Our priority is to protect the best interests of your children while securing fair and sustainable custody and support arrangements.' },
+                        { name: 'Prenuptial Agreements', description: 'We help couples proactively protect their assets and establish clear financial expectations with a <span class="jargon">prenuptial agreement<span class="jargon-tooltip">A written contract entered into by a couple before marriage that specifies how their assets will be divided in the event of divorce.</span></span>.' }
+                    ],
+                    specialists: [
+                         { name: 'Sarah Chen', title: 'Associate Attorney', img: 'images/team3.jpg' },
+                         { name: 'Jane Smith', title: 'Managing Partner', img: 'images/team1.jpg' }
+                    ],
+                    testimonial: {
+                        quote: '"Navigating family law is incredibly stressful, but I felt supported and understood every step of the way. I am so grateful for their counsel."',
+                        cite: 'David P., Private Client',
+                        googleLink: '#'
+                    },
+                    caseStudy: {
+                        title: 'Success Story: Securing a Favorable Custody Arrangement',
+                        image: 'images/practice3.jpg',
+                        challenge: 'Our client was facing a contentious custody battle that involved complex financial assets and interstate jurisdiction issues.',
+                        action: 'We approached the case with a strategy focused on the child\'s best interests, utilizing mediation to de-escalate conflict while preparing a strong case for trial.',
+                        result: 'Achieved a favorable co-parenting agreement that protected our client\'s parental rights and provided a stable, supportive environment for the child, avoiding a costly trial.'
+                    },
+                     approach: [
+                        { icon: 'fas fa-hand-holding-heart', title: 'Empathetic Listening', description: 'We listen to understand your unique situation and desired outcomes.' },
+                        { icon: 'fas fa-balance-scale-left', title: 'Fair Negotiation', description: 'We strive for amicable resolutions through skilled negotiation and mediation.' },
+                        { icon: 'fas fa-shield-alt', title: 'Strong Advocacy', description: 'When necessary, we provide powerful advocacy in court to protect your rights.' }
+                    ],
+                    stats: [
+                        { icon: 'fas fa-users', value: 400, label: 'Families Helped' },
+                        { icon: 'fas fa-check-circle', value: 98, label: 'Amicable Resolutions (%)' }
+                    ],
+                    relatedContent: [
+                        { title: 'How is Child Support Calculated?', url: 'blog.html?post=3' },
+                        { title: 'What is a prenuptial agreement?', url: 'faq.html#question-12' }
+                    ]
+                },
+                'litigation': {
+                    title: 'Litigation',
+                    mainHeading: 'Powerful Representation in Litigation',
+                    subtitle: 'Powerful advocacy when you need it most.',
+                    icon: 'fas fa-landmark',
+                    bodyImage: 'images/practice4.jpg',
+                    description: "When disputes arise, you need a powerful advocate in your corner. Our litigation team has a proven track record of success in state and federal courts. We handle a wide range of civil litigation matters, combining meticulous preparation, strategic thinking, and compelling courtroom advocacy to achieve the best possible outcomes for our clients.",
+                    services: [
+                        { name: 'Commercial and Business Disputes', description: 'We represent businesses in a wide range of disputes, including breach of contract, partnership disputes, and <span class="jargon">business torts<span class="jargon-tooltip">Wrongful acts committed against a business that cause financial loss.</span></span>.' },
+                        { name: 'Employment Disputes', description: 'Our team advocates for both employers and employees in matters such as wrongful termination, discrimination, and wage disputes.' },
+                        { name: 'Appellate Practice', description: 'We have the specialized expertise to handle an <span class="jargon">appellate practice<span class="jargon-tooltip">The practice of law dealing with appeals and other post-trial matters.</span></span>, challenging or defending lower court decisions.' }
+                    ],
+                    specialists: [
+                        { name: 'Jane Smith', title: 'Managing Partner', img: 'images/team1.jpg' },
+                        { name: 'Michael Lee', title: 'Senior Partner', img: 'images/team2.jpg' }
+                    ],
+                    testimonial: {
+                        quote: '"Lex Veritas successfully defended us against a frivolous lawsuit, saving our company from a potentially devastating outcome. Their litigation team is second to none."',
+                        cite: 'Sarah W., Manufacturing CEO',
+                        googleLink: '#'
+                    },
+                    caseStudy: {
+                        title: 'Success Story: Defending Against a Breach of Contract Claim',
+                        image: 'images/practice4.jpg',
+                        challenge: 'A large supplier filed a multi-million dollar lawsuit against our client, a manufacturing company, for an alleged breach of contract.',
+                        action: 'Our litigation team conducted an exhaustive discovery process, uncovering key evidence that demonstrated our client had fulfilled all contractual obligations.',
+                        result: 'We secured a summary judgment in favor of our client, dismissing the case entirely and saving them from a potentially damaging financial outcome and protracted litigation.'
+                    },
+                     approach: [
+                        { icon: 'fas fa-search', title: 'Rigorous Case Analysis', description: 'We conduct a thorough investigation to build the strongest possible case.' },
+                        { icon: 'fas fa-lightbulb', title: 'Innovative Strategy', description: 'We develop creative legal strategies to gain a competitive advantage.' },
+                        { icon: 'fas fa-podium', title: 'Commanding Courtroom Presence', description: 'Our seasoned litigators are formidable advocates in any legal setting.' }
+                    ],
+                    stats: [
+                        { icon: 'fas fa-gavel', value: 95, label: 'Cases Won (%)' },
+                        { icon: 'fas fa-trophy', value: 50, label: 'Million Recovered' }
+                    ],
+                    relatedContent: [
+                        { title: 'The Stages of a Civil Lawsuit', url: 'blog.html?post=4' },
+                        { title: 'What is the difference between a lawsuit and a claim?', url: 'faq.html#question-8' }
+                    ]
+                }
+            };
+
+            function renderPracticeArea(currentArea) {
+                const data = practiceAreaData[currentArea];
+                if (!data) return;
+
+                // 1. Update Hero Content & Body Background
+                $('#hero-title').text(data.title);
+                $('#hero-subtitle').text(data.subtitle);
+                $('body').css('background-image', `url('${data.bodyImage}')`);
+
+                // 2. Build Service Accordion HTML
+                let servicesHtml = '<div class="service-accordion">';
+                data.services.forEach(service => {
+                    servicesHtml += `
+                        <div class="service-accordion-item">
+                            <div class="service-title">
+                                <h4 class="text-lg font-semibold text-secondary">${service.name}</h4>
+                                <i class="fas fa-plus service-icon text-accent"></i>
+                            </div>
+                            <div class="service-description text-body">
+                                <p>${service.description}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+                servicesHtml += '</div>';
+
+                // 3. Build Specialists HTML
+                let specialistsHtml = '';
+                data.specialists.forEach(specialist => {
+                    specialistsHtml += `
+                        <div class="attorney-card bg-white p-4 flex items-center shadow-sm">
+                            <img src="${specialist.img}" alt="Attorney ${specialist.name}" class="w-12 h-12 rounded-full mr-4 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/60x60/D9D9E2/252B3D?text=Attorney';">
+                            <div>
+                                <p class="font-semibold text-secondary">${specialist.name}</p>
+                                <p class="text-sm text-accent">${specialist.title}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                // 4. Build Case Study & Testimonial HTML
+                let caseStudyHtml = '';
+                if (data.caseStudy) {
+                    caseStudyHtml = `
+                        <div class="mt-16 border-t pt-10">
+                            <h3 class="text-2xl font-bold text-primary mb-6 text-center font-serif">${data.caseStudy.title}</h3>
+                            <div class="bg-gray-50 p-8">
+                                <div class="flex flex-col md:flex-row items-center gap-8">
+                                    <div class="md:w-1/3">
+                                        <img src="${data.caseStudy.image}" alt="${data.caseStudy.title}" class="rounded-lg shadow-lg w-full h-auto object-cover" onerror="this.onerror=null;this.src='https://placehold.co/400x300/cccccc/252B3D?text=Image';">
+                                    </div>
+                                    <div class="md:w-2/3">
+                                        <p class="text-body mb-4"><strong class="text-gray-600">Challenge:</strong> ${data.caseStudy.challenge}</p>
+                                        <p class="text-body mb-4"><strong class="text-primary">Action:</strong> ${data.caseStudy.action}</p>
+                                        <p class="text-body font-bold text-accent"><strong class="text-accent flex items-center"><i class="fas fa-gavel mr-2"></i>Result:</strong> ${data.caseStudy.result}</p>
+                                    </div>
+                                </div>`;
+                    if (data.testimonial) {
+                        caseStudyHtml += `
+                                <div class="mt-6 border-t pt-6">
+                                     <blockquote class="testimonial-quote">
+                                        <p class="text-lg italic text-secondary">"${data.testimonial.quote}"</p>
+                                        <div class="flex justify-end items-center mt-4">
+                                             <cite class="not-italic text-body mr-4">- ${data.testimonial.cite}</cite>
+                                             <a href="${data.testimonial.googleLink}" target="_blank" class="inline-flex items-center text-sm text-secondary hover:text-accent font-semibold">
+                                                ${googleIconSvg}
+                                                <span>See on Google</span>
+                                            </a>
+                                        </div>
+                                    </blockquote>
+                                </div>`;
+                    }
+                    caseStudyHtml += `</div></div>`;
+                }
+
+                // 5. Build Approach HTML
+                let approachHtml = '<div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">';
+                data.approach.forEach(step => {
+                    approachHtml += `
+                        <div class="approach-step">
+                            <div class="text-3xl text-accent mb-3"><i class="${step.icon}"></i></div>
+                            <h4 class="font-semibold text-secondary">${step.title}</h4>
+                            <p class="text-sm text-body mt-1">${step.description}</p>
+                        </div>
+                    `;
+                });
+                approachHtml += '</div>';
+
+                // 6. Build Stats HTML
+                let statsHtml = '<div class="grid grid-cols-2 gap-4">';
+                data.stats.forEach(stat => {
+                    statsHtml += `
+                        <div class="bg-gray-100 p-4 text-center">
+                            <p class="text-3xl font-bold text-accent stat-number" data-target="${stat.value}">0</p>
+                            <p class="text-sm text-secondary">${stat.label}</p>
+                        </div>
+                    `;
+                });
+                statsHtml += '</div>';
+
+                // 7. Build Related Content HTML
+                let relatedContentHtml = '';
+                if (data.relatedContent && data.relatedContent.length > 0) {
+                    relatedContentHtml += '<div class="mt-16 border-t pt-10"><h3 class="text-2xl font-bold text-primary mb-6 text-center font-serif">Related Insights</h3><div class="space-y-4">';
+                    data.relatedContent.forEach(item => {
+                        relatedContentHtml += `
+                            <a href="${item.url}" class="related-link-card block bg-gray-50 p-4">
+                                <p class="font-semibold text-secondary">${item.title} <i class="fas fa-arrow-right text-accent text-xs ml-1"></i></p>
+                            </a>
+                        `;
+                    });
+                    relatedContentHtml += '</div></div>';
+                }
+
+                // 8. Build the main content HTML
+                const contentHtml = `
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                        <div class="lg:col-span-2">
+                            <h2 class="text-3xl font-bold text-primary mb-4 font-serif flex items-center"><i class="${data.icon} text-accent mr-4"></i>${data.mainHeading}</h2>
+                            <p class="text-body mb-6">${data.description}</p>
+                            <div class="mt-10 border-t pt-8">
+                                <h3 class="text-2xl font-semibold text-secondary mb-4">Our Services in ${data.title}</h3>
+                                ${servicesHtml}
+                            </div>
+                        </div>
+                        <div class="lg:col-span-1">
+                            <div class="bg-gray-50 p-6 sticky top-28">
+                                <h4 class="text-xl font-semibold text-secondary mb-4">Meet Our Specialists</h4>
+                                <div class="space-y-4">${specialistsHtml}</div>
+                                <a href="contact.html" class="mt-6 bg-accent text-primary font-bold py-3 px-6 text-center block cta-button">
+                                    Consult Our Team
+                                </a>
+                                <div class="mt-8">${statsHtml}</div>
+                            </div>
+                        </div>
+                    </div>
+                    ${caseStudyHtml}
+                    <div class="mt-16 border-t pt-10">
+                        <h3 class="text-2xl font-bold text-primary mb-6 text-center font-serif">Our Approach</h3>
+                        ${approachHtml}
+                    </div>
+                    ${relatedContentHtml}
+                `;
+                $('#practice-area-container').html(contentHtml);
+
+                // 9. Build and render "Other Areas" section
+                let otherAreasHtml = '<div class="mt-16 border-t pt-10"><h3 class="text-2xl font-bold text-primary mb-6 text-center font-serif">Explore Other Practice Areas</h3><div class="grid grid-cols-1 md:grid-cols-3 gap-8">';
+                Object.keys(practiceAreaData).forEach(key => {
+                    if (key !== currentArea) {
+                        const area = practiceAreaData[key];
+                        otherAreasHtml += `
+                            <a href="practices.html?area=${key}" class="other-area-card block bg-white shadow-md flex flex-col">
+                                <span class="border-line top"></span><span class="border-line right"></span><span class="border-line bottom"></span><span class="border-line left"></span>
+                                <div class="h-48 overflow-hidden">
+                                    <img src="${area.bodyImage}" alt="${area.title}" class="w-full h-full object-cover card-image" onerror="this.onerror=null;this.src='https://placehold.co/400x250/cccccc/252B3D?text=Image';">
+                                </div>
+                                <div class="p-6 flex flex-col flex-grow text-center">
+                                     <h4 class="text-xl font-semibold text-secondary">${area.title}</h4>
+                                     <p class="text-sm text-body mt-2 flex-grow">${area.subtitle}</p>
+                                     <span class="text-accent font-semibold mt-4 inline-block">Learn More &rarr;</span>
+                                </div>
+                            </a>
+                        `;
+                    }
+                });
+                otherAreasHtml += '</div></div>';
+                $('#other-areas-container').html(otherAreasHtml);
+
+                document.title = `Lex Veritas - ${data.title}`;
+            }
+
+            function showPracticeAreaFromUrl() {
+                const urlParams = new URLSearchParams(window.location.search);
+                let areaToShow = urlParams.get('area');
+                if (!areaToShow || !practiceAreaData[areaToShow]) {
+                    areaToShow = 'corporate-law';
+                }
+                renderPracticeArea(areaToShow);
+            }
+
+            showPracticeAreaFromUrl();
+
+            // Mobile menu toggle
+            $('#mobile-menu-button').click(function() {
+                $('#mobile-menu').slideToggle();
+            });
+
+            // Back to Top and Chat Widget
+            var backToTopBtn = $('#back-to-top');
+            backToTopBtn.on('click', function() {
+                $('html, body').animate({scrollTop: 0}, 800);
+            });
+            $('#chat-bubble').on('click', function() {
+                $('#chat-window').toggleClass('open');
+            });
+            $('#close-chat').on('click', function() {
+                $('#chat-window').removeClass('open');
+            });
+
+            // Service Accordion Click Handler
+            $('#practice-area-container').on('click', '.service-title', function() {
+                const item = $(this).closest('.service-accordion-item');
+                item.toggleClass('active');
+                item.find('.service-description').slideToggle(300);
+            });
+
+            // Scroll Progress Bar function
+            function updateProgressBar() {
+                var scrollTop = $(window).scrollTop();
+                var docHeight = $(document).height();
+                var winHeight = $(window).height();
+                var scrollPercent = (scrollTop) / (docHeight - winHeight);
+                var scrollPercentRounded = scrollPercent * 100;
+                $('#scroll-progress-bar').css('width', scrollPercentRounded + '%');
+            }
+
+            // Scroll-based animations
+            function isElementInViewport(el) {
+                if (typeof jQuery === "function" && el instanceof jQuery) {
+                    el = el[0];
+                }
+                var rect = el.getBoundingClientRect();
+                return (
+                    rect.top < window.innerHeight && rect.bottom >= 0
+                );
+            }
+            
+            function animateStats() {
+                $('.stat-number').each(function () {
+                    var $this = $(this);
+                    $this.prop('Counter', 0).animate({
+                        Counter: $this.data('target')
+                    }, {
+                        duration: 2000,
+                        easing: 'swing',
+                        step: function (now) {
+                            $this.text(Math.ceil(now));
+                        }
+                    });
+                });
+            }
+
+            var statsAnimated = false;
+            function checkAnimation() {
+                $('.fade-in-up').each(function() {
+                    if (isElementInViewport($(this))) {
+                        $(this).addClass('visible');
+                    }
+                });
+                
+                if (!statsAnimated && isElementInViewport($('.stat-number'))) {
+                    animateStats();
+                    statsAnimated = true;
+                }
+            }
+
+            // Combined Scroll Event Handler
+            var header = $('#main-header');
+            $(window).on('scroll', function() {
+                var scrollPos = $(this).scrollTop();
+
+                if (scrollPos > 50) {
+                    header.addClass('scrolled');
+                } else {
+                    header.removeClass('scrolled');
+                }
+
+                if (scrollPos > 300) {
+                    backToTopBtn.css('display', 'flex');
+                } else {
+                    backToTopBtn.fadeOut();
+                }
+                
+                updateProgressBar();
+                checkAnimation();
+            });
+
+            // Initial calls on page load
+            updateProgressBar();
+            checkAnimation();
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lex Veritas - About Us</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter, Playfair Display, Roboto Slab, Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&family=Roboto+Slab:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+
+    <!-- jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+    <style>
+        /* Reusing styles from home.html for consistency */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #252B3D;
+            background-image: url('images/hero.jpg');
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+            overflow-x: hidden;
+        }
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .bg-primary { background-color: #000349; }
+        .bg-secondary { background-color: #0C1B63; }
+        .text-accent { color: #E6A61E; }
+        .bg-accent { background-color: #E6A61E; }
+        .border-accent { border-color: #E6A61E; }
+        .bg-light-gray { background-color: #F8F9FA; }
+        .text-primary { color: #000349; }
+        .text-secondary { color: #0C1B63; }
+        .text-body { color: #252B3D; line-height: 1.75; }
+
+        .bg-primary-overlay-header { background-color: rgba(0, 3, 73, 0.95); }
+        .bg-primary-overlay-footer { background-color: rgba(0, 3, 73, 0.95); }
+        .bg-primary-overlay-hero { background-color: rgba(0, 3, 73, 0.80); }
+        .bg-primary-overlay-stats { background-color: rgba(0, 3, 73, 0.95); }
+        .bg-secondary-overlay { background-color: rgba(12, 27, 99, 0.95); }
+        
+        /* Button Hover Effect */
+        .cta-button {
+            transition: all 0.3s ease-in-out;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(230, 166, 30, 0.3);
+        }
+        .cta-button .cta-icon {
+            transition: transform 0.3s ease;
+        }
+        .cta-button:hover .cta-icon {
+            transform: translateX(4px);
+        }
+        
+        /* Animated Link Underlines */
+        .animated-underline {
+            position: relative;
+            text-decoration: none;
+            padding-bottom: 4px;
+        }
+        .animated-underline::after {
+            content: '';
+            position: absolute;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            background: #E6A61E;
+            transition: width 0.3s ease-in-out;
+        }
+        .animated-underline:hover::after, .animated-underline.active::after {
+            width: 100%;
+        }
+        nav a.active {
+            color: #E6A61E !important;
+        }
+
+        /* Mega Menu from home.html */
+        .dropdown:hover .mega-menu {
+            display: grid;
+        }
+        .mega-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            background-color: white;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            padding: 2rem;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            opacity: 0;
+            animation: fadeInDown 0.3s ease-out forwards;
+        }
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+        .mega-menu-link {
+            color: #252B3D;
+            display: flex;
+            align-items: center;
+            padding: 0.5rem;
+            transition: color 0.2s, background-color 0.2s;
+        }
+        .mega-menu-link:hover {
+            color: #000349;
+            background-color: #F8F9FA;
+        }
+        .mega-menu-link i {
+            width: 30px;
+        }
+        .mega-menu-link .link-text {
+            font-weight: 600;
+        }
+        .mega-menu-link .link-desc {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+        
+        /* Newsletter from home.html */
+        .newsletter-form .input-wrapper {
+            position: relative;
+            flex-grow: 1;
+        }
+        .newsletter-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            pointer-events: none;
+        }
+        .newsletter-input {
+            padding-left: 3rem;
+        }
+        input.newsletter-input::placeholder { 
+            color: #9ca3af;
+            opacity: 1; 
+        }
+
+        /* Header Shrink styles */
+        #main-header {
+            transition: background-color 0.5s ease, backdrop-filter 0.5s ease;
+             border-bottom: 1px solid transparent;
+        }
+        #main-header.scrolled {
+            background-color: rgba(0, 3, 73, 0.95);
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        #main-header .container {
+            transition: padding 0.5s ease;
+        }
+        #main-header.scrolled .container {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+        .header-logo {
+            transition: font-size 0.5s ease, padding 0.5s ease;
+        }
+        #main-header.scrolled .header-logo {
+            font-size: 1.25rem;
+            padding: 0.25rem 0.75rem;
+        }
+        
+        /* Back to Top Button */
+        #back-to-top {
+            position: fixed;
+            bottom: 25px;
+            right: 20px;
+            z-index: 100;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Live Chat Widget */
+        #chat-widget {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+        #chat-bubble {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #000349;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+        #chat-bubble:hover {
+            transform: scale(1.1);
+        }
+        #chat-window {
+            display: none;
+            position: fixed;
+            bottom: 90px;
+            left: 20px;
+            width: 350px;
+            height: 450px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            flex-direction: column;
+            overflow: hidden;
+        }
+        #chat-window.open {
+            display: flex;
+        }
+        #chat-header {
+            background-color: #000349;
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #close-chat {
+            cursor: pointer;
+            font-size: 20px;
+        }
+        #chat-body {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background-color: #f4f7f9;
+        }
+        #chat-footer {
+            padding: 15px;
+            border-top: 1px solid #ddd;
+            display: flex;
+        }
+        #chat-footer input {
+            flex-grow: 1;
+            border: 1px solid #ccc;
+            padding: 8px;
+            margin-right: 10px;
+        }
+        #chat-footer button {
+            background-color: #E6A61E;
+            color: #000349;
+            border: none;
+            padding: 8px 12px;
+        }
+
+        /* Timeline Styles */
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: #E6A61E;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+        .timeline-container {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .timeline-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .timeline-container.left {
+            left: 0;
+        }
+        .timeline-container.right {
+            left: 50%;
+        }
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -12px;
+            background-color: white;
+            border: 4px solid #E6A61E;
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+        .timeline-container.visible::after {
+            transform: scale(1);
+        }
+        .timeline-container.right::after {
+            left: -13px;
+        }
+        .timeline-content {
+            padding: 20px 30px;
+            background-color: white;
+            position: relative;
+            border-radius: 6px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        @media screen and (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+            .timeline-container {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            .timeline-container.right {
+                left: 0%;
+            }
+            .timeline-container.left::after, .timeline-container.right::after {
+                left: 18px;
+            }
+        }
+        
+        .value-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .value-card .fa-solid, .value-card .fas {
+            transition: transform 0.3s ease;
+        }
+        .value-card:hover .fa-solid, .value-card:hover .fas {
+            transform: scale(1.1);
+        }
+        
+        /* Scroll Animation */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Testimonial Blockquote */
+        .testimonial-quote {
+            border-left: 4px solid #E6A61E;
+            padding-left: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        /* Decorative Image Frame from Home Page */
+        .image-frame-wrapper {
+            position: relative;
+            padding: 1rem;
+        }
+        .image-frame-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 2px solid #E6A61E;
+            transition: all 0.3s ease-in-out;
+            transform: rotate(-2deg);
+        }
+        .image-frame-wrapper:hover::before {
+            transform: rotate(0deg);
+        }
+        .image-zoom-container {
+            overflow: hidden;
+        }
+        .image-zoom-container img {
+            transition: transform 0.5s ease-in-out;
+        }
+        .image-frame-wrapper:hover .image-zoom-container img {
+            transform: scale(1.1);
+        }
+
+        /* Awards Grid */
+        .award-card {
+            border: 1px solid #D9D9E2;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .award-card:hover {
+            border-color: #E6A61E;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Subtle text background pattern from Home Page */
+        .subtle-pattern-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23D9D9E2' fill-opacity='0.3' fill-rule='evenodd'%3E%3Ccircle cx='3' cy='3' r='3'/%3E%3Ccircle cx='13' cy='13' r='3'/%3E%3C/g%3E%3C/svg%3E");
+            padding: 2rem;
+        }
+        
+        /* Gradient Section Divider */
+        .gradient-divider::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            right: 10%;
+            width: 80%;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #E6A61E, transparent);
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress-bar" class="fixed top-0 left-0 z-[60] h-[1px] bg-accent w-0"></div>
+
+    <!-- Top Bar -->
+    <div id="top-bar" class="bg-primary-overlay-header text-white text-sm border-b border-white/20">
+        <div class="container mx-auto px-6 py-2 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <span><i class="fas fa-phone mr-2" aria-hidden="true"></i> (123) 456-7890</span>
+                <span class="hidden sm:inline-block"><i class="fas fa-envelope mr-2" aria-hidden="true"></i> contact@lexveritas.com</span>
+            </div>
+            <div class="hidden md:flex items-center">
+                <i class="fas fa-clock mr-2" aria-hidden="true"></i>
+                <span>Office Hours: Mon-Fri 9am-5pm</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="main-header" class="bg-primary-overlay-hero text-white sticky top-0 z-50 shadow-lg" role="banner">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="home.html" class="text-2xl font-bold text-accent font-serif header-logo border border-white/50 px-4 py-2">LEX VERITAS</a>
+            <nav class="hidden md:flex items-center space-x-8" role="navigation" aria-label="Main Navigation">
+                <a href="home.html" class="hover:text-accent transition duration-300 animated-underline">Home</a>
+                <div class="relative dropdown">
+                    <a href="practices.html" class="hover:text-accent transition duration-300 animated-underline flex items-center">
+                        Practice Areas <i class="fas fa-chevron-down text-xs ml-2"></i>
+                    </a>
+                    <div class="mega-menu">
+                        <div class="space-y-4">
+                            <a href="practices.html?area=corporate-law" class="mega-menu-link">
+                                <i class="fas fa-briefcase text-2xl text-accent"></i>
+                                <div class="ml-4">
+                                    <span class="link-text">Corporate Law</span>
+                                    <p class="link-desc">Legal services for your business.</p>
+                                </div>
+                            </a>
+                             <a href="practices.html?area=litigation" class="mega-menu-link">
+                                <i class="fas fa-landmark text-2xl text-accent"></i>
+                                <div class="ml-4">
+                                    <span class="link-text">Litigation</span>
+                                    <p class="link-desc">Representation in court.</p>
+                                </div>
+                            </a>
+                        </div>
+                         <div class="space-y-4">
+                            <a href="practices.html?area=real-estate-law" class="mega-menu-link">
+                                <i class="fas fa-home text-2xl text-accent"></i>
+                                <div class="ml-4">
+                                    <span class="link-text">Real Estate Law</span>
+                                    <p class="link-desc">Property transactions and disputes.</p>
+                                </div>
+                            </a>
+                            <a href="practices.html?area=family-law" class="mega-menu-link">
+                                <i class="fas fa-users text-2xl text-accent"></i>
+                                <div class="ml-4">
+                                    <span class="link-text">Family Law</span>
+                                    <p class="link-desc">Compassionate representation.</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <a href="about.html" class="hover:text-accent transition duration-300 animated-underline active">About Us</a>
+                <a href="#" class="hover:text-accent transition duration-300 animated-underline">Team</a>
+                <a href="#" class="hover:text-accent transition duration-300 animated-underline">Blog</a>
+                <a href="#" class="hover:text-accent transition duration-300 animated-underline">Reviews</a>
+                <a href="#" class="hover:text-accent transition duration-300 animated-underline">Stories</a>
+                <a href="faq.html" class="hover:text-accent transition duration-300 animated-underline">FAQ</a>
+                <a href="contact.html" class="bg-accent text-primary font-semibold py-2 px-4 transition duration-300 cta-button flex items-center">
+                    Contact Us
+                    <i class="fas fa-arrow-right ml-2 cta-icon"></i>
+                </a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-2xl" aria-label="Open menu">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-secondary" role="navigation" aria-label="Mobile Navigation">
+            <a href="home.html" class="block py-2 px-4 text-sm hover:bg-primary">Home</a>
+            <a href="practices.html" class="block py-2 px-4 text-sm hover:bg-primary">Practice Areas</a>
+            <a href="about.html" class="block py-2 px-4 text-sm hover:bg-primary bg-primary">About Us</a>
+            <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Team</a>
+            <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Blog</a>
+            <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Reviews</a>
+            <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Stories</a>
+            <a href="faq.html" class="block py-2 px-4 text-sm hover:bg-primary">FAQ</a>
+            <a href="contact.html" class="block py-2 px-4 text-sm hover:bg-primary">Contact Us</a>
+        </div>
+    </header>
+
+    <main role="main">
+        <!-- About Us Hero Section -->
+        <section class="bg-primary-overlay-hero text-white py-20">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold font-serif">About Lex Veritas</h1>
+                <p class="text-lg mt-4 text-gray-300 max-w-3xl mx-auto">A Legacy of Excellence, A Commitment to Justice.</p>
+            </div>
+        </section>
+
+        <!-- Our Story Section -->
+        <section class="py-20 bg-white relative gradient-divider">
+            <div class="container mx-auto px-6">
+                 <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="md:w-1/2">
+                        <div class="image-frame-wrapper">
+                            <div class="image-zoom-container">
+                                <img src="images/us.jpg" 
+                                     alt="Law firm team working collaboratively" class="shadow-xl"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/600x400/0C1B63/FFFFFF?text=Our+Firm';">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 subtle-pattern-bg">
+                        <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4 font-serif">Our Story</h2>
+                        <p class="text-body mb-4">Founded in 2005, Lex Veritas was established with a clear vision: to build a law firm that combines the highest standards of legal excellence with a client-centered approach. Our founders, a group of seasoned attorneys from diverse legal backgrounds, saw a need for a firm that was not only adept at navigating complex legal landscapes but also deeply committed to understanding and achieving the unique goals of each client.</p>
+                        <blockquote class="testimonial-quote">
+                            <p class="text-lg italic text-secondary">"Their expertise and dedication were instrumental in our success. We felt like true partners throughout the entire process."</p>
+                            <cite class="block text-right mt-2 not-italic text-body">- John D., CEO of Innovate Corp</cite>
+                        </blockquote>
+                        <p class="text-body">Over the years, we have grown from a small boutique practice into a full-service law firm, but our core principles have remained unchanged. We believe that the foundation of successful legal representation is a strong attorney-client relationship built on trust, transparency, and open communication.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Our Philosophy Section -->
+        <section class="py-20 bg-secondary-overlay text-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold font-serif mb-4">Our Philosophy</h2>
+                <p class="text-lg text-gray-300 max-w-3xl mx-auto">At Lex Veritas, we believe that law is more than just a practice; it's a partnership. We approach every case with a strategic mindset, combining rigorous legal analysis with a deep understanding of our clients' needs. Our philosophy is built on proactive communication and collaborative strategy, ensuring you are not just a case file, but a partner in your own legal journey. We are committed to demystifying the legal process and empowering you with the knowledge and confidence to make informed decisions.</p>
+            </div>
+        </section>
+
+        <!-- Our Values Section -->
+        <section class="py-20 bg-light-gray relative gradient-divider">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-12 font-serif">Our Core Values</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 shadow-md value-card">
+                        <div class="text-5xl text-accent mb-4"><i class="fas fa-balance-scale"></i></div>
+                        <h3 class="text-xl font-semibold text-secondary mb-2">Integrity</h3>
+                        <p class="text-body">We uphold the highest ethical standards, ensuring that our actions are always transparent, honest, and in the best interest of our clients.</p>
+                    </div>
+                    <div class="bg-white p-8 shadow-md value-card">
+                        <div class="text-5xl text-accent mb-4"><i class="fas fa-star"></i></div>
+                        <h3 class="text-xl font-semibold text-secondary mb-2">Excellence</h3>
+                        <p class="text-body">We are dedicated to the pursuit of excellence in every aspect of our work, from legal research and strategy to client communication.</p>
+                    </div>
+                    <div class="bg-white p-8 shadow-md value-card">
+                        <div class="text-5xl text-accent mb-4"><i class="fas fa-handshake-angle"></i></div>
+                        <h3 class="text-xl font-semibold text-secondary mb-2">Commitment</h3>
+                        <p class="text-body">We are relentlessly committed to our clients' success, advocating tirelessly on their behalf to achieve the best possible outcomes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Firm by the Numbers Section -->
+        <section id="stats-section" class="py-20 bg-primary-overlay-stats text-white">
+            <div class="container mx-auto px-6">
+                 <h2 class="text-3xl md:text-4xl font-bold font-serif mb-12 text-center">Our Firm by the Numbers</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="fade-in-up">
+                        <div class="flex flex-col items-center justify-center">
+                            <div class="flex items-center">
+                                <i class="fas fa-calendar-alt text-4xl text-accent mr-4"></i>
+                                <h3 class="text-5xl font-bold text-accent stat-number" data-target="19">0</h3>
+                            </div>
+                            <p class="mt-2 text-lg">Years in Practice</p>
+                        </div>
+                    </div>
+                    <div class="fade-in-up" style="transition-delay: 150ms;">
+                        <div class="flex flex-col items-center justify-center">
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-4xl text-accent mr-4"></i>
+                                <h3 class="text-5xl font-bold text-accent stat-number" data-target="98">0</h3>
+                            </div>
+                            <p class="mt-2 text-lg">Client Satisfaction (%)</p>
+                        </div>
+                    </div>
+                    <div class="fade-in-up" style="transition-delay: 300ms;">
+                        <div class="flex flex-col items-center justify-center">
+                            <div class="flex items-center">
+                                <i class="fas fa-gavel text-4xl text-accent mr-4"></i>
+                                <h3 class="text-5xl font-bold text-accent stat-number" data-target="1200">0</h3>
+                            </div>
+                            <p class="mt-2 text-lg">Cases Won</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Our History Timeline -->
+        <section class="py-20 bg-white relative gradient-divider">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-12 font-serif text-center">Our Journey</h2>
+                <div class="timeline">
+                    <div class="timeline-container left">
+                        <div class="timeline-content">
+                            <h3 class="text-xl font-semibold text-secondary">2005 - Firm Founded</h3>
+                            <p class="text-body mt-2">Lex Veritas is established by our founding partners with a mission to provide exceptional legal services.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-container right">
+                        <div class="timeline-content">
+                            <h3 class="text-xl font-semibold text-secondary">2010 - First Landmark Case</h3>
+                            <p class="text-body mt-2">We secure a major victory in a complex corporate litigation case, establishing our reputation as a formidable legal force.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-container left">
+                        <div class="timeline-content">
+                            <h3 class="text-xl font-semibold text-secondary">2015 - Expansion of Practice Areas</h3>
+                            <p class="text-body mt-2">The firm expands to include dedicated Family Law and Real Estate Law divisions to better serve our community.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-container right">
+                        <div class="timeline-content">
+                            <h3 class="text-xl font-semibold text-secondary">2020 - Community Service Award</h3>
+                            <p class="text-body mt-2">Recognized for our pro bono work and commitment to providing legal access to underserved populations.</p>
+                        </div>
+                    </div>
+                     <div class="timeline-container left">
+                        <div class="timeline-content">
+                            <h3 class="text-xl font-semibold text-secondary">2024 - Voted Top Law Firm</h3>
+                            <p class="text-body mt-2">Named "Top Law Firm" in the national rankings, a testament to our team's dedication and expertise.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Awards & Recognitions Section -->
+        <section class="py-20 bg-light-gray relative gradient-divider">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-12 font-serif">Awards & Recognitions</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 award-card">
+                        <h3 class="text-xl font-semibold text-secondary">Legal Excellence Award</h3>
+                        <p class="text-accent font-semibold my-2">2024</p>
+                        <p class="text-body text-sm">Recognized for outstanding performance and dedication in the field of corporate law.</p>
+                    </div>
+                     <div class="bg-white p-8 award-card">
+                        <h3 class="text-xl font-semibold text-secondary">National Top Firm</h3>
+                        <p class="text-accent font-semibold my-2">Peer Voted</p>
+                        <p class="text-body text-sm">Voted as a top national law firm by a panel of our esteemed legal peers.</p>
+                    </div>
+                     <div class="bg-white p-8 award-card">
+                        <h3 class="text-xl font-semibold text-secondary">Client's Choice Award</h3>
+                        <p class="text-accent font-semibold my-2">2023</p>
+                        <p class="text-body text-sm">Awarded for achieving the highest level of client satisfaction and positive reviews.</p>
+                    </div>
+                     <div class="bg-white p-8 award-card">
+                        <h3 class="text-xl font-semibold text-secondary">Super Lawyers Honoree</h3>
+                        <p class="text-accent font-semibold my-2">5 Consecutive Years</p>
+                        <p class="text-body text-sm">Our senior partners have been selected as Super Lawyers Honorees for half a decade.</p>
+                    </div>
+                     <div class="bg-white p-8 award-card">
+                        <h3 class="text-xl font-semibold text-secondary">Ethics in Law Award</h3>
+                        <p class="text-accent font-semibold my-2">2022</p>
+                        <p class="text-body text-sm">Awarded for our unwavering commitment to the highest standards of legal ethics.</p>
+                    </div>
+                     <div class="bg-white p-8 award-card">
+                        <h3 class="text-xl font-semibold text-secondary">Community Service Award</h3>
+                        <p class="text-accent font-semibold my-2">2020</p>
+                        <p class="text-body text-sm">Recognized for our dedication to pro bono work and community support.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Involvement Section -->
+        <section class="py-20 bg-white relative gradient-divider">
+            <div class="container mx-auto px-6">
+                 <div class="flex flex-col md:flex-row-reverse items-center gap-12">
+                    <div class="md:w-1/2">
+                        <img src="images/community.jpg" 
+                             alt="Lawyers volunteering at a community event" class="shadow-xl"
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x400/D9D9E2/252B3D?text=Community';">
+                    </div>
+                    <div class="md:w-1/2">
+                        <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4 font-serif">Commitment to Community</h2>
+                        <p class="text-body mb-4">We believe our responsibility extends beyond the courtroom. Lex Veritas is deeply committed to giving back to the community we serve. Our attorneys dedicate hundreds of hours annually to pro bono work, providing essential legal services to those who cannot afford them. We partner with local non-profits and community organizations to support initiatives that promote justice, education, and social well-being.</p>
+                        <p class="text-body">Our commitment to service is a core part of our identity and a reflection of our belief that a strong community is the foundation of a just society.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-20 bg-secondary-overlay text-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold font-serif mb-4">Meet the Team Behind Our Success</h2>
+                <p class="text-lg text-gray-300 max-w-3xl mx-auto mb-8">Our attorneys are our greatest asset. Get to know the dedicated professionals who will be advocating for you.</p>
+                <a href="#" class="bg-accent text-primary font-bold py-3 px-8 text-lg cta-button inline-flex items-center">
+                    View Our Team
+                    <i class="fas fa-arrow-right ml-2 cta-icon"></i>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary-overlay-footer text-white" role="contentinfo">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <div class="md:col-span-4">
+                    <h3 class="text-2xl font-bold text-accent mb-4 font-serif inline-block border border-white/50 px-4 py-2">LEX VERITAS</h3>
+                    <p class="text-gray-300 pr-8 mt-4">Your trusted legal partners, dedicated to excellence and justice. We provide expert counsel across a wide range of practice areas.</p>
+                    <div class="mt-8">
+                        <h4 class="font-semibold text-lg mb-4">Subscribe to Our Newsletter</h4>
+                        <form class="newsletter-form flex">
+                            <div class="input-wrapper">
+                                <i class="fas fa-envelope newsletter-icon"></i>
+                                <input type="email" placeholder="Your email address" class="newsletter-input w-full py-2 pr-4 border-0 bg-white text-gray-800 focus:outline-none" required>
+                            </div>
+                            <button type="submit" class="bg-accent text-primary font-bold px-6 py-2 hover:bg-yellow-400 transition">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="md:col-span-2 md:border-l md:border-white/20 md:pl-8">
+                    <h4 class="font-semibold text-lg mb-4">Our Firm</h4>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="hover:text-accent animated-underline">About Us</a></li>
+                        <li><a href="#" class="hover:text-accent animated-underline">Our Team</a></li>
+                        <li><a href="#" class="hover:text-accent animated-underline">Blog</a></li>
+                        <li><a href="#" class="hover:text-accent animated-underline">Reviews</a></li>
+                        <li><a href="#" class="hover:text-accent animated-underline">Stories</a></li>
+                    </ul>
+                </div>
+                 <div class="md:col-span-2 md:border-l md:border-white/20 md:pl-8">
+                    <h4 class="font-semibold text-lg mb-4">Help & Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="practices.html" class="hover:text-accent animated-underline">Practice Areas</a></li>
+                        <li><a href="contact.html" class="hover:text-accent animated-underline">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-accent animated-underline">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-accent animated-underline">Legal Disclaimer</a></li>
+                    </ul>
+                </div>
+                <div class="md:col-span-4 md:border-l md:border-white/20 md:pl-8">
+                    <h4 class="font-semibold text-lg mb-4">Connect With Us</h4>
+                    <div class="flex space-x-4 text-2xl mb-6">
+                        <a href="#" class="hover:text-accent" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                        <a href="#" class="hover:text-accent" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                        <a href="#" class="hover:text-accent" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                    </div>
+                    <div class="space-y-3 text-gray-300">
+                        <p class="flex items-start"><i class="fas fa-map-marker-alt text-accent w-4 mt-1 mr-3"></i> 123 Legal Avenue, Suite 500, Metropolis, USA 12345</p>
+                        <p class="flex items-start"><i class="fas fa-phone text-accent w-4 mt-1 mr-3"></i> (123) 456-7890</p>
+                        <p class="flex items-start"><i class="fas fa-envelope text-accent w-4 mt-1 mr-3"></i> contact@lexveritas.com</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-white/20 pt-6 text-center text-gray-400">
+                <p class="flex items-center justify-center">
+                    <span class="font-serif text-accent border border-accent/50 px-1 py-0 text-xs mr-2">LV</span>
+                    &copy; 2024 Lex Veritas Law Firm. All Rights Reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="bg-accent text-primary shadow-lg hover:bg-yellow-400 transition duration-300 flex" aria-label="Back to top">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- Live Chat Widget -->
+    <div id="chat-widget">
+        <div id="chat-bubble">
+            <i class="fas fa-comments" aria-hidden="true"></i>
+        </div>
+        <div id="chat-window">
+            <div id="chat-header">
+                <span>Chat with Us</span>
+                <span id="close-chat">&times;</span>
+            </div>
+            <div id="chat-body">
+                <p class="text-sm text-gray-600">Welcome! How can we help you today?</p>
+            </div>
+            <div id="chat-footer">
+                <input type="text" placeholder="Type your message...">
+                <button><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // Mobile menu toggle
+            $('#mobile-menu-button').click(function() {
+                $('#mobile-menu').slideToggle();
+            });
+
+            // Back to Top and Chat Widget
+            var backToTopBtn = $('#back-to-top');
+            backToTopBtn.on('click', function() {
+                $('html, body').animate({scrollTop: 0}, 800);
+            });
+            $('#chat-bubble').on('click', function() {
+                $('#chat-window').toggleClass('open');
+            });
+            $('#close-chat').on('click', function() {
+                $('#chat-window').removeClass('open');
+            });
+
+            // Scroll-based animations
+            var statsAnimated = false;
+            var header = $('#main-header');
+
+            function isElementInViewport(el) {
+                if (typeof jQuery === "function" && el instanceof jQuery) {
+                    el = el[0];
+                }
+                var rect = el.getBoundingClientRect();
+                return (
+                    rect.top < window.innerHeight && rect.bottom >= 0
+                );
+            }
+
+            function animateStats() {
+                $('.stat-number').each(function () {
+                    var $this = $(this);
+                    $this.prop('Counter', 0).animate({
+                        Counter: $this.data('target')
+                    }, {
+                        duration: 2000,
+                        easing: 'swing',
+                        step: function (now) {
+                            $this.text(Math.ceil(now));
+                        }
+                    });
+                });
+            }
+            
+            function updateProgressBar() {
+                var scrollTop = $(window).scrollTop();
+                var docHeight = $(document).height();
+                var winHeight = $(window).height();
+                var scrollPercent = (scrollTop) / (docHeight - winHeight);
+                var scrollPercentRounded = scrollPercent * 100;
+                $('#scroll-progress-bar').css('width', scrollPercentRounded + '%');
+            }
+
+            function checkAnimation() {
+                $('.fade-in-up').each(function() {
+                    if (isElementInViewport($(this))) {
+                        $(this).addClass('visible');
+                    }
+                });
+                
+                $('.timeline-container').each(function() {
+                    if (isElementInViewport($(this))) {
+                        $(this).addClass('visible');
+                    }
+                });
+
+                if (!statsAnimated && isElementInViewport($('#stats-section'))) {
+                    animateStats();
+                    statsAnimated = true;
+                }
+            }
+            
+            // Combined Scroll Event Handler
+            $(window).on('scroll', function() {
+                var scrollPos = $(this).scrollTop();
+
+                if (scrollPos > 50) {
+                    header.addClass('scrolled');
+                } else {
+                    header.removeClass('scrolled');
+                }
+
+                if (scrollPos > 300) {
+                    backToTopBtn.css('display', 'flex');
+                } else {
+                    backToTopBtn.fadeOut();
+                }
+                
+                updateProgressBar();
+                checkAnimation();
+            });
+
+            // Initial check on load
+            checkAnimation();
+            updateProgressBar();
+        });
+    </script>
+
+</body>
+</html>

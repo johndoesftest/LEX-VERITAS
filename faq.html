@@ -226,14 +226,14 @@
         }
         .newsletter-icon {
             position: absolute;
-            left: 0.75rem;
+            left: 1rem;
             top: 50%;
             transform: translateY(-50%);
             color: #9ca3af;
             pointer-events: none;
         }
         .newsletter-input {
-            padding-left: 2.5rem;
+            padding-left: 3rem;
         }
         input.newsletter-input::placeholder { 
             color: #9ca3af;
@@ -635,6 +635,8 @@
     </style>
 </head>
 <body>
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress-bar" class="fixed top-0 left-0 z-[60] h-[1px] bg-accent w-0"></div>
 
     <!-- Top Bar -->
     <div id="top-bar" class="bg-primary-overlay-header text-white text-sm border-b border-white/20">
@@ -657,19 +659,19 @@
             <nav class="hidden md:flex items-center space-x-8" role="navigation" aria-label="Main Navigation">
                 <a href="home.html" class="hover:text-accent transition duration-300 animated-underline">Home</a>
                 <div class="relative dropdown">
-                    <a href="#" class="hover:text-accent transition duration-300 animated-underline flex items-center">
+                    <a href="practices.html" class="hover:text-accent transition duration-300 animated-underline flex items-center">
                         Practice Areas <i class="fas fa-chevron-down text-xs ml-2"></i>
                     </a>
                     <div class="mega-menu">
                         <div class="space-y-4">
-                            <a href="#" class="mega-menu-link">
+                            <a href="practices.html?area=corporate-law" class="mega-menu-link">
                                 <i class="fas fa-briefcase text-2xl text-accent"></i>
                                 <div class="ml-4">
                                     <span class="link-text">Corporate Law</span>
                                     <p class="link-desc">Legal services for your business.</p>
                                 </div>
                             </a>
-                             <a href="#" class="mega-menu-link">
+                             <a href="practices.html?area=litigation" class="mega-menu-link">
                                 <i class="fas fa-landmark text-2xl text-accent"></i>
                                 <div class="ml-4">
                                     <span class="link-text">Litigation</span>
@@ -678,14 +680,14 @@
                             </a>
                         </div>
                          <div class="space-y-4">
-                            <a href="#" class="mega-menu-link">
+                            <a href="practices.html?area=real-estate-law" class="mega-menu-link">
                                 <i class="fas fa-home text-2xl text-accent"></i>
                                 <div class="ml-4">
                                     <span class="link-text">Real Estate Law</span>
                                     <p class="link-desc">Property transactions and disputes.</p>
                                 </div>
                             </a>
-                            <a href="#" class="mega-menu-link">
+                            <a href="practices.html?area=family-law" class="mega-menu-link">
                                 <i class="fas fa-users text-2xl text-accent"></i>
                                 <div class="ml-4">
                                     <span class="link-text">Family Law</span>
@@ -695,13 +697,13 @@
                         </div>
                     </div>
                 </div>
-                <a href="#" class="hover:text-accent transition duration-300 animated-underline">About Us</a>
+                <a href="about.html" class="hover:text-accent transition duration-300 animated-underline">About Us</a>
                 <a href="#" class="hover:text-accent transition duration-300 animated-underline">Team</a>
                 <a href="#" class="hover:text-accent transition duration-300 animated-underline">Blog</a>
                 <a href="#" class="hover:text-accent transition duration-300 animated-underline">Reviews</a>
                 <a href="#" class="hover:text-accent transition duration-300 animated-underline">Stories</a>
                 <a href="faq.html" class="hover:text-accent transition duration-300 animated-underline active">FAQ</a>
-                <a href="#" class="bg-accent text-primary font-semibold py-2 px-4 transition duration-300 cta-button flex items-center">
+                <a href="contact.html" class="bg-accent text-primary font-semibold py-2 px-4 transition duration-300 cta-button flex items-center">
                     Contact Us
                     <i class="fas fa-arrow-right ml-2 cta-icon"></i>
                 </a>
@@ -712,14 +714,14 @@
         </div>
         <div id="mobile-menu" class="hidden md:hidden bg-secondary" role="navigation" aria-label="Mobile Navigation">
             <a href="home.html" class="block py-2 px-4 text-sm hover:bg-primary">Home</a>
-            <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Practice Areas</a>
-            <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">About Us</a>
+            <a href="practices.html" class="block py-2 px-4 text-sm hover:bg-primary">Practice Areas</a>
+            <a href="about.html" class="block py-2 px-4 text-sm hover:bg-primary">About Us</a>
             <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Team</a>
             <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Blog</a>
             <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Reviews</a>
             <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Stories</a>
             <a href="faq.html" class="block py-2 px-4 text-sm hover:bg-primary bg-primary">FAQ</a>
-            <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Contact Us</a>
+            <a href="contact.html" class="block py-2 px-4 text-sm hover:bg-primary">Contact Us</a>
         </div>
     </header>
 
@@ -777,9 +779,9 @@
                                         </div>
                                         <div class="search-snippet hidden p-4 text-sm text-gray-600"></div>
                                         <div class="faq-answer">
-                                            <p class="text-body">Our firm specializes in a wide range of legal areas, including Corporate Law, Real Estate Law, and Family Law. We also have experience in <span class="jargon">litigation<span class="jargon-tooltip">The process of taking legal action in court.</span></span> and dispute resolution. Please visit our <a href="#" class="text-accent hover:underline font-semibold">Practice Areas</a> page for a comprehensive list of our services.</p>
-                                            <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Jane Smith" data-attorney-title="Managing Partner" data-attorney-img="https://placehold.co/60x60/D9D9E2/252B3D?text=JS">
-                                                <img src="https://placehold.co/60x60/D9D9E2/252B3D?text=JS" alt="Attorney Jane Smith" class="w-12 h-12 rounded-full mr-4">
+                                            <p class="text-body">Our firm specializes in a wide range of legal areas, including Corporate Law, Real Estate Law, and Family Law. We also have experience in <span class="jargon">litigation<span class="jargon-tooltip">The process of taking legal action in court.</span></span> and dispute resolution. Please visit our <a href="practices.html" class="text-accent hover:underline font-semibold">Practice Areas</a> page for a comprehensive list of our services.</p>
+                                            <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Jane Smith" data-attorney-title="Managing Partner" data-attorney-img="images/team1.jpg">
+                                                <img src="images/team1.jpg" alt="Attorney Jane Smith" class="w-12 h-12 rounded-full mr-4 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/60x60/D9D9E2/252B3D?text=JS';">
                                                 <div>
                                                     <p class="font-semibold text-sm text-secondary">Answered by Jane Smith</p>
                                                     <p class="text-xs text-gray-600">Managing Partner</p>
@@ -807,8 +809,8 @@
                                         <div class="search-snippet hidden p-4 text-sm text-gray-600"></div>
                                         <div class="faq-answer">
                                             <p class="text-body">We offer a free initial consultation to discuss the details of your case. This allows us to understand your situation and determine how we can best assist you. There is no obligation to hire our firm after the consultation.</p>
-                                            <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Michael Lee" data-attorney-title="Senior Partner" data-attorney-img="https://placehold.co/60x60/D9D9E2/252B3D?text=ML">
-                                                <img src="https://placehold.co/60x60/D9D9E2/252B3D?text=ML" alt="Attorney Michael Lee" class="w-12 h-12 rounded-full mr-4">
+                                            <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Michael Lee" data-attorney-title="Senior Partner" data-attorney-img="images/team2.jpg">
+                                                <img src="images/team2.jpg" alt="Attorney Michael Lee" class="w-12 h-12 rounded-full mr-4 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/60x60/D9D9E2/252B3D?text=ML';">
                                                 <div>
                                                     <p class="font-semibold text-sm text-secondary">Answered by Michael Lee</p>
                                                     <p class="text-xs text-gray-600">Senior Partner</p>
@@ -840,8 +842,8 @@
                                         <div class="search-snippet hidden p-4 text-sm text-gray-600"></div>
                                         <div class="faq-answer">
                                             <p class="text-body">For your first meeting, it is helpful to bring all documents related to your case. This may include contracts, correspondence, court notices, and any other relevant paperwork. A written summary of events and a list of questions you have can also be very beneficial. For more details, read our blog post on <a href="#" class="text-accent hover:underline font-semibold">Preparing for Your First Consultation</a>.</p>
-                                            <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Sarah Chen" data-attorney-title="Associate Attorney" data-attorney-img="https://placehold.co/60x60/D9D9E2/252B3D?text=SC">
-                                                <img src="https://placehold.co/60x60/D9D9E2/252B3D?text=SC" alt="Attorney Sarah Chen" class="w-12 h-12 rounded-full mr-4">
+                                            <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Sarah Chen" data-attorney-title="Associate Attorney" data-attorney-img="images/team3.jpg">
+                                                <img src="images/team3.jpg" alt="Attorney Sarah Chen" class="w-12 h-12 rounded-full mr-4 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/60x60/D9D9E2/252B3D?text=SC';">
                                                 <div>
                                                     <p class="font-semibold text-sm text-secondary">Answered by Sarah Chen</p>
                                                     <p class="text-xs text-gray-600">Associate Attorney</p>
@@ -869,8 +871,8 @@
                                         <div class="search-snippet hidden p-4 text-sm text-gray-600"></div>
                                         <div class="faq-answer">
                                             <p class="text-body">We believe in transparent and consistent communication. You will be assigned a primary attorney who will provide you with regular updates via phone or email. You will also have access to our client portal where you can view documents and track the status of your case at any time.</p>
-                                            <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Jane Smith" data-attorney-title="Managing Partner" data-attorney-img="https://placehold.co/60x60/D9D9E2/252B3D?text=JS">
-                                                <img src="https://placehold.co/60x60/D9D9E2/252B3D?text=JS" alt="Attorney Jane Smith" class="w-12 h-12 rounded-full mr-4">
+                                            <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Jane Smith" data-attorney-title="Managing Partner" data-attorney-img="images/team1.jpg">
+                                                <img src="images/team1.jpg" alt="Attorney Jane Smith" class="w-12 h-12 rounded-full mr-4 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/60x60/D9D9E2/252B3D?text=JS';">
                                                 <div>
                                                     <p class="font-semibold text-sm text-secondary">Answered by Jane Smith</p>
                                                     <p class="text-xs text-gray-600">Managing Partner</p>
@@ -898,8 +900,8 @@
                                         <div class="search-snippet hidden p-4 text-sm text-gray-600"></div>
                                         <div class="faq-answer">
                                             <p class="text-body">Our fee structure varies depending on the type and complexity of the case. We offer several billing options, including hourly rates, flat fees, and <span class="jargon">contingency fees<span class="jargon-tooltip">A fee arrangement where the lawyer is only paid if the case is won.</span></span> for certain cases. We will discuss all fees and provide a clear, written agreement before beginning any work on your case.</p>
-                                             <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Jane Smith" data-attorney-title="Managing Partner" data-attorney-img="https://placehold.co/60x60/D9D9E2/252B3D?text=JS">
-                                                <img src="https://placehold.co/60x60/D9D9E2/252B3D?text=JS" alt="Attorney Jane Smith" class="w-12 h-12 rounded-full mr-4">
+                                             <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Jane Smith" data-attorney-title="Managing Partner" data-attorney-img="images/team1.jpg">
+                                                <img src="images/team1.jpg" alt="Attorney Jane Smith" class="w-12 h-12 rounded-full mr-4 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/60x60/D9D9E2/252B3D?text=JS';">
                                                 <div>
                                                     <p class="font-semibold text-sm text-secondary">Answered by Jane Smith</p>
                                                     <p class="text-xs text-gray-600">Managing Partner</p>
@@ -931,8 +933,8 @@
                                         <div class="search-snippet hidden p-4 text-sm text-gray-600"></div>
                                         <div class="faq-answer">
                                             <p class="text-body">The duration of a legal case can vary significantly depending on its complexity, the cooperation of the opposing party, and court schedules. During your initial consultation, we can provide an estimated timeline based on the specifics of your situation.</p>
-                                            <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Michael Lee" data-attorney-title="Senior Partner" data-attorney-img="https://placehold.co/60x60/D9D9E2/252B3D?text=ML">
-                                                <img src="https://placehold.co/60x60/D9D9E2/252B3D?text=ML" alt="Attorney Michael Lee" class="w-12 h-12 rounded-full mr-4">
+                                            <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Michael Lee" data-attorney-title="Senior Partner" data-attorney-img="images/team2.jpg">
+                                                <img src="images/team2.jpg" alt="Attorney Michael Lee" class="w-12 h-12 rounded-full mr-4 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/60x60/D9D9E2/252B3D?text=ML';">
                                                 <div>
                                                     <p class="font-semibold text-sm text-secondary">Answered by Michael Lee</p>
                                                     <p class="text-xs text-gray-600">Senior Partner</p>
@@ -960,8 +962,8 @@
                                         <div class="search-snippet hidden p-4 text-sm text-gray-600"></div>
                                         <div class="faq-answer">
                                             <p class="text-body">Many cases are resolved through negotiation or <span class="jargon">mediation<span class="jargon-tooltip">A process where a neutral third party helps disputing parties reach a mutual agreement.</span></span> before ever reaching a trial. Our attorneys are skilled negotiators who always seek the most efficient and favorable resolution for our clients. However, we are always prepared to take a case to trial if it is in your best interest.</p>
-                                            <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Michael Lee" data-attorney-title="Senior Partner" data-attorney-img="https://placehold.co/60x60/D9D9E2/252B3D?text=ML">
-                                                <img src="https://placehold.co/60x60/D9D9E2/252B3D?text=ML" alt="Attorney Michael Lee" class="w-12 h-12 rounded-full mr-4">
+                                            <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Michael Lee" data-attorney-title="Senior Partner" data-attorney-img="images/team2.jpg">
+                                                <img src="images/team2.jpg" alt="Attorney Michael Lee" class="w-12 h-12 rounded-full mr-4 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/60x60/D9D9E2/252B3D?text=ML';">
                                                 <div>
                                                     <p class="font-semibold text-sm text-secondary">Answered by Michael Lee</p>
                                                     <p class="text-xs text-gray-600">Senior Partner</p>
@@ -988,9 +990,9 @@
                                         </div>
                                         <div class="search-snippet hidden p-4 text-sm text-gray-600"></div>
                                         <div class="faq-answer">
-                                            <p class="text-body">A 'claim' is a demand for compensation or enforcement of a right, often made to an insurance company or the responsible party. If the claim is not resolved, it can escalate into a 'lawsuit', which is a formal legal action filed in court. The lawsuit begins with a <span class="jargon">complaint<span class="jargon-tooltip">The first document filed with the court by a person or entity claiming legal rights against another.</span></span> and involves a structured process of discovery and hearings. Learn more on our <a href="#" class="text-accent hover:underline font-semibold">Litigation Practice Area</a> page.</p>
-                                            <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Jane Smith" data-attorney-title="Managing Partner" data-attorney-img="https://placehold.co/60x60/D9D9E2/252B3D?text=JS">
-                                                <img src="https://placehold.co/60x60/D9D9E2/252B3D?text=JS" alt="Attorney Jane Smith" class="w-12 h-12 rounded-full mr-4">
+                                            <p class="text-body">A 'claim' is a demand for compensation or enforcement of a right, often made to an insurance company or the responsible party. If the claim is not resolved, it can escalate into a 'lawsuit', which is a formal legal action filed in court. The lawsuit begins with a <span class="jargon">complaint<span class="jargon-tooltip">The first document filed with the court by a person or entity claiming legal rights against another.</span></span> and involves a structured process of discovery and hearings. Learn more on our <a href="practices.html?area=litigation" class="text-accent hover:underline font-semibold">Litigation Practice Area</a> page.</p>
+                                            <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Jane Smith" data-attorney-title="Managing Partner" data-attorney-img="images/team1.jpg">
+                                                <img src="images/team1.jpg" alt="Attorney Jane Smith" class="w-12 h-12 rounded-full mr-4 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/60x60/D9D9E2/252B3D?text=JS';">
                                                 <div>
                                                     <p class="font-semibold text-sm text-secondary">Answered by Jane Smith</p>
                                                     <p class="text-xs text-gray-600">Managing Partner</p>
@@ -1022,8 +1024,8 @@
                                         <div class="search-snippet hidden p-4 text-sm text-gray-600"></div>
                                         <div class="faq-answer">
                                             <p class="text-body">A <span class="jargon">registered agent<span class="jargon-tooltip">A business or individual designated to receive official legal documents on behalf of a business.</span></span> is legally required in most states. They serve as a reliable point of contact for receiving official notices, such as lawsuits or state correspondence. This ensures you never miss a critical legal document, which could lead to default judgments against your company. We discuss this topic in detail in our blog post: <a href="#" class="text-accent hover:underline font-semibold">The Role of a Registered Agent</a>.</p>
-                                            <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Michael Lee" data-attorney-title="Senior Partner" data-attorney-img="https://placehold.co/60x60/D9D9E2/252B3D?text=ML">
-                                                <img src="https://placehold.co/60x60/D9D9E2/252B3D?text=ML" alt="Attorney Michael Lee" class="w-12 h-12 rounded-full mr-4">
+                                            <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Michael Lee" data-attorney-title="Senior Partner" data-attorney-img="images/team2.jpg">
+                                                <img src="images/team2.jpg" alt="Attorney Michael Lee" class="w-12 h-12 rounded-full mr-4 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/60x60/D9D9E2/252B3D?text=ML';">
                                                 <div>
                                                     <p class="font-semibold text-sm text-secondary">Answered by Michael Lee</p>
                                                     <p class="text-xs text-gray-600">Senior Partner</p>
@@ -1050,9 +1052,9 @@
                                         </div>
                                         <div class="search-snippet hidden p-4 text-sm text-gray-600"></div>
                                         <div class="faq-answer">
-                                            <p class="text-body">While corporations have 'bylaws', Limited Liability Companies (LLCs) have a similar document called an <span class="jargon">Operating Agreement<span class="jargon-tooltip">A key document that outlines the functional and financial decisions of an LLC.</span></span>. It's a critical internal document that governs how the LLC will be run, including member responsibilities, profit distribution, and management structure. Although not always required by the state, having a comprehensive Operating Agreement is highly recommended to prevent future disputes. Our <a href="#" class="text-accent hover:underline font-semibold">Corporate Law</a> services include drafting these essential documents.</p>
-                                            <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Sarah Chen" data-attorney-title="Associate Attorney" data-attorney-img="https://placehold.co/60x60/D9D9E2/252B3D?text=SC">
-                                                <img src="https://placehold.co/60x60/D9D9E2/252B3D?text=SC" alt="Attorney Sarah Chen" class="w-12 h-12 rounded-full mr-4">
+                                            <p class="text-body">While corporations have 'bylaws', Limited Liability Companies (LLCs) have a similar document called an <span class="jargon">Operating Agreement<span class="jargon-tooltip">A key document that outlines the functional and financial decisions of an LLC.</span></span>. It's a critical internal document that governs how the LLC will be run, including member responsibilities, profit distribution, and management structure. Although not always required by the state, having a comprehensive Operating Agreement is highly recommended to prevent future disputes. Our <a href="practices.html?area=corporate-law" class="text-accent hover:underline font-semibold">Corporate Law</a> services include drafting these essential documents.</p>
+                                            <div class="attorney-byline mt-6 p-4 flex items-center" data-attorney-name="Sarah Chen" data-attorney-title="Associate Attorney" data-attorney-img="images/team3.jpg">
+                                                <img src="images/team3.jpg" alt="Attorney Sarah Chen" class="w-12 h-12 rounded-full mr-4 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/60x60/D9D9E2/252B3D?text=SC';">
                                                 <div>
                                                     <p class="font-semibold text-sm text-secondary">Answered by Sarah Chen</p>
                                                     <p class="text-xs text-gray-600">Associate Attorney</p>
@@ -1109,7 +1111,7 @@
                         <form class="newsletter-form flex">
                             <div class="input-wrapper">
                                 <i class="fas fa-envelope newsletter-icon"></i>
-                                <input type="email" placeholder="Your email address" class="newsletter-input w-full px-4 py-2 border-0 bg-white text-gray-800 focus:outline-none" required>
+                                <input type="email" placeholder="Your email address" class="newsletter-input w-full py-2 pr-4 border-0 bg-white text-gray-800 focus:outline-none" required>
                             </div>
                             <button type="submit" class="bg-accent text-primary font-bold px-6 py-2 hover:bg-yellow-400 transition">Subscribe</button>
                         </form>
@@ -1118,7 +1120,7 @@
                 <div class="md:col-span-2 md:border-l md:border-white/20 md:pl-8">
                     <h4 class="font-semibold text-lg mb-4">Our Firm</h4>
                     <ul class="space-y-2">
-                        <li><a href="#" class="hover:text-accent animated-underline">About Us</a></li>
+                        <li><a href="about.html" class="hover:text-accent animated-underline">About Us</a></li>
                         <li><a href="#" class="hover:text-accent animated-underline">Our Team</a></li>
                         <li><a href="#" class="hover:text-accent animated-underline">Blog</a></li>
                         <li><a href="#" class="hover:text-accent animated-underline">Reviews</a></li>
@@ -1128,18 +1130,23 @@
                  <div class="md:col-span-2 md:border-l md:border-white/20 md:pl-8">
                     <h4 class="font-semibold text-lg mb-4">Help & Support</h4>
                     <ul class="space-y-2">
-                        <li><a href="#" class="hover:text-accent animated-underline">Practice Areas</a></li>
-                        <li><a href="#" class="hover:text-accent animated-underline">Contact Us</a></li>
+                        <li><a href="practices.html" class="hover:text-accent animated-underline">Practice Areas</a></li>
+                        <li><a href="contact.html" class="hover:text-accent animated-underline">Contact Us</a></li>
                         <li><a href="#" class="hover:text-accent animated-underline">Privacy Policy</a></li>
                         <li><a href="#" class="hover:text-accent animated-underline">Legal Disclaimer</a></li>
                     </ul>
                 </div>
                 <div class="md:col-span-4 md:border-l md:border-white/20 md:pl-8">
                     <h4 class="font-semibold text-lg mb-4">Connect With Us</h4>
-                    <div class="flex space-x-4 text-2xl">
+                    <div class="flex space-x-4 text-2xl mb-6">
                         <a href="#" class="hover:text-accent" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
                         <a href="#" class="hover:text-accent" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
                         <a href="#" class="hover:text-accent" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                    </div>
+                     <div class="space-y-3 text-gray-300">
+                        <p class="flex items-start"><i class="fas fa-map-marker-alt text-accent w-4 mt-1 mr-3"></i> 123 Legal Avenue, Suite 500, Metropolis, USA 12345</p>
+                        <p class="flex items-start"><i class="fas fa-phone text-accent w-4 mt-1 mr-3"></i> (123) 456-7890</p>
+                        <p class="flex items-start"><i class="fas fa-envelope text-accent w-4 mt-1 mr-3"></i> contact@lexveritas.com</p>
                     </div>
                 </div>
             </div>
@@ -1235,17 +1242,15 @@
                 $('.faq-answer').not(answer).slideUp(300).css('opacity', 0);
             });
 
-            // Header Shrink Effect
-            var header = $('#main-header');
-            $(window).on('scroll', function() {
-                var scrollPos = $(this).scrollTop();
-                if (scrollPos > 50) {
-                    header.addClass('scrolled');
-                } else {
-                    header.removeClass('scrolled');
-                }
-                checkAnimation();
-            });
+            // Scroll Progress Bar function
+            function updateProgressBar() {
+                var scrollTop = $(window).scrollTop();
+                var docHeight = $(document).height();
+                var winHeight = $(window).height();
+                var scrollPercent = (scrollTop) / (docHeight - winHeight);
+                var scrollPercentRounded = scrollPercent * 100;
+                $('#scroll-progress-bar').css('width', scrollPercentRounded + '%');
+            }
 
             // FAQ Search Filter with Snippets
             $('#faq-search').on('keyup', function() {
@@ -1354,18 +1359,36 @@
                 sidebarNav.append(questionList);
             });
 
+            // Merged Scroll Event Handler
+            var header = $('#main-header');
+            var backToTopBtn = $('#back-to-top');
             const sections = $('.faq-item');
             const categorySections = $('.faq-category');
             const questionLinks = $('.sidebar-question-link');
             const categoryLinks = $('.sidebar-category-link');
-            const headerHeight = $('#main-header').outerHeight();
-            const searchHeight = $('.sticky-wrapper .search-container').outerHeight() || 0;
-            const offset = headerHeight + searchHeight + 20;
-
+            
             $(window).on('scroll', function() {
                 const scrollPos = $(this).scrollTop();
-                let activeCategory = null;
+                const headerHeight = header.outerHeight();
+                const searchHeight = $('.sticky-wrapper .search-container').outerHeight() || 0;
+                const offset = headerHeight + searchHeight + 20;
+
+                // 1. Header Shrink
+                if (scrollPos > 50) {
+                    header.addClass('scrolled');
+                } else {
+                    header.removeClass('scrolled');
+                }
+
+                // 2. Back to Top Button
+                if (scrollPos > 300) {
+                    backToTopBtn.fadeIn();
+                } else {
+                    backToTopBtn.fadeOut();
+                }
                 
+                // 3. Scrollspy
+                let activeCategory = null;
                 categorySections.each(function() {
                     const top = $(this).offset().top - offset;
                     const bottom = top + $(this).outerHeight();
@@ -1373,23 +1396,27 @@
                        activeCategory = $(this).attr('id');
                     }
                 });
-
                 categoryLinks.removeClass('active-category');
                 if(activeCategory) {
                     $(`a[href="#${activeCategory}"]`).addClass('active-category');
                 }
-
                 questionLinks.removeClass('active');
                 sections.each(function() {
                     const top = $(this).offset().top - offset;
                     const bottom = top + $(this).outerHeight();
-
                     if (scrollPos >= top && scrollPos <= bottom) {
                         const activeLink = $(`a[href="#${$(this).attr('id')}"]`);
                         activeLink.addClass('active');
                     }
                 });
+
+                // 4. Animations
+                checkAnimation();
+                
+                // 5. Progress Bar
+                updateProgressBar();
             });
+
 
             // Copy Link Logic
             $('.copy-link-icon').on('click', function(e) {
@@ -1466,6 +1493,9 @@
             $(document).on('click', '.related-link', function(e) {
                 e.preventDefault();
                 const targetId = $(this).attr('href');
+                const headerHeight = $('#main-header').outerHeight();
+                const searchHeight = $('.sticky-wrapper .search-container').outerHeight() || 0;
+                const offset = headerHeight + searchHeight + 20;
                 $('html, body').animate({
                     scrollTop: $(targetId).offset().top - offset
                 }, 500, function() {
@@ -1497,6 +1527,9 @@
                 $(this).addClass('active');
                 
                 if ($(this).hasClass('no')) {
+                    const headerHeight = $('#main-header').outerHeight();
+                    const searchHeight = $('.sticky-wrapper .search-container').outerHeight() || 0;
+                    const offset = headerHeight + searchHeight + 20;
                     $('html, body').animate({
                         scrollTop: $('#ask-question-section').offset().top - offset
                     }, 800);
@@ -1540,17 +1573,8 @@
                     }
                 });
             }
-            checkAnimation();
             
             // Back to Top and Chat Widget from home page
-            var backToTopBtn = $('#back-to-top');
-            $(window).on('scroll', function() {
-                if ($(this).scrollTop() > 300) {
-                    backToTopBtn.fadeIn();
-                } else {
-                    backToTopBtn.fadeOut();
-                }
-            });
             backToTopBtn.on('click', function() {
                 $('html, body').animate({scrollTop: 0}, 800);
             });
@@ -1560,6 +1584,10 @@
             $('#close-chat').on('click', function() {
                 $('#chat-window').removeClass('open');
             });
+
+            // Initial calls on page load
+            checkAnimation();
+            updateProgressBar();
 
         });
     </script>

@@ -359,8 +359,17 @@
         .practice-card {
             position: relative;
             z-index: 1;
+            overflow: hidden; /* for image zoom */
         }
         
+        /* Image zoom effect for practice cards */
+        .practice-card-image {
+            transition: transform 0.5s ease-in-out;
+        }
+        .practice-card:hover .practice-card-image {
+            transform: scale(1.05);
+        }
+
         /* Interactive Card Borders */
         .border-line {
             position: absolute;
@@ -425,14 +434,14 @@
         }
         .newsletter-icon {
             position: absolute;
-            left: 0.75rem;
+            left: 1rem;
             top: 50%;
             transform: translateY(-50%);
             color: #9ca3af;
             pointer-events: none;
         }
         .newsletter-input {
-            padding-left: 2.5rem;
+            padding-left: 3rem;
         }
         input.newsletter-input::placeholder { 
             color: #9ca3af;
@@ -868,25 +877,25 @@
     </div>
 
     <!-- Header -->
-    <header id="main-header" class="bg-primary-overlay-header text-white sticky top-0 z-50 shadow-lg" role="banner">
+    <header id="main-header" class="bg-primary-overlay-hero text-white sticky top-0 z-50 shadow-lg" role="banner">
         <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" class="text-2xl font-bold text-accent font-serif header-logo border border-white/50 px-4 py-2">LEX VERITAS</a>
+            <a href="home.html" class="text-2xl font-bold text-accent font-serif header-logo border border-white/50 px-4 py-2">LEX VERITAS</a>
             <nav class="hidden md:flex items-center space-x-8" role="navigation" aria-label="Main Navigation">
-                <a href="#" class="transition duration-300 animated-underline active">Home</a>
+                <a href="home.html" class="transition duration-300 animated-underline active">Home</a>
                 <div class="relative dropdown">
-                    <a href="#" class="hover:text-accent transition duration-300 animated-underline flex items-center">
+                    <a href="practices.html" class="hover:text-accent transition duration-300 animated-underline flex items-center">
                         Practice Areas <i class="fas fa-chevron-down text-xs ml-2"></i>
                     </a>
                     <div class="mega-menu">
                         <div class="space-y-4">
-                            <a href="#" class="mega-menu-link">
+                            <a href="practices.html?area=corporate-law" class="mega-menu-link">
                                 <i class="fas fa-briefcase text-2xl text-accent"></i>
                                 <div class="ml-4">
                                     <span class="link-text">Corporate Law</span>
                                     <p class="link-desc">Legal services for your business.</p>
                                 </div>
                             </a>
-                             <a href="#" class="mega-menu-link">
+                             <a href="practices.html?area=litigation" class="mega-menu-link">
                                 <i class="fas fa-landmark text-2xl text-accent"></i>
                                 <div class="ml-4">
                                     <span class="link-text">Litigation</span>
@@ -895,14 +904,14 @@
                             </a>
                         </div>
                          <div class="space-y-4">
-                            <a href="#" class="mega-menu-link">
+                            <a href="practices.html?area=real-estate-law" class="mega-menu-link">
                                 <i class="fas fa-home text-2xl text-accent"></i>
                                 <div class="ml-4">
                                     <span class="link-text">Real Estate Law</span>
                                     <p class="link-desc">Property transactions and disputes.</p>
                                 </div>
                             </a>
-                            <a href="#" class="mega-menu-link">
+                            <a href="practices.html?area=family-law" class="mega-menu-link">
                                 <i class="fas fa-users text-2xl text-accent"></i>
                                 <div class="ml-4">
                                     <span class="link-text">Family Law</span>
@@ -912,7 +921,7 @@
                         </div>
                     </div>
                 </div>
-                <a href="#" id="nav-about" class="hover:text-accent transition duration-300 animated-underline">About Us</a>
+                <a href="about.html" id="nav-about" class="hover:text-accent transition duration-300 animated-underline">About Us</a>
                 <a href="#" id="nav-team" class="hover:text-accent transition duration-300 animated-underline">Team</a>
                 <a href="#" id="nav-blog" class="hover:text-accent transition duration-300 animated-underline">Blog</a>
                 <a href="#" id="nav-reviews" class="hover:text-accent transition duration-300 animated-underline">Reviews</a>
@@ -928,9 +937,9 @@
             </button>
         </div>
         <div id="mobile-menu" class="hidden md:hidden bg-secondary" role="navigation" aria-label="Mobile Navigation">
-            <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Home</a>
-            <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Practice Areas</a>
-            <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">About Us</a>
+            <a href="home.html" class="block py-2 px-4 text-sm hover:bg-primary">Home</a>
+            <a href="practices.html" class="block py-2 px-4 text-sm hover:bg-primary">Practice Areas</a>
+            <a href="about.html" class="block py-2 px-4 text-sm hover:bg-primary">About Us</a>
             <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Team</a>
             <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Blog</a>
             <a href="#" class="block py-2 px-4 text-sm hover:bg-primary">Reviews</a>
@@ -948,8 +957,8 @@
                 <h1 id="hero-headline" class="text-4xl md:text-6xl font-bold leading-tight mb-4 font-serif min-h-[80px] md:min-h-[150px]"></h1>
                 <p class="text-lg md:text-xl text-gray-300 mb-8 max-w-3xl mx-auto">Providing expert legal counsel for complex challenges. Your trusted partner in justice.</p>
                 <div class="flex justify-center items-center space-x-4">
-                    <a href="#" class="bg-accent text-primary font-bold py-3 px-8 text-lg cta-button">Request a Free Consultation</a>
-                    <a href="#" class="secondary-button text-white font-bold py-3 px-8 text-lg" data-target-nav="#nav-about">About Our Firm</a>
+                    <a href="contact.html" class="bg-accent text-primary font-bold py-3 px-8 text-lg cta-button">Request a Free Consultation</a>
+                    <a href="about.html" class="secondary-button text-white font-bold py-3 px-8 text-lg" data-target-nav="#nav-about">About Our Firm</a>
                 </div>
             </div>
             <a href="#practice-areas-section" id="scroll-down-indicator" aria-label="Scroll down">
@@ -964,33 +973,66 @@
                     <h2 class="text-3xl md:text-4xl font-bold text-primary font-serif">Our Practice Areas</h2>
                     <p class="text-lg text-body mt-4 max-w-3xl mx-auto">Specializing in a wide range of legal fields to provide comprehensive support for you and your business.</p>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <div class="practice-card bg-white p-8 shadow-md hover:shadow-xl transition-all duration-300 fade-in-up">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Corporate Law Card -->
+                    <div class="practice-card bg-white shadow-md hover:shadow-xl transition-all duration-300 fade-in-up flex flex-col">
                         <span class="border-line top"></span><span class="border-line right"></span><span class="border-line bottom"></span><span class="border-line left"></span>
-                        <div class="flex items-center mb-4">
-                            <i class="fas fa-briefcase text-4xl text-accent" aria-hidden="true"></i>
-                            <h3 class="ml-4 text-xl font-semibold text-secondary">Corporate Law</h3>
+                        <div class="h-48 overflow-hidden">
+                            <img src="images/practice1.jpg" alt="Corporate Law" class="w-full h-full object-cover practice-card-image" onerror="this.onerror=null;this.src='https://placehold.co/400x250/000349/FFFFFF?text=Corporate';">
                         </div>
-                        <p class="text-body mb-4">From formation to litigation, we provide comprehensive legal services for your business.</p>
-                        <a href="#" class="text-accent font-semibold hover:underline">Learn More &rarr;</a>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex items-center mb-4">
+                                <i class="fas fa-briefcase text-3xl text-accent" aria-hidden="true"></i>
+                                <h3 class="ml-4 text-xl font-semibold text-secondary">Corporate Law</h3>
+                            </div>
+                            <p class="text-body text-sm mb-4 flex-grow">From formation to litigation, we provide comprehensive legal services for your business.</p>
+                            <a href="practices.html?area=corporate-law" class="text-accent font-semibold hover:underline mt-auto">Learn More &rarr;</a>
+                        </div>
                     </div>
-                    <div class="practice-card bg-white p-8 shadow-md hover:shadow-xl transition-all duration-300 fade-in-up" style="transition-delay: 100ms;">
+                    <!-- Real Estate Law Card -->
+                    <div class="practice-card bg-white shadow-md hover:shadow-xl transition-all duration-300 fade-in-up flex flex-col" style="transition-delay: 100ms;">
                         <span class="border-line top"></span><span class="border-line right"></span><span class="border-line bottom"></span><span class="border-line left"></span>
-                        <div class="flex items-center mb-4">
-                            <i class="fas fa-home text-4xl text-accent" aria-hidden="true"></i>
-                            <h3 class="ml-4 text-xl font-semibold text-secondary">Real Estate</h3>
+                        <div class="h-48 overflow-hidden">
+                            <img src="images/practice2.jpg" alt="Real Estate Law" class="w-full h-full object-cover practice-card-image" onerror="this.onerror=null;this.src='https://placehold.co/400x250/0C1B63/FFFFFF?text=Real+Estate';">
                         </div>
-                        <p class="text-body mb-4">Navigating residential and commercial real estate transactions with precision and care.</p>
-                        <a href="#" class="text-accent font-semibold hover:underline">Learn More &rarr;</a>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex items-center mb-4">
+                                <i class="fas fa-home text-3xl text-accent" aria-hidden="true"></i>
+                                <h3 class="ml-4 text-xl font-semibold text-secondary">Real Estate</h3>
+                            </div>
+                            <p class="text-body text-sm mb-4 flex-grow">Navigating residential and commercial real estate transactions with precision and care.</p>
+                            <a href="practices.html?area=real-estate-law" class="text-accent font-semibold hover:underline mt-auto">Learn More &rarr;</a>
+                        </div>
                     </div>
-                    <div class="practice-card bg-white p-8 shadow-md hover:shadow-xl transition-all duration-300 fade-in-up" style="transition-delay: 200ms;">
+                    <!-- Family Law Card -->
+                    <div class="practice-card bg-white shadow-md hover:shadow-xl transition-all duration-300 fade-in-up flex flex-col" style="transition-delay: 200ms;">
                         <span class="border-line top"></span><span class="border-line right"></span><span class="border-line bottom"></span><span class="border-line left"></span>
-                        <div class="flex items-center mb-4">
-                            <i class="fas fa-users text-4xl text-accent" aria-hidden="true"></i>
-                            <h3 class="ml-4 text-xl font-semibold text-secondary">Family Law</h3>
+                        <div class="h-48 overflow-hidden">
+                            <img src="images/practice3.jpg" alt="Family Law" class="w-full h-full object-cover practice-card-image" onerror="this.onerror=null;this.src='https://placehold.co/400x250/252B3D/FFFFFF?text=Family';">
                         </div>
-                        <p class="text-body mb-4">Compassionate and effective representation in all family law matters.</p>
-                        <a href="#" class="text-accent font-semibold hover:underline">Learn More &rarr;</a>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex items-center mb-4">
+                                <i class="fas fa-users text-3xl text-accent" aria-hidden="true"></i>
+                                <h3 class="ml-4 text-xl font-semibold text-secondary">Family Law</h3>
+                            </div>
+                            <p class="text-body text-sm mb-4 flex-grow">Compassionate and effective representation in all family law matters.</p>
+                            <a href="practices.html?area=family-law" class="text-accent font-semibold hover:underline mt-auto">Learn More &rarr;</a>
+                        </div>
+                    </div>
+                     <!-- Litigation Card -->
+                    <div class="practice-card bg-white shadow-md hover:shadow-xl transition-all duration-300 fade-in-up flex flex-col" style="transition-delay: 300ms;">
+                        <span class="border-line top"></span><span class="border-line right"></span><span class="border-line bottom"></span><span class="border-line left"></span>
+                        <div class="h-48 overflow-hidden">
+                            <img src="images/practice4.jpg" alt="Litigation" class="w-full h-full object-cover practice-card-image" onerror="this.onerror=null;this.src='https://placehold.co/400x250/D9D9E2/252B3D?text=Litigation';">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex items-center mb-4">
+                                <i class="fas fa-landmark text-3xl text-accent" aria-hidden="true"></i>
+                                <h3 class="ml-4 text-xl font-semibold text-secondary">Litigation</h3>
+                            </div>
+                            <p class="text-body text-sm mb-4 flex-grow">Powerful and strategic advocacy in and out of the courtroom.</p>
+                            <a href="practices.html?area=litigation" class="text-accent font-semibold hover:underline mt-auto">Learn More &rarr;</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1014,7 +1056,7 @@
                     <div class="md:w-1/2 fade-in-up subtle-pattern-bg" style="transition-delay: 150ms;">
                         <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4 font-serif">Experience, Integrity, and Results</h2>
                         <p class="text-body mb-6">At Lex Veritas, we are committed to upholding the highest standards of legal excellence. Our team of seasoned attorneys brings decades of combined experience to the table, ensuring that you receive the most knowledgeable and effective representation possible. We believe in building lasting relationships with our clients based on trust, transparency, and a relentless pursuit of justice.</p>
-                        <a href="#" class="secondary-button text-primary font-bold py-3 px-8 text-lg mt-6" data-target-nav="#nav-about">Learn More About Our Firm</a>
+                        <a href="about.html" class="secondary-button text-primary font-bold py-3 px-8 text-lg mt-6" data-target-nav="#nav-about">Learn More About Our Firm</a>
                     </div>
                 </div>
             </div>
@@ -1246,7 +1288,7 @@
                         <div class="insight-card-image-wrapper">
                             <img src="images/blog1.jpg" alt="Article thumbnail" class="w-full h-48 object-cover img-fade-in" onerror="this.onerror=null;this.src='https://placehold.co/400x250/cccccc/252B3D?text=Insight+1';">
                         </div>
-                        <div class="p-6 flex flex-col">
+                        <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-semibold text-secondary mb-2">Navigating New Corporate Regulations</h3>
                             <p class="text-body text-sm mb-4">A look into the latest changes in corporate law and what they mean for your business.</p>
                             <a href="#" class="text-accent font-semibold hover:underline mt-auto">Read More &rarr;</a>
@@ -1256,7 +1298,7 @@
                         <div class="insight-card-image-wrapper">
                             <img src="images/blog2.jpg" alt="Article thumbnail" class="w-full h-48 object-cover img-fade-in" onerror="this.onerror=null;this.src='https://placehold.co/400x250/cccccc/252B3D?text=Insight+2';">
                         </div>
-                        <div class="p-6 flex flex-col">
+                        <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-semibold text-secondary mb-2">Commercial Real Estate Trends in 2024</h3>
                             <p class="text-body text-sm mb-4">Key trends and legal considerations for investors in the current real estate market.</p>
                             <a href="#" class="text-accent font-semibold hover:underline mt-auto">Read More &rarr;</a>
@@ -1266,7 +1308,7 @@
                         <div class="insight-card-image-wrapper">
                             <img src="images/blog3.jpg" alt="Article thumbnail" class="w-full h-48 object-cover img-fade-in" onerror="this.onerror=null;this.src='https://placehold.co/400x250/cccccc/252B3D?text=Insight+3';">
                         </div>
-                        <div class="p-6 flex flex-col">
+                        <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-semibold text-secondary mb-2">Understanding Child Custody Laws</h3>
                             <p class="text-body text-sm mb-4">A compassionate guide to the legal aspects of child custody arrangements.</p>
                             <a href="#" class="text-accent font-semibold hover:underline mt-auto">Read More &rarr;</a>
@@ -1436,7 +1478,7 @@
                         <form class="newsletter-form flex">
                             <div class="input-wrapper">
                                 <i class="fas fa-envelope newsletter-icon"></i>
-                                <input type="email" placeholder="Your email address" class="newsletter-input w-full px-4 py-2 border-0 bg-white text-gray-800 focus:outline-none" required>
+                                <input type="email" placeholder="Your email address" class="newsletter-input w-full py-2 pr-4 border-0 bg-white text-gray-800 focus:outline-none" required>
                             </div>
                             <button type="submit" class="bg-accent text-primary font-bold px-6 py-2 hover:bg-yellow-400 transition">Subscribe</button>
                         </form>
@@ -1445,7 +1487,7 @@
                 <div class="md:col-span-2 md:border-l md:border-white/20 md:pl-8">
                     <h4 class="font-semibold text-lg mb-4">Our Firm</h4>
                     <ul class="space-y-2">
-                        <li class="footer-link-reveal"><a href="#" class="hover:text-accent animated-underline">About Us</a></li>
+                        <li class="footer-link-reveal"><a href="about.html" class="hover:text-accent animated-underline">About Us</a></li>
                         <li class="footer-link-reveal"><a href="#" class="hover:text-accent animated-underline">Our Team</a></li>
                         <li class="footer-link-reveal"><a href="#" class="hover:text-accent animated-underline">Blog</a></li>
                         <li class="footer-link-reveal"><a href="#" class="hover:text-accent animated-underline">Reviews</a></li>
@@ -1455,18 +1497,23 @@
                  <div class="md:col-span-2 md:border-l md:border-white/20 md:pl-8">
                     <h4 class="font-semibold text-lg mb-4">Help & Support</h4>
                     <ul class="space-y-2">
-                        <li class="footer-link-reveal"><a href="#" class="hover:text-accent animated-underline">Practice Areas</a></li>
-                        <li class="footer-link-reveal"><a href="#" class="hover:text-accent animated-underline">Contact Us</a></li>
+                        <li class="footer-link-reveal"><a href="practices.html" class="hover:text-accent animated-underline">Practice Areas</a></li>
+                        <li class="footer-link-reveal"><a href="contact.html" class="hover:text-accent animated-underline">Contact Us</a></li>
                         <li class="footer-link-reveal"><a href="#" class="hover:text-accent animated-underline">Privacy Policy</a></li>
                         <li class="footer-link-reveal"><a href="#" class="hover:text-accent animated-underline">Legal Disclaimer</a></li>
                     </ul>
                 </div>
                 <div class="md:col-span-4 md:border-l md:border-white/20 md:pl-8">
                     <h4 class="font-semibold text-lg mb-4">Connect With Us</h4>
-                    <div class="flex space-x-4 text-2xl">
+                    <div class="flex space-x-4 text-2xl mb-6">
                         <a href="#" class="hover:text-accent" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
                         <a href="#" class="hover:text-accent" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
                         <a href="#" class="hover:text-accent" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                    </div>
+                     <div class="space-y-3 text-gray-300">
+                        <p class="flex items-start"><i class="fas fa-map-marker-alt text-accent w-4 mt-1 mr-3"></i> 123 Legal Avenue, Suite 500, Metropolis, USA 12345</p>
+                        <p class="flex items-start"><i class="fas fa-phone text-accent w-4 mt-1 mr-3"></i> (123) 456-7890</p>
+                        <p class="flex items-start"><i class="fas fa-envelope text-accent w-4 mt-1 mr-3"></i> contact@lexveritas.com</p>
                     </div>
                 </div>
             </div>
